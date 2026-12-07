@@ -81,40 +81,7 @@
   .icon-btn.on { color: var(--gold); }
   .icon-btn.on::before, .icon-btn.on::after { border-color: var(--gold); }
 
-  /* ---------- Bottom build bar ---------- */
-  #bottom-bar {
-    position: fixed; left: 0; right: 0; margin-inline: auto; width: max-content; bottom: calc(8px + var(--safe-b));
-    display: flex; gap: 8px; align-items: stretch; padding: 6px; z-index: 5; max-width: calc(100% - 20px);
-  }
-  .tower-card {
-    position: relative; display: flex; align-items: center; gap: 9px; min-width: 164px; height: 56px; padding: 6px 26px 6px 6px;
-    border-radius: 2px; border: 1px solid var(--line-soft); background: rgba(88, 230, 255, 0.04); text-align: left;
-    clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
-    transition: transform 0.12s, border-color 0.15s, background 0.15s, opacity 0.15s;
-  }
-  .tower-card:active { transform: scale(0.97); }
-  .tower-card .ico { width: 44px; height: 44px; border-radius: 2px; display: grid; place-items: center; flex: none; }
-  .tower-card .ico svg { width: 30px; height: 30px; }
-  .tower-card .nm { font-weight: 700; font-size: 15px; line-height: 1.05; letter-spacing: 0.3px; }
-  .tower-card .cost { display: flex; align-items: center; gap: 4px; margin-top: 3px; color: var(--gold); font-family: var(--font-display); font-weight: 800; font-size: 12px; }
-  .tower-card .cost svg { width: 13px; height: 13px; }
-  .tower-card .key {
-    position: absolute; top: 4px; right: 6px; font-size: 10px; color: var(--muted); border: 1px solid var(--line-soft);
-    padding: 0 4px; line-height: 14px; font-family: var(--font-display);
-  }
-  .tower-card.active { border-color: var(--cyan); background: rgba(88, 230, 255, 0.15); box-shadow: 0 0 0 1px var(--cyan) inset, inset 0 0 22px rgba(88, 230, 255, 0.25); }
-  .tower-card.poor { opacity: 0.5; }
-  .tower-card.poor .cost { color: var(--red); }
-  #start-wave {
-    border: 0; padding: 0 18px; min-width: 132px; color: #021219;
-    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-    background: linear-gradient(180deg, #8ff4ff, #22c8e6); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
-  }
-  #start-wave span { font-family: var(--font-display); font-weight: 800; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
-  #start-wave small { font-weight: 700; font-size: 12px; opacity: 0.75; }
-  #start-wave:disabled { background: rgba(88, 230, 255, 0.07); color: var(--muted); cursor: default; }
-  #start-wave:not(:disabled) { animation: glow 1.8s ease-in-out infinite; }
+
   @keyframes glow { 50% { filter: brightness(1.25) drop-shadow(0 0 10px rgba(88, 230, 255, 0.9)); } }
 
   /* ---------- Tower info panel ---------- */
@@ -147,13 +114,6 @@
   }
   .floater.gold { color: var(--gold); }
   .floater.red { color: var(--red); font-size: 18px; }
-  #place-hint {
-    position: fixed; left: 0; top: 0; z-index: 4; pointer-events: none; font-size: 13px; font-weight: 700; padding: 5px 9px;
-    background: rgba(5, 12, 20, 0.88); border: 1px solid rgba(93, 255, 176, 0.55); color: var(--green); white-space: nowrap;
-    clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
-  }
-  #place-hint.bad { border-color: rgba(255, 95, 116, 0.55); color: var(--red); }
-  #place-hint[hidden] { display: none; }
   #toast {
     position: fixed; left: 50%; top: calc(56px + var(--safe-t)); transform: translate(-50%, -8px); z-index: 7; pointer-events: none;
     padding: 9px 16px; font-weight: 700; font-size: 15px; opacity: 0; transition: opacity 0.2s, transform 0.2s; white-space: nowrap;
@@ -191,7 +151,7 @@
     color: var(--muted); padding: 6px 12px; pointer-events: none; white-space: nowrap;
   }
   #rotate-hint[hidden] { display: none; }
-  #fps { position: fixed; left: calc(10px + var(--safe-l)); bottom: calc(8px + var(--safe-b)); z-index: 8; font: 600 11px ui-monospace, monospace; color: var(--green); padding: 3px 8px; }
+  #fps { position: fixed; left: calc(10px + var(--safe-l)); bottom: calc(66px + var(--safe-b)); z-index: 8; font: 600 11px ui-monospace, monospace; color: var(--green); padding: 3px 8px; }
   #fps[hidden] { display: none; }
 
   /* ---------- Overlays ---------- */
@@ -236,25 +196,10 @@
   #boot[hidden] { display: none; }
 
   /* ---------- Phase 3: big tower roster, upgrade panel ---------- */
-  #tower-cards { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
-  #tower-cards::-webkit-scrollbar { display: none; }
-  .tower-card .side { position: absolute; left: 4px; top: 4px; width: 5px; height: 5px; transform: rotate(45deg); }
-  .tower-card .side.fantasy { background: var(--violet); box-shadow: 0 0 5px var(--violet); }
-  .tower-card .side.scifi { background: var(--cyan); box-shadow: 0 0 5px var(--cyan); }
-  #bottom-bar.compact #tower-cards { gap: 5px; }
-  .tower-card.compact { min-width: 50px; width: 50px; flex: none; height: 56px; padding: 4px 2px 3px; flex-direction: column; justify-content: center; gap: 2px; }
-  .tower-card.compact .ico { width: 34px; height: 31px; }
-  .tower-card.compact .ico svg { width: 24px; height: 24px; }
-  .tower-card.compact .nm { display: none; }
-  .tower-card.compact .cost { margin-top: 0; font-size: 11px; justify-content: center; gap: 2px; }
-  .tower-card.compact .cost svg { width: 10px; height: 10px; }
-  .tower-card.compact .key { top: 2px; right: 3px; font-size: 8px; padding: 0 2px; line-height: 11px; }
-  #bottom-bar.compact #start-wave { min-width: 112px; padding: 0 10px; }
-  #bottom-bar.compact #start-wave small { font-size: 11px; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #test-pill { color: var(--gold); font-family: var(--font-display); font-weight: 800; font-size: 11px; letter-spacing: 2px; padding: 0 12px; }
   #test-pill[hidden] { display: none; }
 
-  #tower-info { width: 252px; max-height: calc(100% - 140px - var(--safe-t) - var(--safe-b)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(88,230,255,.3) transparent; }
+  #tower-info { width: 252px; max-height: calc(100% - 124px - var(--safe-t) - var(--safe-b)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(88,230,255,.3) transparent; }
   .ti-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .tier-badge { font-family: var(--font-display); font-size: 10px; font-weight: 800; letter-spacing: 1px; padding: 2px 7px; border: 1px solid var(--line); color: var(--cyan); white-space: nowrap; }
   .ti-branch { font-family: var(--font-display); font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; margin: 2px 0 0; }
@@ -286,19 +231,189 @@
   .card .actions + .actions { margin-top: 8px; }
   .card .foot b { color: var(--muted); }
 
+
+  /* ---------- Phase 3 follow-up: wave control, build ring, abilities, pause bar ---------- */
+  #hud { gap: 8px; }
+  #wave-ctl { display: flex; gap: 6px; align-items: stretch; pointer-events: auto; margin-right: auto; }
+  #wave-ctl[hidden] { display: none; }
+  .wc-btn {
+    height: 38px; min-width: 118px; padding: 0 14px; border: 0; color: #021219; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+    background: linear-gradient(180deg, #8ff4ff, #22c8e6); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  }
+  .wc-btn:active { transform: scale(0.97); }
+  .wc-a { font-family: var(--font-display); font-weight: 800; font-size: 12.5px; letter-spacing: 1px; text-transform: uppercase; line-height: 1.15; white-space: nowrap; }
+  .wc-b { font-weight: 700; font-size: 12px; line-height: 1.15; white-space: nowrap; max-width: 190px; overflow: hidden; text-overflow: ellipsis; }
+  .wc-btn .wc-b { opacity: 0.75; }
+  .wc-btn.go { animation: glow 1.8s ease-in-out infinite; }
+  .wc-btn.call { background: linear-gradient(180deg, #ffe7a6, #ffb53a); color: #241500; }
+  .wc-btn.call:hover { filter: brightness(1.08); }
+  .wc-ring { width: 42px; height: 38px; display: grid; place-items: center; padding: 0; }
+  .wc-ring svg { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; transform: rotate(-90deg); }
+  .wc-ring circle { fill: none; stroke-width: 3.2; }
+  .wc-ring .trk { stroke: rgba(88, 230, 255, 0.14); }
+  .wc-ring .arc { stroke: var(--cyan); stroke-linecap: round; filter: drop-shadow(0 0 3px var(--cyan)); }
+  .wc-ring .sec { position: relative; font-family: var(--font-display); font-weight: 800; font-size: 13px; color: var(--text); font-variant-numeric: tabular-nums; }
+  .wc-ring.hot .arc { stroke: var(--gold); filter: drop-shadow(0 0 3px var(--gold)); }
+  .wc-ring.hot .sec { color: #ffe39a; animation: tick 1s ease-out infinite; }
+  .wc-ring.hot::before, .wc-ring.hot::after { border-color: var(--gold); }
+  @keyframes tick { 0% { transform: scale(1.3); } 35% { transform: scale(1); } }
+  .wc-info { height: 38px; padding: 0 12px; display: flex; flex-direction: column; justify-content: center; }
+  .wc-info .wc-a { font-size: 11.5px; letter-spacing: 1.5px; color: var(--cyan); }
+  .wc-info .wc-b { color: var(--muted); }
+
+  .hud-pop {
+    position: fixed; z-index: 8; pointer-events: none; font-family: var(--font-display); font-weight: 800; font-size: 13px; letter-spacing: 0.5px;
+    white-space: nowrap; color: var(--gold); text-shadow: 0 0 8px rgba(255, 207, 90, 0.8), 0 2px 4px rgba(0, 0, 0, 0.9); animation: hudpop 1.7s ease-out forwards;
+  }
+  @keyframes hudpop {
+    0% { opacity: 0; transform: translate(-50%, -8px) scale(0.7); }
+    12% { opacity: 1; transform: translate(-50%, 0) scale(1.15); }
+    25% { transform: translate(-50%, 0) scale(1); }
+    75% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, 14px); }
+  }
+
+  /* Game speed, bottom right */
+  #speed-btn {
+    position: fixed; right: calc(10px + var(--safe-r)); bottom: calc(8px + var(--safe-b)); z-index: 5;
+    width: 64px; height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 16px;
+  }
+  #speed-btn .pips { display: flex; gap: 3px; }
+  #speed-btn .pips i { width: 10px; height: 3px; background: rgba(88, 230, 255, 0.22); }
+  #speed-btn .pips i.on { background: currentColor; box-shadow: 0 0 5px currentColor; }
+
+  /* Tier-3 abilities, bottom left */
+  #ability-bar {
+    position: fixed; left: calc(10px + var(--safe-l)); bottom: calc(8px + var(--safe-b)); z-index: 5; display: flex; gap: 7px; padding: 3px;
+    max-width: calc(100% - 104px - var(--safe-l) - var(--safe-r)); overflow-x: auto; scrollbar-width: none;
+  }
+  #ability-bar::-webkit-scrollbar { display: none; }
+  .ab-btn {
+    position: relative; flex: none; width: 48px; height: 48px; padding: 0; border-radius: 50%; color: var(--bc);
+    border: 1px solid color-mix(in srgb, var(--bc) 45%, transparent);
+    background: radial-gradient(circle at 50% 36%, color-mix(in srgb, var(--bc) 24%, #0b1522), #070c16 76%);
+    display: grid; place-items: center; transition: transform 0.12s, filter 0.25s;
+  }
+  .ab-btn:active { transform: scale(0.92); }
+  .ab-btn .ab-gl svg { width: 24px; height: 24px; display: block; filter: drop-shadow(0 0 4px currentColor); }
+  .ab-btn svg.ab-ring { position: absolute; left: -1px; top: -1px; width: 48px; height: 48px; transform: rotate(-90deg); pointer-events: none; }
+  .ab-ring circle { fill: none; stroke-width: 3; }
+  .ab-ring .ab-trk { stroke: rgba(0, 0, 0, 0.5); }
+  .ab-ring .ab-arc { stroke: currentColor; stroke-linecap: round; }
+  .ab-btn .ab-sec { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 14px; color: #fff; text-shadow: 0 1px 3px #000, 0 0 6px #000; }
+  .ab-btn.cool { filter: saturate(0.35) brightness(0.8); }
+  .ab-btn.cool .ab-gl { opacity: 0.4; }
+  .ab-btn.ready { animation: abReady 1.6s ease-in-out infinite; }
+  @keyframes abReady { 50% { box-shadow: 0 0 16px color-mix(in srgb, var(--bc) 85%, transparent), inset 0 0 12px color-mix(in srgb, var(--bc) 45%, transparent); } }
+  .ab-btn.aiming { animation: none; transform: scale(1.08); box-shadow: 0 0 0 2px var(--bc), 0 0 18px var(--bc); }
+  .ab-btn.fresh { animation: abFresh 0.5s ease-out, abReady 1.6s 0.5s ease-in-out infinite; }
+  @keyframes abFresh { 0% { transform: scale(0.6); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
+  .ab-btn .ab-aim { position: absolute; right: -2px; top: -2px; width: 16px; height: 16px; border-radius: 50%; background: #070c16; border: 1px solid currentColor; }
+  .ab-btn .ab-aim::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 2px #070c16, 0 0 0 3px currentColor; }
+
+  /* Ability in the tower panel */
+  .ab-use {
+    width: 100%; display: flex; align-items: center; gap: 9px; text-align: left; padding: 8px 9px; color: var(--text);
+    border: 1px solid color-mix(in srgb, var(--bc) 55%, transparent);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--bc) 18%, transparent), color-mix(in srgb, var(--bc) 6%, transparent));
+    clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  }
+  .ab-use:active { transform: scale(0.98); }
+  .ab-use .ab-gl { color: var(--bc); flex: none; }
+  .ab-use .ab-gl svg { width: 28px; height: 28px; display: block; filter: drop-shadow(0 0 4px currentColor); }
+  .ab-use b { display: block; font-size: 13.5px; color: var(--bc); line-height: 1.1; }
+  .ab-use small { display: block; font-size: 12px; color: #c4d4e3; line-height: 1.2; margin-top: 2px; }
+  .ab-use .ab-st { display: block; margin-top: 4px; font-family: var(--font-display); font-weight: 800; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--bc); }
+  .ab-use.cool .ab-gl, .ab-use.cool b { filter: saturate(0.3); opacity: 0.6; }
+  .ab-use.cool .ab-st { color: var(--muted); }
+  .ab-use.ready { animation: useReady 1.6s ease-in-out infinite; }
+  @keyframes useReady { 50% { filter: brightness(1.3); } }
+  .maxed.slim { margin-top: 6px; padding: 4px; font-size: 9.5px; }
+  .ab-use .ab-tag { font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .5px; margin-left: 6px; padding: 0 5px; border: 1px solid color-mix(in srgb, var(--bc) 50%, transparent); border-radius: 7px; vertical-align: 1px; color: var(--bc); white-space: nowrap; }
+  .ti-fresh { margin-top: 6px; font-size: 12px; font-weight: 700; color: var(--green); }
+  .up-btn small.abn { color: var(--bc); font-weight: 700; }
+
+  /* Build ring around a pad */
+  #ring { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 6; pointer-events: none; }
+  #ring[hidden] { display: none; }
+  .ring-line {
+    position: absolute; left: 0; top: 0; border-radius: 50%; transform: translate(-50%, -50%); border: 1px solid rgba(88, 230, 255, 0.34);
+    background: radial-gradient(circle, rgba(88, 230, 255, 0) 58%, rgba(88, 230, 255, 0.08) 69%, rgba(88, 230, 255, 0) 71%);
+    box-shadow: 0 0 16px rgba(88, 230, 255, 0.2), inset 0 0 18px rgba(88, 230, 255, 0.12); animation: ringIn 0.22s ease-out;
+  }
+  .ring-line::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; border: 1px dashed rgba(176, 124, 255, 0.45); animation: spin 18s linear infinite; }
+  @keyframes ringIn { from { opacity: 0; transform: translate(-50%, -50%) scale(0.4); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .ring-btn {
+    position: absolute; left: 0; top: 0; width: var(--sz); height: var(--sz); margin: calc(var(--sz) / -2) 0 0 calc(var(--sz) / -2); padding: 0;
+    border-radius: 50%; pointer-events: auto; display: grid; place-items: center;
+    border: 1px solid color-mix(in srgb, var(--tc) 60%, transparent);
+    background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--tc) 30%, #0b1522), #070c16 80%);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55), inset 0 0 10px color-mix(in srgb, var(--tc) 25%, transparent);
+    transform: translate(var(--x), var(--y)); animation: ringPop 0.28s cubic-bezier(0.2, 1.5, 0.4, 1) backwards; animation-delay: var(--d);
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  @keyframes ringPop { from { transform: translate(calc(var(--x) * 0.55), calc(var(--y) * 0.55)) scale(0.35); opacity: 0; } }
+  .ring-btn svg { width: 60%; height: 60%; }
+  .ring-btn.hot { transform: translate(var(--x), var(--y)) scale(1.13); border-color: var(--tc); box-shadow: 0 0 16px color-mix(in srgb, var(--tc) 70%, transparent), inset 0 0 12px color-mix(in srgb, var(--tc) 40%, transparent); }
+  .ring-btn .rc {
+    position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%); padding: 0 5px; height: 15px; line-height: 13px;
+    font-family: var(--font-display); font-weight: 800; font-size: 10.5px; color: var(--gold); background: rgba(4, 10, 18, 0.95);
+    border: 1px solid rgba(255, 207, 90, 0.45); border-radius: 8px; white-space: nowrap;
+  }
+  .ring-btn .hk { position: absolute; top: -5px; right: -5px; font: 800 9px var(--font-display); color: var(--muted); background: #070c16; border: 1px solid var(--line-soft); border-radius: 6px; padding: 0 3px; line-height: 12px; }
+  .ring-btn.poor { filter: grayscale(0.75) brightness(0.7); }
+  .ring-btn.poor .rc { color: var(--red); border-color: rgba(255, 95, 116, 0.5); }
+  .ring-label {
+    position: absolute; left: 0; top: 0; padding: 6px 11px; background: rgba(5, 12, 20, 0.93); border: 1px solid var(--line); white-space: nowrap; pointer-events: none;
+    clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); text-align: center;
+  }
+  .ring-label[hidden] { display: none; }
+  .ring-label b { display: block; font-size: 14px; letter-spacing: 0.3px; }
+  .ring-label small { display: block; font-size: 12px; color: var(--muted); }
+  .ring-label small.need { color: var(--red); font-weight: 700; }
+  @media (hover: none) { .ring-btn .hk { display: none; } }
+
+  /* Slim bars under the HUD: paused, aiming */
+  .slim-bar { position: fixed; left: calc(10px + var(--safe-l)); top: calc(54px + var(--safe-t)); z-index: 7; display: flex; align-items: center; gap: 10px; padding: 5px 6px 5px 14px; white-space: nowrap; animation: slimIn 0.2s ease-out; }
+  .slim-bar[hidden] { display: none; }
+  @keyframes slimIn { from { opacity: 0; transform: translateY(-6px); } }
+  .slim-bar .btn { flex: none; height: 32px; min-width: 74px; font-size: 13px; padding: 0 10px; }
+  #paused-bar .pb-t { font-family: var(--font-display); font-weight: 800; font-size: 13px; letter-spacing: 3px; color: var(--gold); text-shadow: 0 0 10px rgba(255, 207, 90, 0.6); }
+  #paused-bar::before, #paused-bar::after { border-color: var(--gold); }
+  .slim-bar .pb-s { font-size: 13.5px; font-weight: 600; color: var(--muted); }
+  #aim-hint .pb-s b { font-weight: 800; }
+  body.is-paused #aim-hint { top: calc(100px + var(--safe-t)); }
+  body.is-paused #toast, body.is-aiming #toast { top: calc(102px + var(--safe-t)); }
+  body.is-paused.is-aiming #toast { top: calc(148px + var(--safe-t)); }
+  body.is-paused #scene { filter: saturate(0.72) brightness(0.86); }
+  #pause-btn.on { color: var(--gold); }
+  #pause-btn.on::before, #pause-btn.on::after { border-color: var(--gold); }
+
+  /* Combo words and ability names over the board */
+  .floater.combo { font-size: 19px; letter-spacing: 2px; font-style: italic; }
+  .floater.ability { font-size: 15px; letter-spacing: 2.5px; }
+  .floater.big { font-size: 22px; }
+
+  @media (max-width: 640px) {
+    #hud { flex-wrap: wrap; row-gap: 6px; }
+    #wave-ctl { order: 3; flex-basis: 100%; }
+    #paused-bar .pb-s { display: none; }
+    .slim-bar { top: calc(100px + var(--safe-t)); }
+    body.is-paused #aim-hint { top: calc(146px + var(--safe-t)); }
+  }
+  @media (max-width: 520px) { #test-pill { display: none; } }
+
   @media (max-height: 460px) {
     .pill { height: 34px; }
     .icon-btn { height: 34px; width: 38px; }
-    .tower-card { height: 50px; min-width: 144px; }
-    .tower-card .ico { width: 38px; height: 38px; }
-    #tower-info { top: calc(50px + var(--safe-t)); width: 240px; padding: 9px 10px; max-height: calc(100% - 122px - var(--safe-t) - var(--safe-b)); }
-    .tower-card.compact { height: 50px; }
-    .tower-card.compact .ico { height: 27px; }
+    #tower-info { top: calc(50px + var(--safe-t)); width: 240px; padding: 9px 10px; max-height: calc(100% - 110px - var(--safe-t) - var(--safe-b)); }
     .up-btn { min-height: 0; }
     /* Short screens: actions first, stats in two columns underneath */
     #tower-info { display: flex; flex-direction: column; }
     #tower-info .role, #tower-info .ti-buff { display: none; }
-    #tower-info .ti-up { order: 1; } #tower-info .ti-tg { order: 2; } #tower-info .info-actions { order: 3; margin-top: 8px; } #tower-info .ti-stats { order: 4; margin-top: 8px; }
+    #tower-info .ti-up { order: 1; } #tower-info .ti-tg { order: 2; } #tower-info .ti-act { order: 3; margin-top: 8px; } #tower-info .info-actions { margin-top: 0; } #tower-info .ti-stats { order: 4; margin-top: 8px; }
     #tower-info .ti-up .ti-label { margin-top: 6px; } #tower-info .ti-tg .ti-label { margin-top: 7px; }
     #tower-info .maxed { margin-top: 6px; }
     .ti-stats { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; }
@@ -313,6 +428,15 @@
     .card ul { margin: 6px 0 8px; }
     #banner { top: 26%; }
     #banner .t { font-size: 21px; }
+    .wc-btn, .wc-info, .wc-ring { height: 34px; }
+    .wc-a { font-size: 11.5px; }
+    .wc-b { font-size: 11px; }
+    .slim-bar { top: calc(48px + var(--safe-t)); }
+    .maxed.slim { display: none; }
+    .card .intro { display: none; }
+    .card ul { font-size: 13.5px; line-height: 1.32; }
+    body.is-paused #aim-hint { top: calc(90px + var(--safe-t)); }
+    body.is-paused #toast, body.is-aiming #toast { top: calc(92px + var(--safe-t)); }
   }
   @media (max-width: 520px) {
     .pill .label { display: none; }
@@ -347,8 +471,8 @@
     </div>
     <div class="pill glass" id="test-pill" hidden>TEST</div>
   </div>
+  <div id="wave-ctl" hidden></div>
   <div class="hud-group">
-    <button class="icon-btn glass" id="speed-btn" title="Game speed (F)" aria-label="Game speed">1×</button>
     <button class="icon-btn glass" id="settings-btn" title="Settings" aria-label="Settings">
       <svg viewBox="0 0 24 24"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.3 7.3 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.3 7.3 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.3 7.3 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.3 7.3 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>
     </button>
@@ -358,16 +482,16 @@
   </div>
 </div>
 
-<div id="bottom-bar" class="glass">
-  <div id="tower-cards"></div>
-  <button id="start-wave"><span id="start-wave-label">Start wave</span><small id="start-wave-sub"></small></button>
-</div>
+<div id="ability-bar"></div>
+<button class="icon-btn glass" id="speed-btn" title="Game speed (F)" aria-label="Game speed">1×</button>
+<div id="ring" hidden></div>
+<div id="paused-bar" class="glass slim-bar" hidden><span class="pb-t">PAUSED</span><span class="pb-s">Keep building</span><button class="btn" id="pb-menu">Menu</button><button class="btn primary" id="pb-resume">Resume</button></div>
+<div id="aim-hint" class="glass slim-bar" hidden><span class="pb-s" id="aim-text"></span><button class="btn" id="aim-cancel">Cancel</button></div>
 
 <div id="tower-info" class="glass" hidden></div>
 <div id="toast" class="glass"></div>
 <div id="banner"><div class="bar"><div class="t" id="banner-t"></div><div class="s" id="banner-s"></div></div></div>
 <div id="floaters"></div>
-<div id="place-hint" hidden></div>
 <div id="rotate-hint" class="glass" hidden>Turn your phone sideways for a bigger board</div>
 <div id="fps" class="glass" hidden></div>
 <div id="overlay" hidden></div>
@@ -387,8 +511,27 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
    Distances are in tiles, times in seconds.
    ===================================================================== */
 const CONTENT = {
+  /* Wave and economy rules. Times are game seconds, so they pass faster at 2× and 3×. */
+  rules: {
+    countdown: 20,        // break before the next wave; starts once the last enemy of a wave is out of the gate
+    callBonus: 1,         // coins for each second left when you call the next wave early
+    interest: 0.05,       // share of unspent coins paid when a wave is cleared...
+    interestCap: 25,      // ...up to this many coins
+    sellRefund: 0.7,      // what a tower sells for
+    breakRefund: 1,       // towers and upgrades bought in the current break sell back in full until the next wave starts
+  },
+  /* Tower combos: two towers working on the same enemy */
+  combos: {
+    cooldown: 0.5,        // seconds per enemy between combo words, so they don't flood the screen
+    shatter: { word: 'SHATTER', color: 0x7ff0ff, minHit: 40, mult: 2 },        // frozen + a hit of 40 or more: double damage, breaks the ice
+    overload: { word: 'OVERLOAD', color: 0xff5fd2, damage: 30, radius: 1.2 },  // burning + a Tesla Coil hit: the burn explodes
+    crush: { word: 'CRUSH', color: 0xffb347, window: 2, splash: 1.4 },         // pulled by a Gravity Well in the last 2 s + a mortar shell: 40% wider blast
+    exposed: { word: 'EXPOSED', color: 0x8dff6a, time: 4 },                     // stripped by Ion Pulse: hits from every tower ignore armor for 4 s
+  },
   /* Towers. `stats` is tier 1. Each branch lists tier 2 and tier 3; a tier's
-     stats are laid over the tier below it. Every number here can be tuned
+     stats are laid over the tier below it. Tier 3 also unlocks the branch's
+     `ability` (ABILITIES in the engine says what each `kind` does; `aim: true`
+     means you tap a spot on the map). Every number here can be tuned
      without touching the engine. `attack` picks the engine behaviour:
        shot    homing projectile (arrow, fireball)    bolt   straight piercing bolt
        shell   lobbed mortar shell                    chain  chain lightning
@@ -402,10 +545,14 @@ const CONTENT = {
       attack: 'shot', projectile: 'arrow', targets: true,
       stats: { damage: 13, fireRate: 1.6, range: 3.4, speed: 15, damageType: 'pierce', air: true },
       branches: {
-        a: { name: 'Marksman', color: 0xffcf5a, tiers: [
+        a: { name: 'Marksman', color: 0xffcf5a,
+          ability: { kind: 'headshot', name: 'Headshot', cd: 25, mult: 5, desc: 'The next shot hits the toughest enemy in range for 5× damage.' },
+          tiers: [
           { desc: '26 damage, 1.0/s, range 4.4', stats: { damage: 26, fireRate: 1.0, range: 4.4 } },
           { desc: 'Every 4th shot does triple damage', stats: { critEvery: 4, critMult: 3 } } ] },
-        b: { name: 'Volley', color: 0x5dffb0, tiers: [
+        b: { name: 'Volley', color: 0x5dffb0,
+          ability: { kind: 'rain', name: 'Rain of Bolts', cd: 30, aim: true, radius: 2, arrows: 20, time: 2, damage: 30, hitRadius: 0.5, desc: '20 arrows fall over 2 s in a 2-tile circle.' },
+          tiers: [
           { desc: 'Fires 2 arrows at 2 targets', stats: { shots: 2 } },
           { desc: '3 arrows, 2.2/s', stats: { shots: 3, fireRate: 2.2 } } ] },
       },
@@ -416,10 +563,14 @@ const CONTENT = {
       attack: 'shot', projectile: 'fireball', targets: true,
       stats: { damage: 10, fireRate: 0.8, range: 2.6, speed: 7, splash: 1.0, burnDps: 4, burnTime: 3, damageType: 'magic', air: false },
       branches: {
-        a: { name: 'Inferno', color: 0xffcf5a, tiers: [
+        a: { name: 'Inferno', color: 0xffcf5a,
+          ability: { kind: 'firestorm', name: 'Firestorm', cd: 35, time: 5, burn: 2, desc: 'A ring of burning ground around the tower for 5 s.' },
+          tiers: [
           { desc: 'Splash 1.5, burn 8/s', stats: { splash: 1.5, burnDps: 8 } },
           { desc: 'Leaves burning ground for 3 s', stats: { firePatch: 3 } } ] },
-        b: { name: 'Phoenix', color: 0xff5f9a, tiers: [
+        b: { name: 'Phoenix', color: 0xff5f9a,
+          ability: { kind: 'phoenix', name: 'Phoenix Dive', cd: 40, damage: 40, burn: 2, burnTime: 4, desc: 'A fire bird sweeps the road in range and burns everything it passes, flying enemies too.' },
+          tiers: [
           { desc: 'Can hit flying enemies', stats: { air: true } },
           { desc: 'Enemies it kills explode for 20 splash', stats: { explode: 20 } } ] },
       },
@@ -430,10 +581,14 @@ const CONTENT = {
       attack: 'pulse', targets: false,
       stats: { damage: 3, interval: 1.0, range: 2.4, slow: 0.3, slowTime: 1.5, damageType: 'magic', air: true },
       branches: {
-        a: { name: 'Glacier', color: 0xdffbff, tiers: [
+        a: { name: 'Glacier', color: 0xdffbff,
+          ability: { kind: 'deepFreeze', name: 'Deep Freeze', cd: 35, time: 2.5, desc: 'Freezes every enemy in range for 2.5 s.' },
+          tiers: [
           { desc: '50% slow', stats: { slow: 0.5 } },
           { desc: 'Enemies slowed for 3 s freeze for 1 s', stats: { freezeAfter: 3, freeze: 1 } } ] },
-        b: { name: 'Shatter', color: 0x7f9dff, tiers: [
+        b: { name: 'Shatter', color: 0x7f9dff,
+          ability: { kind: 'brittle', name: 'Brittle Burst', cd: 30, damage: 60, shred: 2, shredTime: 6, desc: 'Every slowed enemy in range takes 60 damage and loses 2 armor.' },
+          tiers: [
           { desc: 'Slowed enemies take 20% more damage from all towers', stats: { vuln: 0.2 } },
           { desc: '35% more damage, and 2 armor removed', stats: { vuln: 0.35, shred: 2 } } ] },
       },
@@ -444,10 +599,14 @@ const CONTENT = {
       attack: 'support', targets: false,
       stats: { range: 2.0, buffDamage: 0.15 },
       branches: {
-        a: { name: 'War Rune', color: 0xff8a5a, tiers: [
+        a: { name: 'War Rune', color: 0xff8a5a,
+          ability: { kind: 'hymn', name: 'Battle Hymn', cd: 40, time: 6, rate: 0.5, desc: 'Towers nearby fire 50% faster for 6 s.' },
+          tiers: [
           { desc: 'Towers nearby deal 25% more damage', stats: { buffDamage: 0.25 } },
           { desc: '35% more damage and 10% faster fire', stats: { buffDamage: 0.35, buffRate: 0.1 } } ] },
-        b: { name: 'Far Rune', color: 0x58e6ff, tiers: [
+        b: { name: 'Far Rune', color: 0x58e6ff,
+          ability: { kind: 'starsight', name: 'Starsight', cd: 40, time: 8, range: 0.4, desc: 'Towers nearby get 40% more range for 8 s.' },
+          tiers: [
           { desc: 'Towers nearby get 15% more range', stats: { buffRange: 0.15 } },
           { desc: '25% more range, and boosted towers never miss wraiths', stats: { buffRange: 0.25, trueSight: true } } ] },
       },
@@ -458,10 +617,14 @@ const CONTENT = {
       attack: 'aura', targets: false,
       stats: { dps: 6, range: 1.2, slow: 0.1, damageType: 'magic', air: false },
       branches: {
-        a: { name: 'Brambles', color: 0xc7ff5a, tiers: [
+        a: { name: 'Brambles', color: 0xc7ff5a,
+          ability: { kind: 'snare', name: 'Thorn Snare', cd: 30, time: 2, desc: 'Roots every enemy in its radius for 2 s.' },
+          tiers: [
           { desc: '12 damage/s, radius 1.6', stats: { dps: 12, range: 1.6 } },
           { desc: 'Roots the first enemy for 1.5 s every 8 s', stats: { rootEvery: 8, rootTime: 1.5 } } ] },
-        b: { name: 'Barbs', color: 0xff5f74, tiers: [
+        b: { name: 'Barbs', color: 0xff5f74,
+          ability: { kind: 'hemorrhage', name: 'Hemorrhage', cd: 30, time: 4, mult: 3, desc: 'Bleeds in its radius hurt 3× as fast for 4 s.' },
+          tiers: [
           { desc: 'Adds a bleed of 3/s for 4 s', stats: { bleedDps: 3, bleedTime: 4 } },
           { desc: 'Bleed spreads to nearby enemies when its target dies', stats: { bleedSpread: 1.0 } } ] },
       },
@@ -472,10 +635,14 @@ const CONTENT = {
       attack: 'bolt', targets: true,
       stats: { damage: 60, fireRate: 0.45, range: 4.0, speed: 17, pierce: 4, damageType: 'pierce', air: true },
       branches: {
-        a: { name: 'Siege Bolt', color: 0xff9a3a, tiers: [
+        a: { name: 'Siege Bolt', color: 0xff9a3a,
+          ability: { kind: 'ramShot', name: 'Ram Shot', cd: 30, damage: 400, knockback: 2, desc: 'A 400-damage bolt that goes through the whole line and knocks enemies back 2 tiles.' },
+          tiers: [
           { desc: '110 damage, ignores half of armor', stats: { damage: 110, ignoreArmor: 0.5 } },
           { desc: 'Ignores all armor and knocks enemies back', stats: { ignoreArmor: 1, knockback: 0.6 } } ] },
-        b: { name: 'Repeater', color: 0x58e6ff, tiers: [
+        b: { name: 'Repeater', color: 0x58e6ff,
+          ability: { kind: 'boltStorm', name: 'Bolt Storm', cd: 30, shots: 10, time: 2, desc: 'Fires 10 bolts in 2 s.' },
+          tiers: [
           { desc: '0.8/s, passes through 6', stats: { fireRate: 0.8, pierce: 6 } },
           { desc: '1.0/s, passes through every enemy in line', stats: { fireRate: 1.0, pierce: 99 } } ] },
       },
@@ -486,10 +653,14 @@ const CONTENT = {
       attack: 'chain', targets: true,
       stats: { damage: 22, fireRate: 0.9, range: 2.8, chains: 3, falloff: 0.2, jump: 1.6, damageType: 'energy', air: true },
       branches: {
-        a: { name: 'Storm Coil', color: 0xc9e8ff, tiers: [
+        a: { name: 'Storm Coil', color: 0xc9e8ff,
+          ability: { kind: 'thunder', name: 'Thunderstrike', cd: 35, aim: true, radius: 1.5, chains: 12, jump: 2.2, damage: 80, desc: 'Lightning hits the spot you tap and chains to 12 enemies.' },
+          tiers: [
           { desc: 'Chains to 5 enemies', stats: { chains: 5 } },
           { desc: 'Chains to 7 enemies', stats: { chains: 7 } } ] },
-        b: { name: 'Overcharge', color: 0xffe36a, tiers: [
+        b: { name: 'Overcharge', color: 0xffe36a,
+          ability: { kind: 'emp', name: 'EMP', cd: 40, time: 2, desc: 'Stuns every enemy in range for 2 s.' },
+          tiers: [
           { desc: '40 damage, 0.3 s stun', stats: { damage: 40, stun: 0.3 } },
           { desc: '0.6 s stun, 50% more damage to shields', stats: { stun: 0.6, shieldBonus: 0.5 } } ] },
       },
@@ -500,10 +671,14 @@ const CONTENT = {
       attack: 'beam', targets: true,
       stats: { beamMin: 20, beamMax: 80, rampTime: 3, range: 3.8, beams: 1, split: 1, damageType: 'energy', air: true },
       branches: {
-        a: { name: 'Focus', color: 0xffcf5a, tiers: [
+        a: { name: 'Focus', color: 0xffcf5a,
+          ability: { kind: 'overdrive', name: 'Overdrive', cd: 30, time: 5, mult: 2, desc: 'Charges to full at once and does double damage for 5 s.' },
+          tiers: [
           { desc: 'Rises to 160 damage/s', stats: { beamMax: 160 } },
           { desc: 'Keeps half its charge when it switches target', stats: { keepCharge: 0.5 } } ] },
-        b: { name: 'Prism', color: 0xc9a6ff, tiers: [
+        b: { name: 'Prism', color: 0xc9a6ff,
+          ability: { kind: 'lightFan', name: 'Light Fan', cd: 35, time: 1.5, dps: 300, desc: 'A beam sweeps across its whole range for 1.5 s at 300 damage per second.' },
+          tiers: [
           { desc: 'Splits to 2 targets at 60% each', stats: { beams: 2, split: 0.6 } },
           { desc: 'Splits to 3 targets', stats: { beams: 3 } } ] },
       },
@@ -514,10 +689,14 @@ const CONTENT = {
       attack: 'shell', targets: true,
       stats: { damage: 70, splash: 1.6, fireRate: 0.3, range: 6, minRange: 2, damageType: 'blast', air: false },
       branches: {
-        a: { name: 'Heavy Shell', color: 0xffcf5a, tiers: [
+        a: { name: 'Heavy Shell', color: 0xffcf5a,
+          ability: { kind: 'orbital', name: 'Orbital Strike', cd: 45, aim: true, radius: 2.5, delay: 1, damage: 300, desc: 'After 1 s, 300 damage lands in a 2.5-tile circle wherever you tap on the map.' },
+          tiers: [
           { desc: '130 damage, radius 1.8', stats: { damage: 130, splash: 1.8 } },
           { desc: 'Hits remove 3 armor for 4 s', stats: { shred: 3, shredTime: 4 } } ] },
-        b: { name: 'Cluster', color: 0xff7ad9, tiers: [
+        b: { name: 'Cluster', color: 0xff7ad9,
+          ability: { kind: 'carpet', name: 'Carpet Bomb', cd: 40, aim: true, radius: 2, shells: 5, gap: 1, desc: '5 shells land in a line along the road.' },
+          tiers: [
           { desc: 'Splits into 4 bomblets of 25', stats: { bomblets: 4, bombletDamage: 25 } },
           { desc: '6 bomblets, 0.45/s', stats: { bomblets: 6, fireRate: 0.45 } } ] },
       },
@@ -528,10 +707,14 @@ const CONTENT = {
       attack: 'gravity', targets: false,
       stats: { damage: 5, interval: 4, range: 2.2, pull: 1.2, insideSlow: 0.4, damageType: 'energy', air: true },
       branches: {
-        a: { name: 'Singularity', color: 0xff5fd2, tiers: [
+        a: { name: 'Singularity', color: 0xff5fd2,
+          ability: { kind: 'blackHole', name: 'Black Hole', cd: 45, aim: true, radius: 2.5, time: 3, desc: 'Pulls every enemy near the spot you tap to it for 3 s.' },
+          tiers: [
           { desc: 'Pulls every 3 s', stats: { interval: 3 } },
           { desc: 'Each pull deals 2% of max health (half on bosses)', stats: { crush: 0.02 } } ] },
-        b: { name: 'Event Horizon', color: 0x58e6ff, tiers: [
+        b: { name: 'Event Horizon', color: 0x58e6ff,
+          ability: { kind: 'dilation', name: 'Time Dilation', cd: 40, time: 5, slow: 0.6, vuln: 0.25, desc: 'Enemies in range are 60% slower and take 25% more damage for 5 s.' },
+          tiers: [
           { desc: 'Enemies inside take 15% more damage', stats: { vuln: 0.15 } },
           { desc: 'Enemies inside take 25% more damage', stats: { vuln: 0.25 } } ] },
       },
@@ -542,10 +725,14 @@ const CONTENT = {
       attack: 'drones', targets: true,
       stats: { drones: 2, damage: 8, fireRate: 2, range: 4.0, damageType: 'pierce', air: true },
       branches: {
-        a: { name: 'Swarm', color: 0xffe36a, tiers: [
+        a: { name: 'Swarm', color: 0xffe36a,
+          ability: { kind: 'swarm', name: 'Launch Swarm', cd: 40, time: 8, drones: 6, desc: '6 extra drones join for 8 s.' },
+          tiers: [
           { desc: '3 drones', stats: { drones: 3 } },
           { desc: '5 drones', stats: { drones: 5 } } ] },
-        b: { name: 'Hunter', color: 0xff5f74, tiers: [
+        b: { name: 'Hunter', color: 0xff5f74,
+          ability: { kind: 'barrage', name: 'Missile Barrage', cd: 35, missiles: 12, desc: '12 missiles hit the toughest enemies in range.' },
+          tiers: [
           { desc: 'Drones fire 30-damage missiles (0.8 radius)', stats: { missiles: true, damage: 30, splash: 0.8, fireRate: 0.7, damageType: 'blast' } },
           { desc: '50% more damage to bosses', stats: { bossBonus: 0.5 } } ] },
       },
@@ -556,10 +743,14 @@ const CONTENT = {
       attack: 'pulse', targets: false,
       stats: { damage: 8, interval: 2, range: 2.6, shred: 2, shredTime: 4, shieldStrip: 0.25, damageType: 'energy', air: true },
       branches: {
-        a: { name: 'Disruptor', color: 0xffcf5a, tiers: [
+        a: { name: 'Disruptor', color: 0xffcf5a,
+          ability: { kind: 'nullField', name: 'Null Field', cd: 45, radius: 3, time: 6, desc: 'Strips all armor and shields in a 3-tile radius.' },
+          tiers: [
           { desc: 'Removes 4 armor and 50% of shields', stats: { shred: 4, shieldStrip: 0.5 } },
           { desc: 'Interrupts a boss ability once every 15 s', stats: { interrupt: 15 } } ] },
-        b: { name: 'Overload', color: 0xff5f9a, tiers: [
+        b: { name: 'Overload', color: 0xff5f9a,
+          ability: { kind: 'ionStorm', name: 'Ion Storm', cd: 35, pulses: 5, time: 2, desc: 'Fires 5 pulses in 2 s.' },
+          tiers: [
           { desc: '20 damage, pulse every 1.5 s', stats: { damage: 20, interval: 1.5 } },
           { desc: 'Stripped enemies take 15% more Energy damage', stats: { energyVuln: 0.15 } } ] },
       },
@@ -588,6 +779,8 @@ const CONTENT = {
       // Waypoints in tile coordinates [column, row]. The first one sits just
       // off the board (the spawn portal); the last one is the crystal tile.
       path: [[-1, 2], [3, 2], [3, 7], [7, 7], [7, 2], [11, 2], [11, 6], [14, 6]],
+      // Build pads [column, row]: towers can only be built on these
+      pads: [[4, 4], [6, 4], [5, 6], [2, 5], [4, 1], [6, 1], [8, 4], [8, 8], [10, 3], [12, 4], [10, 7], [13, 7]],
       startCoins: 120,
       startLives: 20,
       towers: ['arcaneArcher', 'fireBrazier', 'frostObelisk'],
@@ -602,6 +795,7 @@ const CONTENT = {
 CONTENT.maps.testRange = {
   ...CONTENT.maps.trainingGrove,
   name: 'Test range', test: true,
+  pads: [...CONTENT.maps.trainingGrove.pads, [1, 3], [2, 8], [5, 8], [9, 1], [9, 5], [12, 1], [14, 4], [12, 8]],
   towers: Object.keys(CONTENT.towers),
   startCoins: 3000, startLives: 50,
   waves: Array.from({ length: 12 }, (_, i) => ({
@@ -1952,6 +2146,118 @@ function buildSpores() {
 }
 
 /* =====================================================================
+   BUILD PADS — towers can only be built on these glowing hex pads
+   ===================================================================== */
+const padGroup = new THREE.Group();
+scene.add(padGroup);
+let pads = [];            // { c, r, pos }
+let padMeshes = null;
+const padMarkTex = canvasTex(128, (g, S) => {
+  g.clearRect(0, 0, S, S);
+  const c = S / 2;
+  g.strokeStyle = 'rgba(255,255,255,0.95)'; g.lineJoin = 'round'; g.lineCap = 'round';
+  g.lineWidth = 5;
+  g.beginPath();
+  for (let i = 0; i <= 6; i++) { const a = (i / 6) * Math.PI * 2 + Math.PI / 6, x = c + Math.cos(a) * S * 0.36, y = c + Math.sin(a) * S * 0.36; i ? g.lineTo(x, y) : g.moveTo(x, y); }
+  g.stroke();
+  g.lineWidth = 7;
+  g.beginPath(); g.moveTo(c - 13, c); g.lineTo(c + 13, c); g.moveTo(c, c - 13); g.lineTo(c, c + 13); g.stroke();
+  g.globalAlpha = 0.45; g.lineWidth = 3;
+  for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; g.beginPath(); g.arc(c, c, S * 0.46, a + 0.2, a + 0.85); g.stroke(); }
+});
+const padMats = {
+  plate: STYLE.metal(0x1b222c, 0.5, 0.75),
+  inner: STYLE.metal(0x3a4452, 0.35, 0.85),
+  edge: STYLE.glow(0x45e6ff, 1.6),
+  mark: STYLE.holo(0x45e6ff, 0.6, padMarkTex),
+};
+function buildPads() {
+  if (padMeshes) for (const m of Object.values(padMeshes)) { padGroup.remove(m); m.dispose(); }
+  pads = (map.def.pads || []).filter(([c, r]) => map.inside(c, r) && !map.isPath(c, r)).map(([c, r], i) => ({ i, c, r, pos: map.toWorld(c, r, TILE_H) }));
+  const n = Math.max(1, pads.length);
+  padMeshes = {
+    plate: new THREE.InstancedMesh(geo('CylinderGeometry', 0.45, 0.48, 0.05, 6), padMats.plate, n),
+    inner: new THREE.InstancedMesh(geo('CylinderGeometry', 0.34, 0.36, 0.02, 6), padMats.inner, n),
+    edge: new THREE.InstancedMesh(geo('TorusGeometry', 0.47, 0.014, 4, 6), padMats.edge, n),
+    mark: new THREE.InstancedMesh(geo('PlaneGeometry', 0.62, 0.62), padMats.mark, n),
+  };
+  padMeshes.plate.receiveShadow = padMeshes.inner.receiveShadow = true;
+  padMeshes.mark.renderOrder = 3;
+  for (const m of Object.values(padMeshes)) { m.count = pads.length; padGroup.add(m); }
+  refreshPads();
+}
+const padV = new THREE.Vector3(), padQ = new THREE.Quaternion(), padS = new THREE.Vector3(), padE = new THREE.Euler(), padM4 = new THREE.Matrix4();
+/* A built-on pad keeps its plate but hides its glow and "+" mark */
+function refreshPads() {
+  if (!padMeshes) return;
+  pads.forEach((p, i) => {
+    const used = !!towerAt(p.c, p.r);
+    padQ.identity(); padS.set(1, 1, 1);
+    padMeshes.plate.setMatrixAt(i, padM4.compose(padV.set(p.pos.x, TILE_H + 0.025, p.pos.z), padQ, padS));
+    padMeshes.inner.setMatrixAt(i, padM4.compose(padV.set(p.pos.x, TILE_H + 0.055, p.pos.z), padQ, padS));
+    padS.setScalar(used ? 0.0001 : 1);
+    padQ.setFromEuler(padE.set(Math.PI / 2, 0, Math.PI / 2));
+    padMeshes.edge.setMatrixAt(i, padM4.compose(padV.set(p.pos.x, TILE_H + 0.05, p.pos.z), padQ, padS));
+    padQ.setFromEuler(padE.set(-Math.PI / 2, 0, 0));
+    padMeshes.mark.setMatrixAt(i, padM4.compose(padV.set(p.pos.x, TILE_H + 0.072, p.pos.z), padQ, padS));
+  });
+  for (const m of Object.values(padMeshes)) m.instanceMatrix.needsUpdate = true;
+}
+
+/* Ring of fire for Firestorm: bright band near the edge, clear in the middle */
+const fireRingTex = canvasTex(256, (g, S) => {
+  const c = S / 2;
+  const grd = g.createRadialGradient(c, c, 0, c, c, c);
+  grd.addColorStop(0, 'rgba(255,255,255,0)'); grd.addColorStop(0.5, 'rgba(255,255,255,0.06)'); grd.addColorStop(0.8, 'rgba(255,255,255,0.95)');
+  grd.addColorStop(0.9, 'rgba(255,255,255,0.55)'); grd.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = grd; g.fillRect(0, 0, S, S);
+});
+
+/* Phoenix Dive: a bird of fire with flapping wings */
+function makePhoenixMesh() {
+  const g = new THREE.Group();
+  const add = (color, opacity = 1) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false, toneMapped: false });
+  const shape = new THREE.Shape();
+  shape.moveTo(0, 0.06); shape.quadraticCurveTo(0.34, 0.2, 0.7, 0.05); shape.lineTo(0.52, -0.02); shape.lineTo(0.6, -0.1); shape.lineTo(0.36, -0.06); shape.lineTo(0.2, -0.16); shape.lineTo(0, -0.08);
+  const wingGeo = new THREE.ShapeGeometry(shape);
+  const wingMat = add(0xff8a3a, 1), wingTip = add(0xffe08a, 0.85);
+  const wings = [];
+  for (const side of [1, -1]) {
+    const pivot = new THREE.Group();
+    const w = new THREE.Mesh(wingGeo, wingMat);
+    w.rotation.x = Math.PI / 2;
+    const tip = new THREE.Mesh(wingGeo, wingTip);
+    tip.rotation.x = Math.PI / 2; tip.scale.set(0.6, 0.6, 0.6); tip.position.y = 0.01;
+    pivot.add(w, tip);
+    pivot.scale.x = side;
+    wings.push(pivot);
+    g.add(pivot);
+  }
+  const sprite = (color, s) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotTex, color, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); sp.scale.setScalar(s); return sp; };
+  const body = sprite(0xffb46a, 1.1), core = sprite(0xffffff, 0.42), tail = sprite(0xff5f9a, 0.8);
+  core.position.z = 0.08; tail.position.z = -0.32;
+  g.add(body, core, tail);
+  g.scale.setScalar(1.8);
+  g.userData = { wings, mats: [wingMat, wingTip, body.material, core.material, tail.material], geo: wingGeo };
+  return g;
+}
+
+/* Black Hole: a dark core inside a spinning violet disc */
+function makeBlackHoleMesh() {
+  const g = new THREE.Group();
+  const core = new THREE.Mesh(new THREE.SphereGeometry(0.24, 20, 14), new THREE.MeshBasicMaterial({ color: 0x000000 }));
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.29, 0.022, 8, 40), STYLE.glow(0xff5fd2, 3.2));
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(1.15, 48), STYLE.holo(0xb985ff, 0.85, swirlTex));
+  disc.rotation.x = -Math.PI / 2; disc.position.y = -0.38;
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotTex, color: 0x8f5dff, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }));
+  halo.scale.setScalar(1.7);
+  const light = new THREE.PointLight(0xb070ff, 4, 4, 1.6);
+  g.add(halo, disc, core, rim, light);
+  g.userData = { core, rim, disc, halo, light };
+  return g;
+}
+
+/* =====================================================================
    EFFECTS — pooled additive particles
    ===================================================================== */
 const Particles = (() => {
@@ -2000,6 +2306,16 @@ const Particles = (() => {
       grav[i] = 0;
       base[i * 3] = tmp.r; base[i * 3 + 1] = tmp.g; base[i * 3 + 2] = tmp.b;
     },
+    /* One particle with its own velocity (Black Hole pulls them inwards) */
+    one(x, y, z, vx, vy, vz, color, lifeTime = 0.5, gravity = 0) {
+      tmp.set(color);
+      const i = cursor; cursor = (cursor + 1) % MAX;
+      pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z;
+      vel[i * 3] = vx; vel[i * 3 + 1] = vy; vel[i * 3 + 2] = vz;
+      maxLife[i] = life[i] = lifeTime;
+      grav[i] = gravity;
+      base[i * 3] = tmp.r; base[i * 3 + 1] = tmp.g; base[i * 3 + 2] = tmp.b;
+    },
     update(dt) {
       for (let i = 0; i < MAX; i++) {
         if (life[i] <= 0) continue;
@@ -2026,23 +2342,25 @@ const Floaters = (() => {
   const list = [];
   const v = new THREE.Vector3();
   return {
-    add(text, at, cls) {
+    add(text, at, cls, color) {
       const el = document.createElement('div');
       el.className = 'floater ' + (cls || '');
       el.textContent = text;
+      if (color != null) el.style.color = typeof color === 'number' ? '#' + color.toString(16).padStart(6, '0') : color;
       layer.appendChild(el);
-      list.push({ el, pos: at.clone(), t: 0, life: 0.95 });
+      const big = cls === 'combo' || cls === 'ability';
+      list.push({ el, pos: at.clone(), t: 0, life: big ? 1.25 : 0.95, big });
     },
     update(dt) {
       for (let i = list.length - 1; i >= 0; i--) {
         const f = list[i];
         f.t += dt;
-        f.pos.y += dt * 0.9;
+        f.pos.y += dt * (f.big ? 0.45 : 0.9);
         const k = f.t / f.life;
         if (k >= 1) { f.el.remove(); list.splice(i, 1); continue; }
         v.copy(f.pos).project(camera);
         const x = (v.x * 0.5 + 0.5) * innerWidth, y = (-v.y * 0.5 + 0.5) * innerHeight;
-        const sc = k < 0.15 ? 0.7 + k * 2 : 1;
+        const sc = f.big ? (k < 0.1 ? 1.6 - k * 6 : 1) : k < 0.15 ? 0.7 + k * 2 : 1;
         f.el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) scale(${sc})`;
         f.el.style.opacity = String(k > 0.6 ? 1 - (k - 0.6) / 0.4 : 1);
       }
@@ -2077,7 +2395,8 @@ let nextId = 1;
 const state = {
   phase: 'title',   // title | ready | wave | won | lost
   paused: false,
-  speed: Save.data.settings.speed === 2 ? 2 : 1,
+  speed: [1, 2, 3].includes(Save.data.settings.speed) ? Save.data.settings.speed : 1,
+  menuOpen: false,  // full pause menu or settings shown over the game
   time: 0,
   lives: 0,
   coins: 0,
@@ -2088,8 +2407,12 @@ const state = {
   projectiles: [],
   zones: [],
   blasts: [],
-  stats: { kills: 0, earned: 0, leaked: 0 },
+  stats: { kills: 0, earned: 0, leaked: 0, interest: 0, combos: 0 },
   endTimer: 0,
+  countdown: -1,    // seconds left in the break before the next wave (-1: no countdown running)
+  countdownMax: 20,
+  waveLive: {},     // wave number -> enemies of that wave still to spawn or still alive
+  effects: [],      // abilities that play out over time
 };
 
 const tmpV = new THREE.Vector3();
@@ -2115,6 +2438,8 @@ function resetGame() {
   for (const t of state.towers) { scene.remove(t.mesh); removeTowerExtras(t); }
   for (const p of state.projectiles) releaseProjectileMesh(p.mesh);
   for (const z of state.zones) scene.remove(z.mesh);
+  for (const f of state.effects) if (f.dispose) f.dispose();
+  state.effects = [];
   clearFx();
   Fx.clear();
   state.zones = [];
@@ -2128,32 +2453,109 @@ function resetGame() {
   state.lives = map.def.startLives;
   state.coins = map.def.startCoins;
   lastHud = {};
-  state.stats = { kills: 0, earned: 0, leaked: 0 };
+  state.stats = { kills: 0, earned: 0, leaked: 0, interest: 0, combos: 0 };
   state.endTimer = 0;
   state.paused = false;
+  state.menuOpen = false;
+  state.countdown = -1;
+  state.waveLive = {};
+  comboRecent.length = 0;
   Particles.clear();
   Floaters.clear();
-  cancelBuild();
+  closeRing();
+  cancelAim();
   deselect();
+  rangeFlash = null;
+  abHover = null;
+  refreshPads();
+  updatePauseUi();
   if (crystal) { crystal.hurt = 0; crystal.group.scale.setScalar(1); }
   updateHud(true);
 }
 
-/* ---------- Waves ---------- */
+/* ---------- Waves ----------
+   The first wave waits for Start. After that, a countdown begins once the
+   last enemy of a wave is out of the gate, and the next wave starts on its own
+   at zero. Calling it early pays coins for the seconds left. The time before
+   wave 1 and each countdown are "breaks": anything bought in a break sells
+   back in full until the next wave starts. */
+const nextWaveDef = () => map.def.waves[state.waveIndex] || null;
+const inBreak = () => state.phase === 'ready' || (state.phase === 'wave' && state.countdown >= 0);
+
+/* Start button, Call button and the Enter key all come here */
 function startWave() {
-  if (state.phase !== 'ready') return;
-  const wave = map.def.waves[state.waveIndex];
+  if (isUiBlocked()) return;
+  if (state.phase === 'ready') launchWave();
+  else if (state.phase === 'wave' && state.countdown >= 0) callEarly();
+}
+function callEarly() {
+  const secs = Math.max(0, Math.ceil(state.countdown));
+  const bonus = secs * CONTENT.rules.callBonus;
+  if (bonus > 0) {
+    state.coins += bonus;
+    state.stats.earned += bonus;
+    hudPop('coins-pill', `+${bonus} early call`);
+    bumpPill('coins-pill');
+  }
+  Events.emit('callEarly', { seconds: secs, bonus });
+  launchWave(bonus);
+}
+function launchWave(bonus = 0) {
+  const wave = nextWaveDef();
   if (!wave) return;
-  state.spawners = wave.groups.map((g) => ({ enemy: g.enemy, remaining: g.count, interval: g.interval, timer: g.delay || 0, hp: g.hp || 1 }));
-  state.waveIndex++;
+  const n = state.waveIndex + 1;
+  for (const g of wave.groups) state.spawners.push({ wave: n, enemy: g.enemy, remaining: g.count, interval: g.interval, timer: g.delay || 0, hp: g.hp || 1 });
+  state.waveLive[n] = (state.waveLive[n] || 0) + wave.groups.reduce((a, g) => a + g.count, 0);
+  state.waveIndex = n;
   state.phase = 'wave';
-  const sub = waveText(wave);
-  banner(`WAVE ${state.waveIndex} INCOMING`, sub);
-  Events.emit('waveStart', { index: state.waveIndex });
+  state.countdown = -1;
+  for (const t of state.towers) t.fresh = 0;    // the break is over: refunds go back to normal
+  banner(`WAVE ${n} INCOMING`, bonus ? `Called early · +${bonus} coins` : waveText(wave));
+  Events.emit('waveStart', { index: n, early: bonus > 0 });
+  updateHud();
+  if (selected) renderInfo(true);
+}
+function beginBreak() {
+  state.countdown = state.countdownMax = CONTENT.rules.countdown;
+  Events.emit('breakStart', { next: state.waveIndex + 1 });
   updateHud();
 }
+/* Every enemy of wave n is gone (killed or leaked) */
+function enemyGone(e) {
+  const n = e.wave;
+  if (!n || state.waveLive[n] == null) return;
+  if (--state.waveLive[n] <= 0) waveCleared(n);
+}
+function waveCleared(n) {
+  delete state.waveLive[n];
+  if (state.lives <= 0 || n >= map.def.waves.length) return;   // the last wave ends the map instead
+  const R = CONTENT.rules;
+  const gain = Math.min(R.interestCap, Math.floor(state.coins * R.interest));
+  if (gain > 0) {
+    state.coins += gain;
+    state.stats.earned += gain;
+    state.stats.interest += gain;
+    hudPop('coins-pill', `+${gain} interest`);
+    bumpPill('coins-pill');
+  }
+  Events.emit('waveClear', { index: n, interest: gain });
+  // Only announce it when the board is quiet, so it never covers an incoming wave
+  if (state.countdown >= 0 && !state.spawners.length && !Object.keys(state.waveLive).length) {
+    const left = Math.ceil(state.countdown);
+    banner(`WAVE ${n} CLEARED`, gain ? `+${gain} interest · next wave in ${left} s` : `Next wave in ${left} s`, 'clear');
+  }
+}
+/* Test range: clear the board and jump ahead one wave */
+function skipWave() {
+  for (const e of state.enemies) { e.alive = false; e.dissolve = true; e.wave = 0; }
+  state.spawners = [];
+  state.waveLive = {};
+  if (state.phase === 'ready') { if (state.waveIndex < map.def.waves.length - 1) state.waveIndex++; }
+  else if (nextWaveDef()) { if (state.countdown >= 0) launchWave(); else beginBreak(); }
+  updateHud(true);
+}
 
-function spawnEnemy(key, hpMult = 1) {
+function spawnEnemy(key, hpMult = 1, wave = 0) {
   const def = CONTENT.enemies[key];
   const bodyMat = new THREE.MeshStandardMaterial({ color: def.color, roughness: 0.65 });
   const mesh = MODELS.enemies[def.model](def, bodyMat);
@@ -2165,7 +2567,8 @@ function spawnEnemy(key, hpMult = 1) {
     slowAmt: 0, slowT: 0, vulnAmt: 0, vulnT: 0, shredAmt: 0, shredT: 0, eVulnAmt: 0, eVulnT: 0,
     burnAmt: 0, burnT: 0, burnSrc: null, bleedAmt: 0, bleedT: 0, bleedSrc: null, bleedSpread: 0, bleedMax: 0,
     holdT: 0, holdKind: '', chill: 0, chillT: 0, freezeCd: 0, interruptCd: 0, shove: 0, curSpeed: def.speed,
-    shield: def.shield || 0, maxShield: def.shield || 0,
+    shield: def.shield || 0, maxShield: def.shield || 0, wave,
+    pulledT: 0, exposedT: 0, exposedShown: false, comboCd: {},
     pos: new THREE.Vector3(), prev: new THREE.Vector3(), yaw: 0,
     mesh, bodyMat, hb, flash: 0, anim: Math.random() * 6, spawnT: 0,
   };
@@ -2309,7 +2712,14 @@ const Fx = (() => {
 /* ---------- Tower stats, buffs and upgrade costs ---------- */
 const DAMAGE_TYPES = { pierce: 'Pierce', magic: 'Magic', energy: 'Energy', blast: 'Blast' };
 const TARGETING = [['first', 'First', 'Furthest along the path'], ['last', 'Last', 'Closest to the gate'], ['strong', 'Strong', 'Most health'], ['close', 'Close', 'Nearest to the tower']];
-const TOWER_RULES = { tier2Cost: 1.2, tier3Cost: 2, sellRefund: 0.7 };
+const TOWER_RULES = { tier2Cost: 1.2, tier3Cost: 2 };
+const COMBO = CONTENT.combos;
+/* Selling: 70% back, but anything bought in the current break comes back in full */
+function sellValue(t) {
+  const R = CONTENT.rules;
+  return Math.floor((t.spent - t.fresh) * R.sellRefund + t.fresh * R.breakRefund);
+}
+const sellLabel = (t) => `${t.fresh > 0 && t.fresh >= t.spent ? 'Undo' : 'Sell'} +${sellValue(t)}`;
 
 function towerStats(def, tier, branch) {
   const s = { ...def.stats };
@@ -2319,30 +2729,35 @@ function towerStats(def, tier, branch) {
 function upgradeCost(def, nextTier) {
   return Math.round((def.cost * (nextTier === 2 ? TOWER_RULES.tier2Cost : TOWER_RULES.tier3Cost)) / 5) * 5;
 }
-const noBuff = () => ({ damage: 0, rate: 0, range: 0, trueSight: false, from: 0 });
+const noBuff = () => ({ damage: 0, rate: 0, range: 0, trueSight: false, from: 0, boost: '' });
 const tRange = (t) => t.s.range * (1 + t.buff.range);
 const tDmg = (t) => 1 + t.buff.damage;
 const tRate = (t) => (t.s.fireRate || 1) * (1 + t.buff.rate);
 const tInterval = (t) => t.s.interval / (1 + t.buff.rate);
 
-/* Rune Shrines: each tower takes the strongest boost on offer (they don't stack) */
+/* Rune Shrines: each tower takes the strongest boost on offer (they don't stack).
+   Battle Hymn and Starsight add to their shrine's boost while they run. */
 function updateBuffs() {
   for (const t of state.towers) {
     const b = t.buff;
-    b.damage = b.rate = b.range = 0; b.trueSight = false; b.from = 0;
+    b.damage = b.rate = b.range = 0; b.trueSight = false; b.from = 0; b.boost = '';
   }
   for (const sh of state.towers) {
     if (sh.def.attack !== 'support') continue;
     const r = sh.s.range, s = sh.s;
+    const ab = sh.abT > 0 ? abilityOf(sh) : null;
+    const hymn = ab && ab.kind === 'hymn' ? ab.rate : 0;
+    const sight = ab && ab.kind === 'starsight' ? ab.range : 0;
     for (const t of state.towers) {
       if (t === sh || t.def.attack === 'support') continue;
       const dx = t.pos.x - sh.pos.x, dz = t.pos.z - sh.pos.z;
       if (dx * dx + dz * dz > r * r + 0.01) continue;
       const b = t.buff;
       b.damage = Math.max(b.damage, s.buffDamage || 0);
-      b.rate = Math.max(b.rate, s.buffRate || 0);
-      b.range = Math.max(b.range, s.buffRange || 0);
+      b.rate = Math.max(b.rate, (s.buffRate || 0) + hymn);
+      b.range = Math.max(b.range, (s.buffRange || 0) + sight);
       b.trueSight = b.trueSight || !!s.trueSight;
+      if (hymn) b.boost = 'hymn'; else if (sight && !b.boost) b.boost = 'sight';
       b.from++;
     }
   }
@@ -2381,6 +2796,23 @@ function damageEnemy(e, amount, type, src, o = {}) {
     Floaters.add('MISS', tmpV.copy(e.pos).setY(0.9), '');
     return 0;
   }
+  // SHATTER: a frozen enemy hit hard takes double and the ice breaks
+  if (!o.cont && e.holdKind === 'freeze' && e.holdT > 0 && amount >= COMBO.shatter.minHit) {
+    amount *= COMBO.shatter.mult;
+    e.holdT = 0; e.holdKind = '';
+    const at = hitPoint(e, new THREE.Vector3());
+    Particles.burst(at, { count: 18, color: 0xdffbff, speed: 3.2, up: 2.2, lifeTime: 0.55, gravity: 7 });
+    Particles.burst(at, { count: 8, color: 0x7ff0ff, speed: 1.6, up: 1.2, lifeTime: 0.35, gravity: 2 });
+    Fx.flash(at, 0x7ff0ff, 1.6, 0.25);
+    Fx.ring(e.pos, 0.1, 0.8, 0xdffbff, 0.3, { thick: true });
+    comboPop(e, 'shatter');
+  }
+  // EXPOSED: after an Ion Pulse strip, other towers' hits ignore armor
+  let pierceAll = false;
+  if (!o.cont && e.exposedT > 0 && src && src.key !== 'ionPulse') {
+    pierceAll = true;
+    if (!e.exposedShown) { e.exposedShown = true; comboPop(e, 'exposed'); }
+  }
   let mult = e.def.resist && e.def.resist[type] != null ? e.def.resist[type] : 1;
   if (e.vulnT > 0) mult *= 1 + e.vulnAmt;
   if (type === 'energy' && e.eVulnT > 0) mult *= 1 + e.eVulnAmt;
@@ -2393,7 +2825,7 @@ function damageEnemy(e, amount, type, src, o = {}) {
     dmg -= soak / k;
   }
   if (!o.cont && dmg > 0) {
-    const armor = Math.max(0, (e.def.armor || 0) - (e.shredT > 0 ? e.shredAmt : 0)) * (1 - (o.ignoreArmor || 0));
+    const armor = Math.max(0, (e.def.armor || 0) - (e.shredT > 0 ? e.shredAmt : 0)) * (pierceAll ? 0 : 1 - (o.ignoreArmor || 0));
     dmg = Math.max(1, dmg - armor);
   }
   e.hp -= dmg;
@@ -2416,6 +2848,37 @@ function splashAt(at, radius, damage, type, src, o = {}) {
     damageEnemy(e, damage, type, src, o);
   }
   return hits;
+}
+
+/* ---------- Combos: two towers working on one enemy ---------- */
+/* The combo word pops over the enemy (once per 0.5 s per enemy and combo) */
+function comboPop(e, kind) {
+  const c = COMBO[kind];
+  state.stats.combos++;
+  Events.emit('combo', { kind, enemy: e });
+  if ((e.comboCd[kind] || 0) > state.time) return;
+  e.comboCd[kind] = state.time + COMBO.cooldown;
+  // One word per clump: skip it if the same word just popped close by
+  for (let i = comboRecent.length - 1; i >= 0; i--) {
+    const r = comboRecent[i];
+    if (r.time < state.time - 0.4) comboRecent.splice(i, 1);
+    else if (r.kind === kind && flatDist2(r.pos, e.pos) < 1.5 * 1.5) return;
+  }
+  comboRecent.push({ kind, pos: e.pos.clone(), time: state.time });
+  Floaters.add(c.word, tmpV.copy(e.pos).setY(1.2), 'combo', c.color);
+}
+const comboRecent = [];
+/* OVERLOAD: a Tesla Coil hit on a burning enemy makes the burn explode */
+function overload(t, e) {
+  const c = COMBO.overload;
+  e.burnT = 0;
+  state.blasts.push({ pos: e.pos.clone(), radius: c.radius, damage: c.damage * tDmg(t), type: 'energy', src: t, color: c.color, air: true, overload: true });
+  comboPop(e, 'overload');
+}
+/* EXPOSED starts (or is refreshed) when Ion Pulse strips an enemy */
+function expose(e) {
+  if (e.exposedT <= 0) e.exposedShown = false;
+  e.exposedT = COMBO.exposed.time;
 }
 
 function killEnemy(e, src) {
@@ -2463,9 +2926,8 @@ function leak(e) {
 /* ---------- Towers ---------- */
 function canBuildAt(c, r, key) {
   const def = CONTENT.towers[key];
-  if (!map.inside(c, r)) return { ok: false, why: 'Off the board' };
-  if (map.isPath(c, r)) return { ok: false, why: "Can't build on the path" };
-  if (towerAt(c, r)) return { ok: false, why: 'Tile already taken' };
+  if (!padAt(c, r)) return { ok: false, why: 'Towers go on the glowing pads' };
+  if (towerAt(c, r)) return { ok: false, why: 'This pad is taken' };
   if (state.coins < def.cost) return { ok: false, why: `Need ${def.cost - state.coins} more coins` };
   return { ok: true };
 }
@@ -2496,10 +2958,13 @@ function buildTower(c, r, key) {
     mesh: null, clip: null, scanRing: null, cooldown: 0.45, targetId: 0, kills: 0, dealt: 0, spent: def.cost,
     yaw: 0, recoil: 0, popT: 0, targeting: 'first', shotCount: 0, ramp: 0, beamTargets: [], drones: [],
     active: false, rootCd: 2,
+    fresh: inBreak() ? def.cost : 0,   // coins spent in the current break (refunded in full)
+    abCd: 0, abMax: 0, abT: 0, headshot: 0, burst: null, fanAng: 0,
   };
   t.mesh = makeTowerMesh(t);
   state.towers.push(t);
   state.coins -= def.cost;
+  refreshPads();
   syncDrones(t);
   Particles.burst(tmpV.copy(pos).setY(TILE_H + 0.05), { count: 16, color: def.color, speed: 1.8, up: 0.5, lifeTime: 0.45, gravity: 2 });
   Particles.burst(tmpV.copy(pos).setY(0.5), { count: 10, color: STYLE.palette.rune, speed: 0.6, up: 2.2, lifeTime: 0.8, gravity: 0 });
@@ -2517,9 +2982,11 @@ function upgradeTower(t, branch) {
   if (state.coins < cost) { toast(`Need ${cost - state.coins} more coins`, 'warn'); return false; }
   state.coins -= cost;
   t.spent += cost;
+  if (inBreak()) t.fresh += cost;
   t.tier = next;
   t.branch = br;
   t.s = towerStats(t.def, t.tier, t.branch);
+  if (t.tier === 3) { t.abCd = 0; t.abT = 0; t.burst = null; t.headshot = 0; }
   t.anchors = null;
   // Swap in the upgraded model and print it in again
   const old = t.mesh;
@@ -2535,6 +3002,7 @@ function upgradeTower(t, branch) {
   Fx.ring(t.pos, 0.2, 1.3, bc, 0.5, { thick: true });
   Fx.flash(at, bc, 1.6, 0.35);
   Floaters.add(`TIER ${t.tier}`, at.clone().setY(1.4), 'up');
+  if (t.tier === 3 && abilityOf(t)) Floaters.add(abilityOf(t).name.toUpperCase() + ' READY', at.clone().setY(1.0), 'ability', bc);
   Events.emit('towerUpgraded', { tower: t });
   updateHud();
   renderInfo(true);
@@ -2547,11 +3015,16 @@ function removeTowerExtras(t) {
   if (t.beamFx) { t.beamFx.forEach((b) => { scene.remove(b.core, b.glow); b.core.material.dispose(); b.glow.material.dispose(); }); t.beamFx = null; }
   if (t.buffRing) { scene.remove(t.buffRing); t.buffRing.material.dispose(); t.buffRing = null; }
   if (t.scanRing) { scene.remove(t.scanRing); t.scanRing = null; }
+  if (t.statusRing) { scene.remove(t.statusRing); t.statusRing.material.dispose(); t.statusRing = null; }
+  if (t.zoneFx) { scene.remove(t.zoneFx); t.zoneFx.material.dispose(); t.zoneFx = null; }
+  if (t.fanFx) { scene.remove(t.fanFx.core, t.fanFx.glow); t.fanFx.core.material.dispose(); t.fanFx.glow.material.dispose(); t.fanFx = null; }
 }
 
 function sellTower(t) {
-  const refund = Math.floor(t.spent * TOWER_RULES.sellRefund);
+  const refund = sellValue(t);
   state.coins += refund;
+  if (aiming && aiming.tower === t) cancelAim();
+  if (abHover === t) abHover = null;
   removeTowerExtras(t);
   const ring = makeScanRing(t.def.color);
   ring.scale.setScalar((t.mesh.userData.radius || 0.45) * t.mesh.scale.x);
@@ -2560,6 +3033,7 @@ function sellTower(t) {
   t.mesh.traverse((o) => { if (o.material && o.material.emissive) { o.material.emissive.setHex(t.def.color); o.material.emissiveIntensity = Math.max(o.material.emissiveIntensity, 0.5); } });
   fx.vanishing.push({ mesh: t.mesh, clip: t.clip, ring, top, base: t.pos.y, t: 0, dur: 0.42 });
   state.towers = state.towers.filter((x) => x !== t);
+  refreshPads();
   const at = t.pos.clone().setY(0.5);
   Particles.burst(at, { count: 14, color: 0xffcf5a, speed: 1.6, up: 2, lifeTime: 0.6 });
   Particles.burst(at, { count: 10, color: t.def.color, speed: 0.5, up: 2.4, lifeTime: 0.7, gravity: 0 });
@@ -2657,33 +3131,46 @@ function addProjectile(p) {
 }
 
 /* Homing shot: arrows, fireballs and drone missiles */
-function fireShot(t, target, from) {
+function fireShot(t, target, from, o = {}) {
   const s = t.s;
   t.shotCount++;
-  const crit = s.critEvery && t.shotCount % s.critEvery === 0;
+  const crit = !o.headshot && s.critEvery && t.shotCount % s.critEvery === 0;
   const kind = t.def.projectile;
   const look = kind === 'arrow' ? 'arrow' : 'orb';
-  const color = crit ? 0xffcf5a : kind === 'fireball' && t.branch === 'b' ? 0xff6aa8 : t.def.color;
+  const color = o.headshot ? 0xfff0b0 : crit ? 0xffcf5a : kind === 'fireball' && t.branch === 'b' ? 0xff6aa8 : t.def.color;
   addProjectile({
-    kind, tower: t, target, color, crit,
-    damage: s.damage * tDmg(t) * (crit ? s.critMult : 1), type: s.damageType, speed: s.speed,
+    kind, tower: t, target, color, crit: crit || !!o.headshot, headshot: !!o.headshot,
+    damage: s.damage * tDmg(t) * (crit ? s.critMult : 1) * (o.mult || 1), type: s.damageType, speed: s.speed * (o.headshot ? 1.5 : 1),
     pos: (from || muzzleOf(t)).clone(), aim: hitPoint(target, new THREE.Vector3()),
-    mesh: getProjectileMesh(look, color, kind === 'fireball' ? 1.25 : crit ? 1.35 : 1),
+    mesh: getProjectileMesh(look, color, kind === 'fireball' ? 1.25 : o.headshot ? 1.9 : crit ? 1.35 : 1),
   });
+}
+/* The enemy in range with the most health (Headshot, Missile Barrage) */
+function toughestInRange(t) {
+  let best = null;
+  for (const e of enemiesInRange(t)) if (!best || e.hp > best.hp) best = e;
+  return best;
+}
+function enemiesInRange(t, range = tRange(t), filter = null) {
+  const out = [], r2 = range * range;
+  for (const e of state.enemies) if (canHit(t, e) && flatDist2(e.pos, t.pos) <= r2 && (!filter || filter(e))) out.push(e);
+  return out;
 }
 
 /* Ballista bolt: flies straight, hitting every enemy on its line up to `pierce` */
-function fireBolt(t, target) {
+function fireBolt(t, target, o = {}) {
   const s = t.s;
   const from = muzzleOf(t).clone();
   const lead = predictPos(target, from.distanceTo(target.pos) / s.speed, new THREE.Vector3());
   lead.y = target.pos.y + target.def.hitHeight;
   const dir = lead.sub(from).normalize();
   const aim = from.clone().addScaledVector(dir, 10);
+  const color = o.color || (t.branch === 'a' ? 0xff9a3a : t.def.color);
   addProjectile({
-    kind: 'bolt', tower: t, color: t.def.color, damage: s.damage * tDmg(t), type: s.damageType, speed: s.speed,
-    pos: from, dir, aim, travel: 0, maxTravel: tRange(t) + 1.2, hit: new Set(), pierceLeft: s.pierce,
-    mesh: getProjectileMesh('arrow', t.branch === 'a' ? 0xff9a3a : t.def.color, 1.9),
+    kind: 'bolt', tower: t, color, damage: o.damage || s.damage * tDmg(t), type: s.damageType, speed: s.speed,
+    pos: from, dir, aim, travel: 0, maxTravel: tRange(t) + (o.reach || 1.2), hit: new Set(), pierceLeft: o.pierce || s.pierce,
+    knockback: o.knockback, ignoreArmor: o.ignoreArmor, ram: !!o.ram,
+    mesh: getProjectileMesh('arrow', color, o.size || 1.9),
   });
 }
 
@@ -2696,25 +3183,36 @@ function fireShell(t, target, o = {}) {
   to.y = PATH_H;
   addProjectile({
     kind: 'shell', tower: t, color: o.color || t.def.color, from, to, flight, arc: o.arc || 1.4 + Math.sqrt(flatDist2(from, to)) * 0.18,
-    damage: (o.damage || s.damage) * tDmg(t), splash: o.splash || s.splash, type: s.damageType, bomblet: !!o.bomblet,
+    damage: (o.damage || s.damage) * tDmg(t), splash: o.splash || s.splash, type: s.damageType, bomblet: !!o.bomblet, noSplit: !!o.noSplit,
     pos: from.clone(), aim: to.clone(), mesh: getProjectileMesh('orb', o.color || t.def.color, o.bomblet ? 0.6 : 1.5),
   });
 }
 
 function shellLanded(p) {
   const t = p.tower, s = t.s;
-  const hits = splashAt(p.to, p.splash, p.damage, p.type, t, {
+  // CRUSH: a shell landing on enemies a Gravity Well pulled in the last 2 s blasts 40% wider
+  let splash = p.splash;
+  if (!p.bomblet) {
+    const r2 = (p.splash + 0.18) * (p.splash + 0.18);
+    const pulled = state.enemies.find((e) => e.alive && e.pulledT > 0 && !e.def.flying && flatDist2(e.pos, p.to) <= r2);
+    if (pulled) {
+      splash *= COMBO.crush.splash;
+      comboPop(pulled, 'crush');
+      Fx.ring(p.to, splash * 0.4, splash * 1.05, COMBO.crush.color, 0.5, { thick: true });
+    }
+  }
+  const hits = splashAt(p.to, splash, p.damage, p.type, t, {
     groundOnly: true,
     onHit: s.shred && !p.bomblet ? (e) => addEffect(e, 'shred', s.shred, s.shredTime || 4) : null,
   });
-  Fx.ring(p.to, 0.2, p.splash, p.color, p.bomblet ? 0.3 : 0.45, { thick: true });
+  Fx.ring(p.to, 0.2, splash, p.color, p.bomblet ? 0.3 : 0.45, { thick: true });
   Fx.flash(tmpV.copy(p.to).setY(0.35), p.color, p.bomblet ? 0.9 : 2.2, p.bomblet ? 0.2 : 0.32);
-  Fx.disc(p.to, p.splash * 0.9, p.color, p.bomblet ? 0.25 : 0.5, 0.45);
+  Fx.disc(p.to, splash * 0.9, p.color, p.bomblet ? 0.25 : 0.5, 0.45);
   Particles.burst(tmpV.copy(p.to).setY(0.25), { count: p.bomblet ? 6 : 22, color: p.color, speed: p.bomblet ? 1.5 : 3.2, up: 2.2, lifeTime: 0.55, gravity: 5 });
   if (!p.bomblet) {
     Particles.burst(tmpV.copy(p.to).setY(0.3), { count: 10, color: 0xffffff, speed: 1.2, up: 1.5, lifeTime: 0.3, gravity: 2 });
     if (Save.data.settings.shake && hits > 0) camShake = Math.min(1, camShake + 0.12);
-    if (s.bomblets) {
+    if (s.bomblets && !p.noSplit) {
       for (let i = 0; i < s.bomblets; i++) {
         const a = (i / s.bomblets) * Math.PI * 2 + Math.random() * 0.6, r = 0.55 + Math.random() * 0.75;
         fireShell(t, null, { from: tmpV.copy(p.to).setY(0.3), to: new THREE.Vector3(p.to.x + Math.cos(a) * r, 0, p.to.z + Math.sin(a) * r), flight: 0.32 + Math.random() * 0.18, arc: 0.55, damage: s.bombletDamage, splash: 0.6, bomblet: true, color: 0xff7ad9 });
@@ -2741,7 +3239,13 @@ function shotLanded(p) {
   } else {
     if (p.target.alive) {
       damageEnemy(p.target, p.damage, p.type, t, { boss: s.bossBonus });
-      if (p.crit) { Floaters.add(Math.round(p.damage) + '!', tmpV.copy(p.pos).setY(p.pos.y + 0.4), 'gold'); Fx.flash(p.pos, 0xffcf5a, 1.2, 0.25); }
+      if (p.headshot) {
+        Floaters.add('HEADSHOT ' + Math.round(p.damage), tmpV.copy(p.pos).setY(p.pos.y + 0.5), 'ability', 0xffe7a8);
+        Fx.flash(p.pos, 0xfff0b0, 2.4, 0.32);
+        Fx.ring(p.target.pos, 0.1, 0.9, 0xffcf5a, 0.35, { thick: true });
+        Particles.burst(p.pos, { count: 16, color: 0xffe7a8, speed: 3, up: 1.6, lifeTime: 0.4, gravity: 5 });
+        if (Save.data.settings.shake) camShake = Math.min(1, camShake + 0.15);
+      } else if (p.crit) { Floaters.add(Math.round(p.damage) + '!', tmpV.copy(p.pos).setY(p.pos.y + 0.4), 'gold'); Fx.flash(p.pos, 0xffcf5a, 1.2, 0.25); }
     }
     Particles.burst(p.pos, { count: 8, color: p.color, speed: 2.8, up: 1.1, lifeTime: 0.26, gravity: 6 });
     Particles.burst(p.pos, { count: 3, color: 0xffffff, speed: 0.6, up: 0.4, lifeTime: 0.14, gravity: 0 });
@@ -2749,9 +3253,9 @@ function shotLanded(p) {
 }
 
 /* Burning ground left by Inferno fireballs */
-function makeZoneMesh(radius, color) {
+function makeZoneMesh(radius, color, ring = false) {
   const g = new THREE.Group();
-  const disc = new THREE.Mesh(new THREE.CircleGeometry(radius, 32), new THREE.MeshBasicMaterial({ color, map: dotTex, transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(radius, ring ? 64 : 32), new THREE.MeshBasicMaterial({ color, map: ring ? fireRingTex : dotTex, transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
   disc.rotation.x = -Math.PI / 2;
   disc.position.y = PATH_H + 0.02;
   disc.renderOrder = 4;
@@ -2765,20 +3269,28 @@ function makeZoneMesh(radius, color) {
 function fireChain(t, first) {
   const s = t.s;
   const from = muzzleOf(t).clone();
-  let cur = first, prevPt = from, dmg = s.damage * tDmg(t);
+  chainLightning(t, from, first, { chains: s.chains, jump: s.jump, damage: s.damage * tDmg(t), falloff: s.falloff, stun: s.stun, color: t.def.color });
+  Fx.flash(from, t.def.color, 1.3, 0.2);
+}
+/* Lightning that jumps from enemy to enemy. A burning enemy it hits OVERLOADs. */
+function chainLightning(t, from, first, o) {
+  const s = t.s;
+  let cur = first, prevPt = from, dmg = o.damage;
   const hit = new Set();
-  const jump2 = s.jump * s.jump;
-  for (let i = 0; i < s.chains && cur; i++) {
+  const jump2 = o.jump * o.jump;
+  for (let i = 0; i < o.chains && cur; i++) {
     hit.add(cur);
     const pt = hitPoint(cur, new THREE.Vector3());
-    Fx.lightning(prevPt, pt, t.def.color, 0.16, i === 0 ? 0.16 : 0.12);
-    Fx.flash(pt, t.def.color, 0.8, 0.18);
+    if (i > 0 || !o.skipFirst) Fx.lightning(prevPt, pt, o.color, 0.16, i === 0 ? 0.16 : 0.12);
+    Fx.flash(pt, o.color, 0.8, 0.18);
     Particles.burst(pt, { count: 5, color: 0xdff4ff, speed: 2, up: 1, lifeTime: 0.2, gravity: 2 });
     const target = cur;
+    const burning = target.burnT > 0;
     damageEnemy(target, dmg, s.damageType, t, { shieldBonus: s.shieldBonus });
-    if (s.stun && target.alive) hold(target, 'stun', s.stun);
+    if (o.stun && target.alive) hold(target, 'stun', o.stun);
+    if (burning) overload(t, target);
     prevPt = pt;
-    dmg *= 1 - s.falloff;
+    dmg *= 1 - o.falloff;
     // Next: nearest enemy to this one that hasn't been hit
     let next = null, nd = Infinity;
     for (const e of state.enemies) {
@@ -2788,7 +3300,6 @@ function fireChain(t, first) {
     }
     cur = next;
   }
-  Fx.flash(from, t.def.color, 1.3, 0.2);
 }
 
 /* ---------- Pulses (Frost Obelisk, Ion Pulse) ---------- */
@@ -2809,6 +3320,7 @@ function firePulse(t) {
       Particles.burst(tmpV.copy(e.pos).setY(0.35), { count: 3, color: 0xbff4ff, speed: 0.8, up: 0.8, lifeTime: 0.4, gravity: 1 });
     } else {
       addEffect(e, 'shred', s.shred, s.shredTime);
+      expose(e);
       if (s.shieldStrip && e.maxShield > 0) e.shield = Math.max(0, e.shield - e.maxShield * s.shieldStrip);
       if (s.energyVuln) addEffect(e, 'eVuln', s.energyVuln, s.shredTime);
       if (s.interrupt && e.def.boss && (e.interruptCd || 0) <= 0) { e.interrupted = true; e.interruptCd = s.interrupt; Floaters.add('INTERRUPTED', tmpV.copy(e.pos).setY(1.2), 'up'); }
@@ -2852,6 +3364,7 @@ function fireGravity(t) {
     if (!canHit(t, e) || flatDist2(e.pos, t.pos) > r2) continue;
     const run = runs.find((ru) => e.dist >= ru.a - 0.2 && e.dist <= ru.b + 0.2);
     if (run) e.shove += Math.max(-s.pull, Math.min(s.pull, run.best - e.dist));
+    e.pulledT = COMBO.crush.window;
     damageEnemy(e, s.damage * tDmg(t), s.damageType, t);
     if (s.crush) damageEnemy(e, e.maxHp * s.crush * (e.def.boss ? 0.5 : 1) * tDmg(t), s.damageType, t, { cont: true });
     Fx.seg(hitPoint(e, new THREE.Vector3()), core, color, 0.035, 0.3, 0.6);
@@ -2899,7 +3412,9 @@ function makeDroneMesh(t) {
   return g;
 }
 function syncDrones(t) {
-  const want = t.def.attack === 'drones' ? t.s.drones : 0;
+  const ab = abilityOf(t);
+  const extra = ab && ab.kind === 'swarm' && t.abT > 0 ? ab.drones : 0;   // Launch Swarm
+  const want = t.def.attack === 'drones' ? t.s.drones + extra : 0;
   // Rebuild so drones match the branch look
   for (const d of t.drones) scene.remove(d.mesh);
   const old = t.drones;
@@ -2946,8 +3461,22 @@ function updateDrones(t, dt) {
 function updateTower(t, dt) {
   const s = t.s;
   t.cooldown -= dt;
+  if (t.abCd > 0) t.abCd -= dt;
+  if (t.abT > 0) { t.abT -= dt; if (t.abT <= 0) { t.abT = 0; abilityEnded(t); } }
+  const ab = t.abT > 0 ? abilityOf(t) : null;     // a timed ability running right now
   switch (t.def.attack) {
     case 'shot': {
+      // Headshot: the armed shot goes to the toughest enemy in range, straight away
+      if (t.headshot) {
+        const best = toughestInRange(t);
+        if (best) {
+          t.yaw = Math.atan2(best.pos.x - t.pos.x, best.pos.z - t.pos.z);
+          fireShot(t, best, null, { mult: t.headshot, headshot: true });
+          t.headshot = 0; t.cooldown = 1 / tRate(t); t.recoil = 1;
+          Events.emit('towerFire', { tower: t });
+          break;
+        }
+      }
       const tg = pickTargets(t, s.shots || 1).slice();
       t.targetId = tg.length ? tg[0].id : 0;
       if (tg.length) {
@@ -2966,7 +3495,13 @@ function updateTower(t, dt) {
       if (tg) {
         t.yaw = Math.atan2(tg.pos.x - t.pos.x, tg.pos.z - t.pos.z);
         if (t.cooldown <= 0) { fireBolt(t, tg); t.cooldown = 1 / tRate(t); t.recoil = 1; Events.emit('towerFire', { tower: t }); }
+        // Bolt Storm: extra bolts on a fast timer
+        if (t.burst) {
+          t.burst.timer -= dt;
+          if (t.burst.timer <= 0) { fireBolt(t, tg); t.burst.left--; t.burst.timer += t.burst.gap; t.recoil = 1; }
+        }
       } else if (t.cooldown < 0) t.cooldown = 0;
+      if (t.burst && (t.burst.left <= 0 || (t.burst.life -= dt) <= 0)) t.burst = null;
       break;
     }
     case 'shell': {
@@ -2986,17 +3521,31 @@ function updateTower(t, dt) {
       break;
     }
     case 'beam': {
+      const over = ab && ab.kind === 'overdrive' ? ab.mult : 1;     // Overdrive: full charge, double damage
+      if (over > 1) t.ramp = 1;
       const tg = pickTargets(t, s.beams).slice();
       const primary = tg.length ? tg[0].id : 0;
-      if (primary !== t.targetId) t.ramp = primary && s.keepCharge ? t.ramp * s.keepCharge : 0;
+      if (primary !== t.targetId && over === 1) t.ramp = primary && s.keepCharge ? t.ramp * s.keepCharge : 0;
       t.targetId = primary;
       t.beamTargets = tg;
       t.beamOn = tg.length > 0;
       if (tg.length) {
         t.yaw = Math.atan2(tg[0].pos.x - t.pos.x, tg[0].pos.z - t.pos.z);
         t.ramp = Math.min(1, t.ramp + dt / s.rampTime);
-        const dps = (s.beamMin + (s.beamMax - s.beamMin) * t.ramp) * tDmg(t) * (tg.length > 1 || s.beams > 1 ? s.split : 1);
+        const dps = (s.beamMin + (s.beamMax - s.beamMin) * t.ramp) * tDmg(t) * (tg.length > 1 || s.beams > 1 ? s.split : 1) * over;
         for (const e of tg) damageEnemy(e, dps * dt, s.damageType, t, { cont: true });
+      }
+      // Light Fan: one more beam sweeps a full circle around the turret
+      if (ab && ab.kind === 'lightFan') {
+        t.fanAng += ((Math.PI * 2) / ab.time) * dt;
+        const r = tRange(t), dx = Math.sin(t.fanAng), dz = Math.cos(t.fanAng);
+        for (const e of state.enemies) {
+          if (!canHit(t, e)) continue;
+          const px = e.pos.x - t.pos.x, pz = e.pos.z - t.pos.z;
+          const along = px * dx + pz * dz;
+          if (along < 0 || along > r || Math.abs(px * dz - pz * dx) > 0.42) continue;
+          damageEnemy(e, ab.dps * tDmg(t) * dt, s.damageType, t, { cont: true });
+        }
       }
       break;
     }
@@ -3005,16 +3554,24 @@ function updateTower(t, dt) {
         if (anyInRange(t)) { firePulse(t); t.cooldown = tInterval(t); Events.emit('towerFire', { tower: t }); }
         else t.cooldown = 0;
       }
+      // Ion Storm: extra pulses on a fast timer
+      if (t.burst) {
+        t.burst.timer -= dt;
+        if (t.burst.timer <= 0) { firePulse(t); t.burst.left--; t.burst.timer += t.burst.gap; }
+        if (t.burst.left <= 0 || (t.burst.life -= dt) <= 0) t.burst = null;
+      }
       break;
     }
     case 'gravity': {
       const r2 = tRange(t) ** 2;
+      const dil = ab && ab.kind === 'dilation' ? ab : null;          // Time Dilation
       let any = false;
       for (const e of state.enemies) {
         if (!canHit(t, e) || flatDist2(e.pos, t.pos) > r2) continue;
         any = true;
-        addEffect(e, 'slow', s.insideSlow, 0.2);
-        if (s.vuln) addEffect(e, 'vuln', s.vuln, 0.2);
+        addEffect(e, 'slow', dil ? Math.max(dil.slow, s.insideSlow) : s.insideSlow, 0.2);
+        const v = (s.vuln || 0) + (dil ? dil.vuln : 0);
+        if (v) addEffect(e, 'vuln', v, 0.2);
       }
       t.active = any;
       if (t.cooldown <= 0) {
@@ -3026,6 +3583,7 @@ function updateTower(t, dt) {
     case 'aura': {
       const r2 = tRange(t) ** 2;
       const dps = s.dps * tDmg(t);
+      const hemo = ab && ab.kind === 'hemorrhage' ? ab : null;       // Hemorrhage: bleeds hurt 3× as fast
       let any = false, first = null;
       for (const e of state.enemies) {
         if (!canHit(t, e) || flatDist2(e.pos, t.pos) > r2) continue;
@@ -3034,7 +3592,8 @@ function updateTower(t, dt) {
         addEffect(e, 'slow', s.slow, 0.2);
         if (s.bleedDps) { addEffect(e, 'bleed', s.bleedDps * tDmg(t), s.bleedTime); e.bleedSrc = t; e.bleedSpread = s.bleedSpread || 0; e.bleedMax = s.bleedTime; }
         damageEnemy(e, dps * dt, s.damageType, t, { cont: true });
-        if (Math.random() < dt * 4 * Q.fx) Particles.burst(tmpV.copy(e.pos).setY(0.15), { count: 2, color: s.bleedDps ? 0xff5f74 : 0x8dff6a, speed: 1, up: 1.4, lifeTime: 0.35, gravity: 5 });
+        if (hemo && e.bleedT > 0) damageEnemy(e, e.bleedAmt * (hemo.mult - 1) * dt, 'magic', t, { cont: true });
+        if (Math.random() < dt * (hemo ? 12 : 4) * Q.fx) Particles.burst(tmpV.copy(e.pos).setY(0.15), { count: 2, color: s.bleedDps ? 0xff5f74 : 0x8dff6a, speed: 1, up: 1.4, lifeTime: 0.35, gravity: 5 });
       }
       t.active = any;
       if (s.rootEvery) {
@@ -3059,22 +3618,502 @@ function updateTower(t, dt) {
 }
 
 /* =====================================================================
+   ABILITIES — one per tier-3 branch. The numbers live on the branch in
+   CONTENT; each `kind` here says what happens. Cooldowns run on game time,
+   so at 3× a 30 s cooldown passes in 10 real seconds.
+   ===================================================================== */
+const abilityOf = (t) => (t && t.tier >= 3 && t.branch ? t.def.branches[t.branch].ability || null : null);
+const branchColor = (t) => (t.branch ? t.def.branches[t.branch].color : t.def.color);
+/* Runs every step until update() returns false; draw() runs every frame */
+function addTimed(f) { state.effects.push(f); return f; }
+
+/* Every 0.1 tiles along the road, for finding the road near a tapped spot */
+function pathSamples() {
+  if (map._samples) return map._samples;
+  const out = [];
+  for (let d = 0; d <= map.total + 1e-6; d += 0.1) { const p = new THREE.Vector3(); samplePath(map, d, p); out.push({ d, p }); }
+  return (map._samples = out);
+}
+function nearestPathDist(at) {
+  let best = 0, bd = Infinity;
+  for (const s of pathSamples()) { const d = flatDist2(s.p, at); if (d < bd) { bd = d; best = s.d; } }
+  return best;
+}
+/* Stretches of road inside a circle, each with its point closest to the centre */
+function pathRuns(center, radius) {
+  const runs = [];
+  let cur = null;
+  for (const s of pathSamples()) {
+    const dd = Math.sqrt(flatDist2(s.p, center));
+    if (dd <= radius) {
+      if (!cur) { cur = { a: s.d, b: s.d, best: s.d, bestD: dd }; runs.push(cur); }
+      cur.b = s.d;
+      if (dd < cur.bestD) { cur.bestD = dd; cur.best = s.d; }
+    } else cur = null;
+  }
+  return runs;
+}
+/* Carpet Bomb: five spots one tile apart along the road nearest the tap */
+function carpetSpots(at, ab) {
+  const d0 = nearestPathDist(at), half = (ab.shells - 1) / 2, out = [];
+  for (let i = 0; i < ab.shells; i++) {
+    const d = Math.min(map.total - 0.4, Math.max(0.9, d0 + (i - half) * ab.gap));
+    const p = new THREE.Vector3();
+    samplePath(map, d, p);
+    out.push(p);
+  }
+  return out;
+}
+/* A projectile that falls straight onto a spot */
+function dropProjectile(t, from, to, color, size, speed, onLand) {
+  return addProjectile({ kind: 'drop', tower: t, color, pos: from, to, aim: to.clone(), speed, onLand, mesh: getProjectileMesh('arrow', color, size) });
+}
+
+const ABILITIES = {
+  /* Arcane Archer · Marksman: the next shot goes to the toughest enemy for 5× */
+  headshot: {
+    use(t, ab) { t.headshot = ab.mult; },
+  },
+  /* Arcane Archer · Volley: arrows rain down on a spot */
+  rain: {
+    use(t, ab, at) {
+      const color = 0xd8ffe8;
+      let left = ab.arrows, timer = 0;
+      const gap = ab.time / ab.arrows;
+      Fx.ring(at, ab.radius * 0.95, ab.radius, branchColor(t), ab.time + 0.4, { opacity: 0.6 });
+      Fx.disc(at, ab.radius, branchColor(t), ab.time + 0.3, 0.18);
+      addTimed({
+        update(dt) {
+          timer -= dt;
+          while (timer <= 0 && left > 0) {
+            timer += gap; left--;
+            const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * ab.radius;
+            const to = new THREE.Vector3(at.x + Math.cos(a) * r, PATH_H + 0.06, at.z + Math.sin(a) * r);
+            const from = to.clone().add(new THREE.Vector3(-0.9 + Math.random() * 0.4, 6.5, 1.4 + Math.random() * 0.4));
+            dropProjectile(t, from, to, color, 1.25, 17, (p) => {
+              splashAt(p.to, ab.hitRadius, ab.damage * tDmg(t), 'pierce', t);
+              Fx.ring(p.to, 0.05, ab.hitRadius, color, 0.25);
+              Particles.burst(tmpV.copy(p.to).setY(0.2), { count: 6, color, speed: 1.8, up: 1.2, lifeTime: 0.3, gravity: 6 });
+            });
+          }
+          return left > 0;
+        },
+      });
+    },
+  },
+  /* Fire Brazier · Inferno: a ring of burning ground around the tower */
+  firestorm: {
+    use(t, ab) {
+      const r = tRange(t);
+      state.zones.push({ pos: new THREE.Vector3(t.pos.x, 0, t.pos.z), radius: r, inner: 0.45, time: ab.time, tower: t, burnDps: t.s.burnDps * ab.burn, ring: true, mesh: makeZoneMesh(r, 0xff7a2e, true) });
+      Fx.ring(t.pos, 0.4, r, 0xffcf5a, 0.55, { thick: true });
+      Fx.flash(muzzleOf(t).clone(), 0xffb347, 2.4, 0.35);
+      Particles.burst(muzzleOf(t).clone(), { count: 30, color: 0xff7a2e, speed: 3, up: 2.5, lifeTime: 0.7, gravity: 2 });
+    },
+  },
+  /* Fire Brazier · Phoenix: a fire bird flies along the road in range */
+  phoenix: {
+    use(t, ab) {
+      const pts = [muzzleOf(t).clone()];
+      for (const run of pathAnchors(t)) {
+        for (let d = run.a; d <= run.b + 1e-6; d += 0.25) { const p = new THREE.Vector3(); samplePath(map, d, p); p.y = 0.6; pts.push(p); }
+      }
+      pts.push(t.pos.clone().setY(1.1));
+      const bird = makePhoenixMesh();
+      bird.position.copy(pts[0]);
+      scene.add(bird);
+      const pos = pts[0].clone(), prev = pos.clone(), dir = new THREE.Vector3(0, 0, 1), hit = new Set();
+      let seg = 0, along = 0;
+      const burn = t.s.burnDps * ab.burn * tDmg(t);
+      addTimed({
+        update(dt) {
+          prev.copy(pos);
+          let move = 7.5 * dt;
+          while (move > 0 && seg < pts.length - 1) {
+            const L = pts[seg].distanceTo(pts[seg + 1]);
+            if (along + move < L) { along += move; move = 0; } else { move -= L - along; along = 0; seg++; }
+          }
+          if (seg >= pts.length - 1) return false;
+          const a = pts[seg], b = pts[seg + 1];
+          pos.lerpVectors(a, b, along / Math.max(1e-6, a.distanceTo(b)));
+          dir.subVectors(b, a);
+          for (const e of state.enemies) {
+            if (!e.alive || hit.has(e) || flatDist2(e.pos, pos) > 0.75 * 0.75) continue;
+            hit.add(e);
+            damageEnemy(e, ab.damage * tDmg(t), 'magic', t);
+            if (e.alive) { addEffect(e, 'burn', burn, ab.burnTime); e.burnSrc = t; }
+            Particles.burst(hitPoint(e, new THREE.Vector3()), { count: 10, color: 0xff7a3a, speed: 2, up: 1.6, lifeTime: 0.45, gravity: 2 });
+          }
+          return true;
+        },
+        draw(dt, tt, vdt, alpha) {
+          bird.position.lerpVectors(prev, pos, alpha);
+          if (dir.lengthSq() > 1e-6) bird.lookAt(tmpV.copy(bird.position).add(dir));
+          const flap = Math.sin(tt * 20) * 0.6;
+          bird.userData.wings[0].rotation.z = flap; bird.userData.wings[1].rotation.z = -flap;
+          if (vdt > 0) {
+            Particles.burst(bird.position, { count: 4, color: Math.random() < 0.5 ? 0xff7a3a : 0xffd27a, speed: 0.8, up: 0.5, lifeTime: 0.55, gravity: -0.6 });
+            Particles.trail(bird.position, 0xff5f9a, 0.3);
+          }
+        },
+        dispose() {
+          Fx.flash(bird.position.clone(), 0xffb46a, 1.8, 0.3);
+          scene.remove(bird);
+          bird.userData.mats.forEach((m) => m.dispose());
+          bird.userData.geo.dispose();
+        },
+      });
+    },
+  },
+  /* Frost Obelisk · Glacier: freeze everything in range */
+  deepFreeze: {
+    needsTarget: true,
+    use(t, ab) {
+      const r = tRange(t);
+      for (const e of enemiesInRange(t)) {
+        hold(e, 'freeze', ab.time);
+        Particles.burst(tmpV.copy(e.pos).setY(0.45), { count: 10, color: 0xdffbff, speed: 1.4, up: 1.4, lifeTime: 0.55 });
+      }
+      Fx.ring(t.pos, 0.3, r, 0xdffbff, 0.7, { thick: true });
+      Fx.ring(t.pos, 0.2, r * 0.75, 0x8fe8ff, 0.9);
+      Fx.disc(t.pos, r, 0x8fe8ff, 0.8, 0.35);
+      Fx.flash(muzzleOf(t).clone(), 0xdffbff, 2.6, 0.4);
+      Particles.burst(muzzleOf(t).clone(), { count: 30, color: 0xdffbff, speed: 2.6, up: 1.5, lifeTime: 0.8, gravity: 1 });
+    },
+  },
+  /* Frost Obelisk · Shatter: slowed enemies take a hit and lose armor */
+  brittle: {
+    needsTarget: true,
+    filter: (e) => e.slowT > 0 || e.holdKind === 'freeze',
+    use(t, ab) {
+      const from = muzzleOf(t).clone();
+      for (const e of enemiesInRange(t, tRange(t), this.filter)) {
+        const shred = (e.shredT > 0 ? e.shredAmt : 0) + ab.shred;
+        Fx.lightning(from, hitPoint(e, new THREE.Vector3()), 0x9fb4ff, 0.22, 0.08, 0.8);
+        Particles.burst(hitPoint(e, new THREE.Vector3()), { count: 12, color: 0xbfd0ff, speed: 2.4, up: 1.6, lifeTime: 0.45, gravity: 6 });
+        damageEnemy(e, ab.damage * tDmg(t), 'magic', t);
+        if (e.alive) addEffect(e, 'shred', shred, ab.shredTime);
+      }
+      Fx.ring(t.pos, 0.3, tRange(t), 0x7f9dff, 0.5, { thick: true });
+      Fx.flash(from, 0x9fb4ff, 2.2, 0.3);
+    },
+  },
+  /* Rune Shrine · War Rune: towers nearby fire faster for a while */
+  hymn: {
+    use(t, ab) { t.abT = ab.time; Fx.ring(t.pos, 0.3, tRange(t), 0xffcf5a, 0.6, { thick: true }); Fx.flash(muzzleOf(t).clone(), 0xffcf5a, 2, 0.35); },
+  },
+  /* Rune Shrine · Far Rune: towers nearby reach further for a while */
+  starsight: {
+    use(t, ab) { t.abT = ab.time; Fx.ring(t.pos, 0.3, tRange(t), 0x58e6ff, 0.6, { thick: true }); Fx.flash(muzzleOf(t).clone(), 0x58e6ff, 2, 0.35); },
+  },
+  /* Thornwall · Brambles: root everything in its radius */
+  snare: {
+    needsTarget: true,
+    use(t, ab) {
+      for (const e of enemiesInRange(t)) {
+        hold(e, 'root', ab.time);
+        Fx.ring(e.pos, 0.7, 0.15, 0xc7ff5a, 0.5, { thick: true });
+        Particles.burst(tmpV.copy(e.pos).setY(0.1), { count: 10, color: 0x8dff6a, speed: 0.8, up: 1.8, lifeTime: 0.6, gravity: 3 });
+      }
+      Fx.ring(t.pos, 0.2, tRange(t), 0x8dff6a, 0.5, { thick: true });
+    },
+  },
+  /* Thornwall · Barbs: bleeds in its radius hurt 3× as fast */
+  hemorrhage: {
+    use(t, ab) {
+      t.abT = ab.time;
+      const s = t.s;
+      for (const e of enemiesInRange(t)) { addEffect(e, 'bleed', s.bleedDps * tDmg(t), s.bleedTime); e.bleedSrc = t; e.bleedSpread = s.bleedSpread || 0; e.bleedMax = s.bleedTime; }
+      Fx.ring(t.pos, tRange(t), 0.3, 0xff3a4e, 0.5, { thick: true });
+    },
+  },
+  /* Ballista · Siege Bolt: one huge bolt through the whole line */
+  ramShot: {
+    needsTarget: true,
+    use(t, ab) {
+      const tg = pickTargets(t, 1)[0];
+      t.yaw = Math.atan2(tg.pos.x - t.pos.x, tg.pos.z - t.pos.z);
+      fireBolt(t, tg, { damage: ab.damage * tDmg(t), pierce: 99, knockback: ab.knockback, ignoreArmor: 1, size: 3.2, color: 0xffd28a, reach: 6, ram: true });
+      t.cooldown = Math.max(t.cooldown, 0.6);
+      Fx.flash(muzzleOf(t).clone(), 0xffd28a, 2.4, 0.3);
+      if (Save.data.settings.shake) camShake = Math.min(1, camShake + 0.25);
+    },
+  },
+  /* Ballista · Repeater: a fast burst of bolts */
+  boltStorm: {
+    needsTarget: true,
+    use(t, ab) { t.burst = { left: ab.shots, gap: ab.time / ab.shots, timer: 0, life: 6 }; },
+  },
+  /* Tesla Coil · Storm Coil: lightning from the sky, chaining far */
+  thunder: {
+    use(t, ab, at) {
+      let first = null, bd = ab.radius * ab.radius;
+      for (const e of state.enemies) { if (!canHit(t, e)) continue; const d = flatDist2(e.pos, at); if (d < bd) { bd = d; first = e; } }
+      const sky = new THREE.Vector3(at.x + 0.8, 9, at.z - 1.8);
+      const ground = first ? hitPoint(first, new THREE.Vector3()) : at.clone().setY(TILE_H);
+      Fx.lightning(sky, ground, 0xc9e8ff, 0.32, 0.45);
+      Fx.lightning(sky, ground, 0xffffff, 0.22, 0.3);
+      Fx.flash(ground, 0xc9e8ff, 3.2, 0.4);
+      Fx.ring(ground, 0.2, 1.5, 0xc9e8ff, 0.45, { thick: true });
+      Particles.burst(ground, { count: 26, color: 0xdff4ff, speed: 3, up: 2, lifeTime: 0.5, gravity: 4 });
+      const m = muzzleOf(t).clone();
+      Fx.lightning(m, m.clone().setY(m.y + 1.4), t.def.color, 0.25, 0.18);
+      if (Save.data.settings.shake) camShake = Math.min(1, camShake + 0.3);
+      if (first) chainLightning(t, ground, first, { chains: ab.chains, jump: ab.jump, damage: ab.damage * tDmg(t), falloff: 0.06, color: 0xc9e8ff, skipFirst: true });
+      else splashAt(at, 0.8, ab.damage * 0.5 * tDmg(t), 'energy', t);
+    },
+  },
+  /* Tesla Coil · Overcharge: stun everything in range */
+  emp: {
+    needsTarget: true,
+    use(t, ab) {
+      const from = muzzleOf(t).clone(), r = tRange(t);
+      for (const e of enemiesInRange(t)) { hold(e, 'stun', ab.time); Fx.lightning(from, hitPoint(e, new THREE.Vector3()), 0xffe36a, 0.25, 0.12, 0.7); }
+      Fx.ring(t.pos, 0.3, r, 0xffe36a, 0.55, { thick: true });
+      Fx.ring(t.pos, 0.2, r * 1.1, 0xffffff, 0.45, { opacity: 0.6 });
+      Fx.disc(t.pos, r, 0xffe36a, 0.45, 0.3);
+      Fx.flash(from, 0xffe36a, 2.8, 0.35);
+    },
+  },
+  /* Laser Turret · Focus: full charge, double damage */
+  overdrive: {
+    use(t, ab) { t.ramp = 1; t.abT = ab.time; Fx.flash(muzzleOf(t).clone(), 0xffcf5a, 2.2, 0.35); Fx.ring(t.pos, 0.2, 1.2, 0xffcf5a, 0.4, { thick: true }); },
+  },
+  /* Laser Turret · Prism: a beam sweeps a full circle */
+  lightFan: {
+    needsTarget: true,
+    use(t, ab) { t.abT = ab.time; t.fanAng = t.yaw; Fx.flash(muzzleOf(t).clone(), 0xc9a6ff, 2.2, 0.35); },
+  },
+  /* Plasma Mortar · Heavy Shell: a strike from orbit after a short warning */
+  orbital: {
+    use(t, ab, at) {
+      const c = branchColor(t);
+      const ring = new THREE.Mesh(new THREE.RingGeometry(0.9, 1, 64), STYLE.holo(c, 0.9));
+      ring.rotation.x = -Math.PI / 2; ring.position.set(at.x, TILE_H + 0.03, at.z); ring.renderOrder = 7;
+      const beam = Fx.makeSeg(c);
+      scene.add(ring, beam);
+      const sky = new THREE.Vector3(at.x, 14, at.z), gnd = at.clone().setY(TILE_H);
+      const m = muzzleOf(t).clone();
+      Fx.flash(m, c, 2, 0.3);
+      Fx.seg(m, m.clone().setY(9), c, 0.1, 0.35, 0.9);
+      let time = ab.delay;
+      addTimed({
+        update(dt) {
+          time -= dt;
+          if (time > 0) return true;
+          splashAt(at, ab.radius, ab.damage * tDmg(t), 'blast', t);
+          Fx.seg(sky, gnd, 0xffffff, 0.45, 0.35, 1);
+          Fx.seg(sky, gnd, c, 1.4, 0.5, 0.6);
+          Fx.ring(at, 0.3, ab.radius, c, 0.6, { thick: true });
+          Fx.ring(at, 0.2, ab.radius * 1.3, 0xffffff, 0.45, { opacity: 0.7 });
+          Fx.disc(at, ab.radius, c, 0.7, 0.6);
+          Fx.flash(tmpV.copy(at).setY(0.6), 0xffffff, 5, 0.45);
+          Particles.burst(tmpV.copy(at).setY(0.3), { count: 46, color: c, speed: 4.5, up: 3, lifeTime: 0.8, gravity: 5, spread: 3 });
+          Particles.burst(tmpV.copy(at).setY(0.3), { count: 20, color: 0xffffff, speed: 2, up: 4, lifeTime: 0.5, gravity: 3 });
+          if (Save.data.settings.shake) camShake = Math.min(1, camShake + 0.6);
+          Events.emit('explosion', { at, big: true });
+          return false;
+        },
+        draw(dt, tt) {
+          const k = Math.max(0, time / ab.delay);
+          ring.scale.setScalar(ab.radius * (1 + k * 0.6));
+          ring.material.opacity = 0.55 + Math.sin(tt * 30) * 0.3;
+          beam.material.opacity = (1 - k) * 0.55 + Math.random() * 0.15;
+          Fx.place(beam, sky, gnd, 0.03 + (1 - k) * 0.14);
+        },
+        dispose() { scene.remove(ring, beam); ring.geometry.dispose(); ring.material.dispose(); beam.material.dispose(); },
+      });
+    },
+  },
+  /* Plasma Mortar · Cluster: five shells along the road */
+  carpet: {
+    use(t, ab, at) {
+      const spots = carpetSpots(at, ab);
+      let i = 0, timer = 0;
+      addTimed({
+        update(dt) {
+          timer -= dt;
+          while (timer <= 0 && i < spots.length) {
+            fireShell(t, null, { to: spots[i], noSplit: true, flight: 0.85 + i * 0.03 });
+            Fx.flash(muzzleOf(t).clone(), 0xff7ad9, 1.3, 0.2);
+            t.recoil = 1;
+            i++; timer += 0.13;
+          }
+          return i < spots.length;
+        },
+      });
+    },
+  },
+  /* Gravity Well · Singularity: drag every enemy near a spot into it */
+  blackHole: {
+    use(t, ab, at) {
+      const d0 = nearestPathDist(at);
+      const center = new THREE.Vector3();
+      samplePath(map, d0, center);
+      const runs = pathRuns(center, ab.radius + 0.3);
+      const hole = makeBlackHoleMesh();
+      hole.position.set(center.x, 0.6, center.z);
+      scene.add(hole);
+      let time = ab.time, age = 0;
+      const r2 = ab.radius * ab.radius;
+      Fx.ring(center, ab.radius, 0.2, 0xff5fd2, 0.5, { thick: true });
+      addTimed({
+        update(dt) {
+          time -= dt; age += dt;
+          for (const e of state.enemies) {
+            if (!e.alive || flatDist2(e.pos, center) > r2) continue;
+            const run = runs.find((ru) => e.dist >= ru.a - 0.3 && e.dist <= ru.b + 0.3);
+            if (!run) continue;
+            e.dist += Math.max(-4 * dt, Math.min(4 * dt, run.best - e.dist));
+            addEffect(e, 'slow', 0.85, 0.2);
+            e.pulledT = COMBO.crush.window;
+          }
+          return time > 0;
+        },
+        draw(dt, tt, vdt) {
+          const u = hole.userData;
+          const k = Math.min(1, age * 4) * Math.min(1, time * 3);
+          hole.scale.setScalar(0.2 + 0.8 * k);
+          u.disc.rotation.z -= dt * 5;
+          u.rim.rotation.x = Math.PI / 2 + Math.sin(tt * 3) * 0.3;
+          u.halo.material.opacity = 0.6 + Math.sin(tt * 9) * 0.2;
+          if (vdt > 0) for (let n = 0; n < 3; n++) {
+            const a = Math.random() * Math.PI * 2, r = 1.4 + Math.random() * 0.8;
+            Particles.one(center.x + Math.cos(a) * r, 0.3 + Math.random() * 0.5, center.z + Math.sin(a) * r, -Math.cos(a) * r * 2.2, 0.2, -Math.sin(a) * r * 2.2, Math.random() < 0.5 ? 0xb985ff : 0xff5fd2, 0.42, 0);
+          }
+        },
+        dispose() {
+          Fx.flash(tmpV.copy(center).setY(0.6), 0xff5fd2, 2.4, 0.35);
+          Fx.ring(center, 0.2, ab.radius, 0xb985ff, 0.4, { thick: true });
+          scene.remove(hole);
+          hole.traverse((o) => { if (o.material) o.material.dispose(); if (o.geometry && !o.isSprite) o.geometry.dispose(); });   // sprites share one shape
+        },
+      });
+    },
+  },
+  /* Gravity Well · Event Horizon: slow time inside the well */
+  dilation: {
+    use(t, ab) { t.abT = ab.time; Fx.ring(t.pos, tRange(t), 0.4, 0x58e6ff, 0.6, { thick: true }); Fx.flash(muzzleOf(t).clone(), 0x58e6ff, 2, 0.35); },
+  },
+  /* Drone Hive · Swarm: six more drones for a while */
+  swarm: {
+    use(t, ab) {
+      t.abT = ab.time;
+      syncDrones(t);
+      Particles.burst(muzzleOf(t).clone(), { count: 24, color: 0xffe36a, speed: 2.4, up: 2, lifeTime: 0.6, gravity: 1 });
+      Fx.flash(muzzleOf(t).clone(), 0xffe36a, 2, 0.3);
+    },
+  },
+  /* Drone Hive · Hunter: missiles at the toughest enemies in range */
+  barrage: {
+    needsTarget: true,
+    use(t, ab) {
+      let left = ab.missiles, timer = 0, i = 0;
+      addTimed({
+        update(dt) {
+          timer -= dt;
+          while (timer <= 0 && left > 0) {
+            const list = enemiesInRange(t).sort((a, b) => b.hp - a.hp);
+            if (!list.length) { left = 0; break; }
+            const tg = list[i % Math.min(list.length, 4)];
+            i++; left--; timer += 0.07;
+            const from = muzzleOf(t).clone().add(tmpV.set((Math.random() - 0.5) * 0.5, 0.15, (Math.random() - 0.5) * 0.5));
+            addProjectile({ kind: 'missile', lob: 1.8, tower: t, target: tg, color: 0xff7a5a, damage: t.s.damage * tDmg(t), type: t.s.damageType, speed: 6.5, pos: from, aim: hitPoint(tg, new THREE.Vector3()), mesh: getProjectileMesh('orb', 0xff7a5a, 0.7) });
+            t.recoil = 1;
+          }
+          return left > 0;
+        },
+      });
+    },
+  },
+  /* Ion Pulse · Disruptor: strip all armor and shields nearby */
+  nullField: {
+    needsTarget: true,
+    range: (t, ab) => ab.radius,
+    use(t, ab) {
+      const from = muzzleOf(t).clone();
+      for (const e of enemiesInRange(t, ab.radius)) {
+        e.shield = 0;
+        addEffect(e, 'shred', 99, ab.time);
+        expose(e);
+        Fx.seg(from, hitPoint(e, new THREE.Vector3()), 0x44ffd5, 0.05, 0.3, 0.9);
+      }
+      Fx.ring(t.pos, 0.3, ab.radius, 0x44ffd5, 0.6, { thick: true });
+      Fx.disc(t.pos, ab.radius, 0x44ffd5, 0.5, 0.35);
+      Fx.flash(from, 0x44ffd5, 2.6, 0.35);
+    },
+  },
+  /* Ion Pulse · Overload: five pulses in quick succession */
+  ionStorm: {
+    needsTarget: true,
+    use(t, ab) { t.burst = { left: ab.pulses, gap: ab.time / ab.pulses, timer: 0, life: 4 }; },
+  },
+};
+
+/* Press the ability button: instant ones fire now, tap-a-spot ones wait for a tap */
+function useAbility(t) {
+  const ab = abilityOf(t);
+  if (!ab || !state.towers.includes(t) || isUiBlocked()) return false;
+  if (aiming && aiming.tower === t) { cancelAim(); return false; }
+  if (t.abCd > 0) { toast(`${ab.name} is ready in ${Math.ceil(t.abCd)} s`, 'warn'); return false; }
+  if (ab.aim) { startAim(t, ab); return true; }
+  const A = ABILITIES[ab.kind];
+  if (A.needsTarget && !enemiesInRange(t, A.range ? A.range(t, ab) : tRange(t), A.filter || null).length) {
+    toast(A.filter ? 'No slowed enemies in range' : 'No enemies in range', 'warn');
+    return false;
+  }
+  A.use(t, ab);
+  afterAbility(t, ab);
+  return true;
+}
+function afterAbility(t, ab) {
+  t.abCd = t.abMax = ab.cd;
+  t.recoil = 1;
+  const c = branchColor(t);
+  Floaters.add(ab.name.toUpperCase(), t.pos.clone().setY(1.6), 'ability', c);
+  Fx.ring(t.pos, 0.25, 1.0, c, 0.45, { thick: true });
+  Events.emit('ability', { tower: t, kind: ab.kind });
+  updateAbilityUi(true);
+  if (selected === t) renderInfo();
+}
+function abilityEnded(t) {
+  const ab = abilityOf(t);
+  if (ab && ab.kind === 'swarm') syncDrones(t);
+}
+
+/* =====================================================================
    SIMULATION STEP (fixed timestep)
    ===================================================================== */
 const EFFECTS = ['slow', 'vuln', 'shred', 'eVuln', 'burn', 'bleed'];
 function step(dt) {
   state.time += dt;
 
-  // Spawning
+  // Waves: spawn the current one, then count down to the next
   if (state.phase === 'wave') {
-    for (const s of state.spawners) {
-      if (s.remaining <= 0) continue;
-      s.timer -= dt;
-      if (s.timer <= 0) { spawnEnemy(s.enemy, s.hp); s.remaining--; s.timer += s.interval; }
+    if (state.spawners.length) {
+      for (const s of state.spawners) {
+        if (s.remaining <= 0) continue;
+        s.timer -= dt;
+        if (s.timer <= 0) { spawnEnemy(s.enemy, s.hp, s.wave); s.remaining--; s.timer += s.interval; }
+      }
+      if (state.spawners.every((s) => s.remaining <= 0)) {
+        state.spawners = [];
+        if (nextWaveDef()) beginBreak();
+      }
+    } else if (state.countdown >= 0) {
+      state.countdown -= dt;
+      if (state.countdown <= 0) launchWave();
     }
   }
 
-  // Queued kill explosions (Phoenix)
+  // Abilities that play out over time (some move enemies, so they go first)
+  if (state.effects.length) {
+    const list = state.effects;
+    state.effects = [];
+    for (const f of list) { if (f.update(dt)) state.effects.push(f); else if (f.dispose) f.dispose(); }
+  }
+
+  // Queued explosions: Phoenix kills and OVERLOAD bursts
   if (state.blasts.length) {
     const list = state.blasts.splice(0);
     for (const b of list) {
@@ -3082,6 +4121,11 @@ function step(dt) {
       Fx.flash(tmpV.copy(b.pos).setY(0.4), b.color, 1.6, 0.28);
       Fx.ring(b.pos, 0.2, b.radius, b.color, 0.35, { thick: true });
       Particles.burst(tmpV.copy(b.pos).setY(0.3), { count: 12, color: b.color, speed: 2.4, up: 2, lifeTime: 0.45, gravity: 4 });
+      if (b.overload) {
+        const c = b.pos.clone().setY(0.45);
+        for (let i = 0; i < 4; i++) { const a = Math.random() * Math.PI * 2; Fx.lightning(c, new THREE.Vector3(c.x + Math.cos(a) * b.radius, 0.25, c.z + Math.sin(a) * b.radius), b.color, 0.2, 0.12, 0.85); }
+        Fx.ring(b.pos, 0.3, b.radius * 1.2, 0xffffff, 0.3, { opacity: 0.6 });
+      }
     }
   }
 
@@ -3096,6 +4140,8 @@ function step(dt) {
     if (e.chillT > 0) { e.chillT -= dt; if (e.chillT <= 0) e.chill = 0; }
     if (e.freezeCd > 0) e.freezeCd -= dt;
     if (e.interruptCd > 0) e.interruptCd -= dt;
+    if (e.pulledT > 0) e.pulledT -= dt;
+    if (e.exposedT > 0) e.exposedT -= dt;
     const spd = enemySpeed(e);
     if (e.holdT > 0) { e.holdT -= dt; if (e.holdT <= 0) e.holdKind = ''; }
     e.curSpeed = spd;
@@ -3106,15 +4152,18 @@ function step(dt) {
     if (e.dist >= map.total) leak(e);
   }
 
-  // Burning ground
+  // Burning ground: Inferno patches and Firestorm rings
   for (let i = state.zones.length - 1; i >= 0; i--) {
     const z = state.zones[i];
     z.time -= dt;
-    const r2 = z.radius * z.radius;
+    const r2 = z.radius * z.radius, in2 = (z.inner || 0) * (z.inner || 0);
     const t = z.tower, s = t.s;
+    const dps = (z.burnDps != null ? z.burnDps : s.burnDps) * tDmg(t);
     for (const e of state.enemies) {
-      if (!e.alive || e.def.flying || flatDist2(e.pos, z.pos) > r2) continue;
-      addEffect(e, 'burn', s.burnDps * tDmg(t), Math.min(s.burnTime, 1));
+      if (!e.alive || e.def.flying) continue;
+      const d2 = flatDist2(e.pos, z.pos);
+      if (d2 > r2 || d2 < in2) continue;
+      addEffect(e, 'burn', dps, Math.min(s.burnTime || 1, 1));
       e.burnSrc = t;
     }
     if (z.time <= 0) { scene.remove(z.mesh); z.mesh.userData.disc.geometry.dispose(); z.mesh.userData.disc.material.dispose(); state.zones.splice(i, 1); }
@@ -3131,7 +4180,7 @@ function step(dt) {
     if (p.kind === 'shell') {
       const k = Math.min(1, p.age / p.flight);
       p.pos.lerpVectors(p.from, p.to, k);
-      p.pos.y += Math.sin(Math.PI * k) * p.arc + (1 - k) * 0.0;
+      p.pos.y += Math.sin(Math.PI * k) * p.arc;
       p.aim.copy(p.to);
       if (k >= 1) { p.done = true; shellLanded(p); }
       continue;
@@ -3151,12 +4200,20 @@ function step(dt) {
         if (dx * dx + dz * dz > 0.36 * 0.36) continue;
         p.hit.add(e);
         const s = p.tower.s;
-        damageEnemy(e, p.damage, p.type, p.tower, { ignoreArmor: s.ignoreArmor });
-        if (s.knockback && e.alive) e.shove -= s.knockback * (e.def.boss ? 0.3 : 1);
-        Particles.burst(hitPoint(e, new THREE.Vector3()), { count: 7, color: p.color, speed: 2.4, up: 1, lifeTime: 0.25, gravity: 5 });
+        damageEnemy(e, p.damage, p.type, p.tower, { ignoreArmor: p.ignoreArmor != null ? p.ignoreArmor : s.ignoreArmor });
+        const kb = p.knockback != null ? p.knockback : s.knockback;
+        if (kb && e.alive) e.shove -= kb * (e.def.boss ? 0.3 : 1);
+        Particles.burst(hitPoint(e, new THREE.Vector3()), { count: p.ram ? 16 : 7, color: p.color, speed: p.ram ? 3.4 : 2.4, up: 1, lifeTime: 0.25, gravity: 5 });
         if (--p.pierceLeft <= 0) { p.done = true; break; }
       }
       if (p.travel >= p.maxTravel) p.done = true;
+      continue;
+    }
+    if (p.kind === 'drop') {     // falls straight onto a spot (Rain of Bolts)
+      const toAim = tmpV.subVectors(p.to, p.pos);
+      const d = toAim.length(), move = p.speed * dt;
+      if (d <= move) { p.pos.copy(p.to); p.done = true; p.onLand(p); }
+      else p.pos.addScaledVector(toAim, move / d);
       continue;
     }
     // Homing shots
@@ -3165,6 +4222,7 @@ function step(dt) {
     const d = toAim.length();
     const move = p.speed * dt;
     if (p.kind === 'fireball') p.pos.y += Math.sin(Math.min(1, p.age * 2.5) * Math.PI) * dt * 0.8;   // slight lob
+    if (p.lob) p.pos.y += Math.max(0, Math.cos(Math.min(1, p.age * 2.2) * Math.PI * 0.5)) * dt * p.lob;
     if (d <= move + 0.05) { p.pos.copy(p.aim); p.done = true; shotLanded(p); }
     else p.pos.addScaledVector(toAim, move / d);
     if (p.age > 4) p.done = true;
@@ -3172,7 +4230,7 @@ function step(dt) {
 
   // Clean up
   state.enemies = state.enemies.filter((e) => {
-    if (!e.alive) { if (e.dissolve) startDissolve(e); else removeEnemyMesh(e); return false; }
+    if (!e.alive) { if (e.dissolve) startDissolve(e); else removeEnemyMesh(e); enemyGone(e); return false; }
     return true;
   });
   state.projectiles = state.projectiles.filter((p) => {
@@ -3185,20 +4243,13 @@ function step(dt) {
     if (state.lives <= 0) {
       state.phase = 'lost';
       state.endTimer = 0.9;
+      endRunUi();
       Events.emit('defeat', {});
-    } else {
-      const spawningDone = state.spawners.every((s) => s.remaining <= 0);
-      if (spawningDone && state.enemies.length === 0) {
-        if (state.waveIndex >= map.def.waves.length) {
-          state.phase = 'won';
-          state.endTimer = 1.0;
-          Events.emit('victory', {});
-        } else {
-          state.phase = 'ready';
-          banner(`WAVE ${state.waveIndex} CLEARED`, 'Build up for the next one', 'clear');
-          Events.emit('waveClear', { index: state.waveIndex });
-        }
-      }
+    } else if (state.waveIndex >= map.def.waves.length && !state.spawners.length && state.enemies.length === 0) {
+      state.phase = 'won';
+      state.endTimer = 1.0;
+      endRunUi();
+      Events.emit('victory', {});
     }
   }
 }
@@ -3209,10 +4260,11 @@ function step(dt) {
 const raycaster = new THREE.Raycaster();
 const ndc = new THREE.Vector2();
 const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -TILE_H);
-let buildKey = null;            // tower type in build mode
-let preview = null;             // { c, r } tile shown with ghost
-let hoverTile = null;           // mouse hover tile
 let selected = null;            // selected tower
+let hoverPad = null;            // free pad under the mouse
+let aiming = null;              // { tower, ab } while a tap-a-spot ability waits for its spot
+const aimPoint = new THREE.Vector3();
+let aimValid = false;
 
 function setNdc(e) {
   const rect = canvas.getBoundingClientRect();
@@ -3220,12 +4272,22 @@ function setNdc(e) {
   ndc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
   raycaster.setFromCamera(ndc, camera);
 }
+function groundPoint(e, out) { setNdc(e); return raycaster.ray.intersectPlane(groundPlane, out); }
 function tileFromEvent(e) {
-  setNdc(e);
   const hit = new THREE.Vector3();
-  if (!raycaster.ray.intersectPlane(groundPlane, hit)) return null;
+  if (!groundPoint(e, hit)) return null;
   const c = Math.floor(hit.x + map.cols / 2), r = Math.floor(hit.z + map.rows / 2);
   return { c, r, inside: map.inside(c, r) };
+}
+const onBoard = (p) => Math.abs(p.x) <= map.cols / 2 + 0.3 && Math.abs(p.z) <= map.rows / 2 + 0.3;
+function padAt(c, r) { return pads.find((p) => p.c === c && p.r === r) || null; }
+const padHit = new THREE.Vector3();
+/* A tap counts for a pad if it lands within 0.62 tiles of the pad's centre */
+function padFromEvent(e) {
+  if (!groundPoint(e, padHit)) return null;
+  let best = null, bd = 0.62 * 0.62;
+  for (const p of pads) { const d = flatDist2(p.pos, padHit); if (d < bd) { bd = d; best = p; } }
+  return best;
 }
 function pickTower(e) {
   setNdc(e);
@@ -3246,74 +4308,171 @@ canvas.addEventListener('pointerdown', (e) => {
 });
 canvas.addEventListener('pointermove', (e) => {
   if (e.pointerType !== 'mouse') return;
-  const tile = tileFromEvent(e);
-  hoverTile = tile && tile.inside ? tile : null;
-  let pointer = false;
-  if (!buildKey && state.towers.length && !isUiBlocked()) pointer = !!pickTower(e);
-  canvas.style.cursor = buildKey ? (hoverTile ? 'crosshair' : 'default') : pointer ? 'pointer' : 'default';
+  if (aiming) { aimValid = !!groundPoint(e, aimPoint) && onBoard(aimPoint); canvas.style.cursor = 'crosshair'; return; }
+  const blocked = isUiBlocked();
+  const pad = blocked ? null : padFromEvent(e);
+  hoverPad = pad && !towerAt(pad.c, pad.r) ? pad : null;
+  let pointer = !!hoverPad;
+  if (!pointer && state.towers.length && !blocked) pointer = !!pickTower(e);
+  canvas.style.cursor = pointer ? 'pointer' : 'default';
 });
-canvas.addEventListener('pointerleave', () => { hoverTile = null; });
+canvas.addEventListener('pointerleave', () => { hoverPad = null; aimValid = false; });
 canvas.addEventListener('pointerup', (e) => {
   if (!down) return;
   const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
   const wasRight = down.button === 2;
   down = null;
   if (moved > 14 || isUiBlocked()) return;
-  if (wasRight) { cancelBuild(); deselect(); return; }
+  if (wasRight) { cancelAim(); closeRing(); deselect(); return; }
   handleTap(e);
 });
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
-function isUiBlocked() { return state.phase === 'title' || state.phase === 'won' || state.phase === 'lost' || state.paused; }
+/* The full menu and the end screens block the board. The slim pause bar does not. */
+function isUiBlocked() { return state.phase === 'title' || state.phase === 'won' || state.phase === 'lost' || state.menuOpen; }
 
 function handleTap(e) {
-  if (buildKey) {
-    const tile = tileFromEvent(e);
-    if (!tile || !tile.inside) { cancelBuild(); return; }
-    const isTouch = e.pointerType !== 'mouse';
-    if (isTouch && !(preview && preview.c === tile.c && preview.r === tile.r)) {
-      preview = { c: tile.c, r: tile.r };   // first tap: preview only
-      return;
-    }
-    tryBuild(tile.c, tile.r);
-    return;
-  }
+  if (aiming) { aimAt(e); return; }
   const t = pickTower(e);
-  if (t) selectTower(t); else deselect();
-}
-
-function tryBuild(c, r) {
-  const check = canBuildAt(c, r, buildKey);
-  if (!check.ok) {
-    toast(check.why, 'warn');
-    highlightFlash = 1;
+  if (t) { closeRing(); selectTower(t); return; }
+  const pad = padFromEvent(e);
+  if (pad && !towerAt(pad.c, pad.r)) {
+    deselect();
+    if (ringPad === pad) closeRing(); else openRing(pad);
     return;
   }
-  buildTower(c, r, buildKey);
-  preview = null;
-  if (state.coins < CONTENT.towers[buildKey].cost) cancelBuild();
+  closeRing();
+  deselect();
 }
 
-function enterBuild(key) {
-  if (isUiBlocked()) return;
-  if (buildKey === key) { cancelBuild(); return; }
-  deselect();
-  buildKey = key;
-  preview = null;
-  const def = CONTENT.towers[key];
-  if (state.coins < def.cost) toast(`Need ${def.cost - state.coins} more coins`, 'warn');
-  else toast(`${def.name} · ${def.role}`, '', 1600);
-  setGhost(key);
-  renderCards();
-}
-function cancelBuild() {
-  buildKey = null;
-  preview = null;
+/* ---------- Build ring: tap a free pad, then tap a tower ---------- */
+const ringEl = document.getElementById('ring');
+let ringPad = null, ringHover = null, ringR = 0, ringSz = 0, ringOpenedAt = 0;
+const ringCenter = { x: 0, y: 0 };
+function openRing(pad) {
+  cancelAim();
+  ringPad = pad;
+  ringHover = null;
+  ringOpenedAt = performance.now();
   setGhost(null);
-  renderCards();
+  const keys = map.def.towers, n = keys.length;
+  ringSz = n > 8 ? 44 : n > 5 ? 48 : 52;                 // never smaller than a thumb
+  ringR = Math.round(Math.max(ringSz + 12, (n * (ringSz + 9)) / (Math.PI * 2)));
+  let html = `<div class="ring-line" style="width:${ringR * 2}px;height:${ringR * 2}px"></div>`;
+  keys.forEach((key, i) => {
+    const def = CONTENT.towers[key];
+    const a = -Math.PI / 2 + (i / n) * Math.PI * 2;
+    const x = Math.round(Math.cos(a) * ringR), y = Math.round(Math.sin(a) * ringR);
+    html += `<button class="ring-btn" data-key="${key}" aria-label="${def.name}, ${def.cost} coins" style="--sz:${ringSz}px;--x:${x}px;--y:${y}px;--d:${i * 16}ms;--tc:${hex(def.color)}">${towerIcons[key] || ''}<span class="rc">${def.cost}</span><span class="hk">${def.hotkey}</span></button>`;
+  });
+  html += '<div class="ring-label" id="ring-label" hidden></div>';
+  ringEl.innerHTML = html;
+  ringEl.hidden = false;
+  ringEl.querySelectorAll('.ring-btn').forEach((b) => {
+    const key = b.dataset.key;
+    b.addEventListener('pointerenter', () => ringPreview(key));
+    b.addEventListener('pointerdown', () => { if (performance.now() - ringOpenedAt > 320) ringPreview(key); });
+    b.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && ringHover === key) ringPreview(null); });
+    // On phones the tap that opened the ring also sends a click: ignore it
+    b.addEventListener('click', () => { if (performance.now() - ringOpenedAt > 320) buildOnPad(ringPad, key); });
+  });
+  positionRing();
+  renderRing();
+  Events.emit('ringOpen', { pad });
+}
+function closeRing() {
+  if (!ringPad && ringEl.hidden) return;
+  ringPad = null;
+  ringHover = null;
+  ringEl.hidden = true;
+  ringEl.innerHTML = '';
+  setGhost(null);
+}
+/* Centre the ring on the pad, nudged so the whole ring stays on screen */
+function positionRing() {
+  if (!ringPad) return;
+  const v = tmpV.copy(ringPad.pos).setY(TILE_H + 0.05).project(camera);
+  let x = (v.x * 0.5 + 0.5) * innerWidth, y = (-v.y * 0.5 + 0.5) * innerHeight;
+  const m = ringR + ringSz / 2 + 10;
+  const top = $('hud').getBoundingClientRect().bottom + 4;
+  x = innerWidth > m * 2 ? Math.min(Math.max(x, m), innerWidth - m) : innerWidth / 2;
+  y = innerHeight - top > m * 2 ? Math.min(Math.max(y, top + m), innerHeight - m) : (top + innerHeight) / 2;
+  ringCenter.x = x; ringCenter.y = y;
+  ringEl.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+}
+function renderRing() {
+  if (!ringPad) return;
+  ringEl.querySelectorAll('.ring-btn').forEach((b) => b.classList.toggle('poor', state.coins < CONTENT.towers[b.dataset.key].cost));
+  if (ringHover) ringPreview(ringHover);
+}
+/* Hover (mouse) or press (touch): ghost tower, range and name */
+function ringPreview(key) {
+  ringHover = key;
+  setGhost(key);
+  ringEl.querySelectorAll('.ring-btn').forEach((b) => b.classList.toggle('hot', b.dataset.key === key));
+  const lab = document.getElementById('ring-label');
+  if (!lab) return;
+  if (!key) { lab.hidden = true; return; }
+  const def = CONTENT.towers[key];
+  const need = def.cost - state.coins;
+  lab.innerHTML = `<b>${def.name}</b><small>${def.role}</small>${need > 0 ? `<small class="need">Need ${need} more coins</small>` : ''}`;
+  lab.hidden = false;
+  // Outside the ring: below, else above, else beside it
+  const edge = ringR + ringSz / 2 + 10, h = lab.offsetHeight, w = lab.offsetWidth;
+  const top = $('hud').getBoundingClientRect().bottom;
+  let tr = 'translate(-50%, -50%)';
+  if (ringCenter.y + edge + h + 4 < innerHeight) tr = `translate(-50%, ${edge}px)`;
+  else if (ringCenter.y - edge - h - 4 > top) tr = `translate(-50%, ${-edge - h}px)`;
+  else if (ringCenter.x + edge + w + 4 < innerWidth) tr = `translate(${edge}px, -50%)`;
+  else if (ringCenter.x - edge - w - 4 > 0) tr = `translate(${-edge - w}px, -50%)`;
+  lab.style.transform = tr;
+}
+function buildOnPad(pad, key) {
+  if (!pad || isUiBlocked()) return;
+  const check = canBuildAt(pad.c, pad.r, key);
+  if (!check.ok) { toast(check.why, 'warn'); return; }
+  const t = buildTower(pad.c, pad.r, key);
+  closeRing();
+  rangeFlash = { t, time: 1.4 };
+}
+
+/* ---------- Aiming tap-a-spot abilities ---------- */
+function startAim(t, ab) {
+  closeRing();
+  deselect();               // clear the board for the tap
+  aiming = { tower: t, ab };
+  aimValid = false;
+  $('aim-text').innerHTML = `Tap the map to aim <b style="color:${hex(branchColor(t))}">${ab.name}</b>`;
+  $('aim-hint').hidden = false;
+  document.body.classList.add('is-aiming');
+  updateAbilityUi(true);
+}
+function cancelAim() {
+  if (!aiming) return;
+  aiming = null;
+  aimValid = false;
+  $('aim-hint').hidden = true;
+  document.body.classList.remove('is-aiming');
+  reticle.visible = false;
+  updateAbilityUi(true);
+}
+function aimAt(e) {
+  const p = new THREE.Vector3();
+  if (!groundPoint(e, p) || !onBoard(p)) { toast('Aim at the board', 'warn'); return; }
+  const t = aiming.tower;
+  cancelAim();
+  fireAimed(t, p);
+}
+function fireAimed(t, at) {
+  const ab = abilityOf(t);
+  if (!ab || !ab.aim || t.abCd > 0 || !state.towers.includes(t)) return false;
+  ABILITIES[ab.kind].use(t, ab, at);
+  afterAbility(t, ab);
+  return true;
 }
 
 function selectTower(t) {
+  closeRing();
   selected = t;
   renderInfo();
 }
@@ -3327,14 +4486,19 @@ window.addEventListener('keydown', (e) => {
   const k = e.key.toLowerCase();
   if (k === ' ') { e.preventDefault(); togglePause(); return; }
   if (isUiBlocked()) return;
-  if (k === 'escape') { cancelBuild(); deselect(); }
+  if (k === 'escape') { if (aiming) cancelAim(); else if (ringPad) closeRing(); else deselect(); }
   else if (k === 'f') toggleSpeed();
-  else if (k === 'enter') startWave();
+  else if (k === 'enter' || k === 'c') startWave();
+  else if (k === 'q' && selected) useAbility(selected);
   else if (k === 's' && selected) sellTower(selected);
   else if (k === 't' && selected && selected.def.targets) { const i = TARGETING.findIndex(([m]) => m === selected.targeting); setTargeting(selected, TARGETING[(i + 1) % TARGETING.length][0]); }
   else if (k === 'u' && selected && selected.tier === 2) upgradeTower(selected, selected.branch);
   else {
-    for (const key of map.def.towers) if (CONTENT.towers[key].hotkey === k) enterBuild(key);
+    for (const key of map.def.towers) {
+      if (CONTENT.towers[key].hotkey !== k) continue;
+      const pad = ringPad || hoverPad;
+      if (pad) buildOnPad(pad, key); else toast('Point at a free pad first', 'warn');
+    }
   }
 });
 
@@ -3406,44 +4570,99 @@ function setGhost(key) {
   scene.add(ghost);
 }
 
-const placeHint = document.getElementById('place-hint');
+/* The open pad gets a turning rune ring */
+const padSel = new THREE.Mesh(new THREE.RingGeometry(0.5, 0.8, 48), STYLE.holo(0x58e6ff, 0.85, runeTex));
+padSel.rotation.x = -Math.PI / 2;
+padSel.renderOrder = 6;
+padSel.visible = false;
+scene.add(padSel);
+
+/* Target circle for tap-a-spot abilities (follows the mouse) */
+const reticle = new THREE.Group();
+{
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.95, 1, 72), STYLE.holo(0xffffff, 0.9));
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(1, 72), STYLE.holo(0xffffff, 0.55, rangeTex));
+  ring.rotation.x = disc.rotation.x = -Math.PI / 2;
+  ring.renderOrder = disc.renderOrder = 7;
+  reticle.add(disc, ring);
+  reticle.visible = false;
+  scene.add(reticle);
+  const marks = [];
+  for (let i = 0; i < 5; i++) {
+    const m = new THREE.Mesh(new THREE.RingGeometry(0.86, 1, 48), STYLE.holo(0xffffff, 0.85));
+    m.rotation.x = -Math.PI / 2;
+    m.renderOrder = 7;
+    m.visible = false;
+    scene.add(m);
+    marks.push(m);
+  }
+  reticle.userData = { ring, disc, marks };
+}
+function updateReticle(tt) {
+  const u = reticle.userData;
+  reticle.visible = false;
+  for (const m of u.marks) m.visible = false;
+  if (!aiming || !aimValid || isUiBlocked()) return;
+  const { tower, ab } = aiming;
+  const c = branchColor(tower);
+  if (ab.kind === 'carpet') {      // five landing circles along the road
+    const r = tower.s.splash || 1;
+    carpetSpots(aimPoint, ab).forEach((p, i) => {
+      const m = u.marks[i];
+      if (!m) return;
+      m.visible = true;
+      m.position.set(p.x, PATH_H + 0.03, p.z);
+      m.scale.setScalar(r * (1 + Math.sin(tt * 8 + i) * 0.04));
+      m.material.color.set(c);
+    });
+    return;
+  }
+  reticle.visible = true;
+  reticle.position.set(aimPoint.x, TILE_H + 0.03, aimPoint.z);
+  const R = ab.radius || 1;
+  reticle.scale.set(R, 1, R);
+  u.ring.material.color.set(c);
+  u.disc.material.color.set(c);
+  u.ring.material.opacity = 0.7 + Math.sin(tt * 8) * 0.2;
+  u.disc.rotation.z -= 0.015;
+}
+
+let rangeFlash = null;          // { t, time }: range shown briefly after building
+let abHover = null;             // tower whose ability button the mouse is over
+const rangeColor = (t) => (t.def.attack === 'support' ? 0xb07cff : t.tier >= 2 ? t.def.branches[t.branch].color : 0x58e6ff);
 
 function updateHelpers(dt, t) {
   highlightFlash = Math.max(0, highlightFlash - dt * 3);
   rangeIndicator.userData.sweep.rotation.z -= dt * 1.6;
-  let showTile = null;
-  if (buildKey) showTile = preview || hoverTile;
-  if (showTile && !isUiBlocked()) {
-    const p = map.toWorld(showTile.c, showTile.r);
-    const check = canBuildAt(showTile.c, showTile.r, buildKey);
-    const y = map.isPath(showTile.c, showTile.r) ? PATH_H : TILE_H;
-    highlight.position.set(p.x, y + 0.01, p.z);
-    highlight.material.color.set(check.ok ? 0x5dffb0 : 0xff4d5e);
-    highlight.material.opacity = 0.7 + Math.sin(t * 6) * 0.18 + highlightFlash * 0.6;
+  updateReticle(t);
+  const blocked = isUiBlocked();
+  // Pad highlight: the open pad, or the free pad under the mouse
+  const hp = !blocked && !aiming ? ringPad || hoverPad : null;
+  if (hp) {
+    highlight.position.set(hp.pos.x, TILE_H + 0.085, hp.pos.z);
+    highlight.material.color.set(0x58e6ff);
+    highlight.material.opacity = ringPad ? 0.75 + Math.sin(t * 6) * 0.15 : 0.45;
     highlight.visible = true;
-    const def = CONTENT.towers[buildKey];
-    const occupied = towerAt(showTile.c, showTile.r);
+  } else highlight.visible = false;
+  padSel.visible = !!ringPad && !blocked;
+  if (padSel.visible) { padSel.position.set(ringPad.pos.x, TILE_H + 0.09, ringPad.pos.z); padSel.rotation.z += dt * 0.8; }
+  // Tower preview from the ring: ghost model and its range
+  if (ringPad && ringHover && !blocked) {
+    const def = CONTENT.towers[ringHover];
     if (ghost) {
-      ghost.visible = !occupied && !map.isPath(showTile.c, showTile.r);
-      ghost.position.set(p.x, TILE_H, p.z);
+      ghost.visible = true;
+      ghost.position.set(ringPad.pos.x, TILE_H, ringPad.pos.z);
       if (ghost.userData.head) ghost.userData.head.rotation.y = t * 0.8;
     }
-    showRange(p, def.stats.range, check.ok ? (def.attack === 'support' ? 0xb07cff : 0x58e6ff) : 0xff5f74);
-    // Touch: label telling the player to tap again
-    if (preview) {
-      const v = tmpV.set(p.x, TILE_H + 1.25, p.z).project(camera);
-      placeHint.hidden = false;
-      placeHint.className = check.ok ? '' : 'bad';
-      placeHint.textContent = check.ok ? `Tap again to build · ${def.cost}` : check.why;
-      placeHint.style.transform = `translate(${(v.x * 0.5 + 0.5) * innerWidth}px, ${(-v.y * 0.5 + 0.5) * innerHeight}px) translate(-50%, -100%)`;
-    } else placeHint.hidden = true;
-  } else {
-    highlight.visible = false;
-    if (ghost) ghost.visible = false;
-    placeHint.hidden = true;
-    if (selected) showRange(selected.pos, tRange(selected), selected.def.attack === 'support' ? 0xb07cff : selected.tier >= 2 ? selected.def.branches[selected.branch].color : 0x58e6ff);
-    else rangeIndicator.visible = false;
+    showRange(ringPad.pos, def.stats.range, state.coins >= def.cost ? (def.attack === 'support' ? 0xb07cff : 0x58e6ff) : 0xff5f74);
+    return;
   }
+  if (ghost) ghost.visible = false;
+  if (rangeFlash && ((rangeFlash.time -= dt) <= 0 || !state.towers.includes(rangeFlash.t))) rangeFlash = null;
+  const hov = abHover && state.towers.includes(abHover) ? abHover : null;
+  const show = selected || hov || (aiming ? null : rangeFlash && rangeFlash.t);
+  if (show) showRange(show.pos, tRange(show), rangeColor(show));
+  else rangeIndicator.visible = false;
 }
 
 /* =====================================================================
@@ -3473,56 +4692,158 @@ function bumpPill(id) {
   el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
 }
 
-const waveText = (w) => w.groups.map((g) => `${g.count} ${CONTENT.enemies[g.enemy].name}s${g.hp > 1 ? ` · ${g.hp}× health` : ''}`).join(' · ');
+const waveText = (w) => (w ? w.groups.map((g) => `${g.count} ${CONTENT.enemies[g.enemy].name}s${g.hp > 1 ? ` · ${g.hp}× health` : ''}`).join(' · ') : '');
+
+/* Small pop-up under a HUD pill, like "+12 interest" */
+function hudPop(id, text) {
+  const r = $(id).getBoundingClientRect();
+  const el = document.createElement('div');
+  el.className = 'hud-pop';
+  el.textContent = text;
+  const n = document.querySelectorAll('.hud-pop').length;
+  el.style.left = Math.round(r.left + r.width / 2) + 'px';
+  el.style.top = Math.round(r.bottom + 6 + n * 18) + 'px';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1750);
+}
+
 function updateHud(force) {
   const waves = map.def.waves.length;
-  const h = { lives: state.lives, coins: state.coins, wave: `${state.waveIndex}/${waves}`, phase: state.phase, speed: state.speed, paused: state.paused };
+  const h = { lives: state.lives, coins: state.coins, wave: `${state.waveIndex}/${waves}`, speed: state.speed };
   if (force || h.lives !== lastHud.lives) $('lives').textContent = h.lives;
-  if (force || h.coins !== lastHud.coins) { $('coins').textContent = h.coins; renderCards(); }
+  if (force || h.coins !== lastHud.coins) { $('coins').textContent = h.coins; renderRing(); }
   if (force || h.wave !== lastHud.wave) $('wave').textContent = h.wave;
-  if (force || h.speed !== lastHud.speed) { $('speed-btn').textContent = h.speed + '×'; $('speed-btn').classList.toggle('on', h.speed > 1); }
-  if (force || h.phase !== lastHud.phase || h.wave !== lastHud.wave) {
-    const btn = $('start-wave');
-    const next = map.def.waves[state.waveIndex];
-    btn.disabled = state.phase !== 'ready' || !next;
-    if (state.phase === 'wave') { $('start-wave-label').textContent = 'Wave running'; $('start-wave-sub').textContent = 'Defend the core'; }
-    else if (next) {
-      $('start-wave-label').textContent = state.waveIndex === 0 ? 'Start wave' : 'Next wave';
-      $('start-wave-sub').textContent = waveText(next);
-    }
-  }
+  if (force || h.speed !== lastHud.speed) renderSpeed();
+  updateWaveCtl(force);
   if (selected && (force || h.coins !== lastHud.coins)) renderInfo();
   lastHud = h;
 }
+function renderSpeed() {
+  const b = $('speed-btn');
+  b.innerHTML = `<span>${state.speed}×</span><span class="pips">${[1, 2, 3].map((i) => `<i class="${i <= state.speed ? 'on' : ''}"></i>`).join('')}</span>`;
+  b.classList.toggle('on', state.speed > 1);
+}
 
-function renderCards() {
-  const wrap = $('tower-cards');
-  const keys = map.def.towers;
-  if (wrap.dataset.map !== map.def.name) {
-    wrap.innerHTML = '';
-    wrap.dataset.map = map.def.name;
-    const compact = keys.length > 4;
-    $('bottom-bar').classList.toggle('compact', compact);
-    for (const key of keys) {
-      const def = CONTENT.towers[key];
-      const b = document.createElement('button');
-      b.className = 'tower-card' + (compact ? ' compact' : '');
-      b.dataset.key = key;
-      b.title = `${def.name} (${def.hotkey}): ${def.role}`;
-      const c = hex(def.color);
-      b.innerHTML = `<span class="side ${def.side}"></span><div class="ico" style="background:radial-gradient(circle at 50% 40%, ${c}33, ${c}0d); box-shadow: 0 0 0 1px ${c}55 inset">${towerIcons[key] || ''}</div>
-        <div class="txt"><div class="nm">${def.name}</div><div class="cost">${coinSvg}<span>${def.cost}</span></div></div>
-        <span class="key">${def.hotkey}</span>`;
-      b.addEventListener('click', () => enterBuild(key));
-      wrap.appendChild(b);
+/* ---------- Wave control: Start, then countdown + Call ---------- */
+function waveMode() {
+  if (state.phase === 'ready') return nextWaveDef() ? 'start' : 'none';
+  if (state.phase !== 'wave') return 'none';
+  if (state.countdown >= 0) return 'count';
+  return state.spawners.length ? 'spawn' : 'final';
+}
+let wcMode = '', wcKey = '';
+const WC_C = 2 * Math.PI * 15;
+function updateWaveCtl(force) {
+  const el = $('wave-ctl');
+  const mode = waveMode();
+  if (force || mode !== wcMode) {
+    wcMode = mode;
+    wcKey = '';
+    el.hidden = mode === 'none';
+    if (mode === 'start') el.innerHTML = '<button class="wc-btn go" id="wc-go"><span class="wc-a" id="wc-a"></span><span class="wc-b" id="wc-b"></span></button>';
+    else if (mode === 'count') el.innerHTML = `<div class="wc-ring glass" id="wc-ring" title="Next wave starts on its own at zero"><svg viewBox="0 0 36 36"><circle class="trk" cx="18" cy="18" r="15"/><circle class="arc" id="wc-arc" cx="18" cy="18" r="15" stroke-dasharray="${WC_C.toFixed(2)}"/></svg><span class="sec" id="wc-sec"></span></div><button class="wc-btn call" id="wc-go" title="Send the next wave now for bonus coins (Enter)"><span class="wc-a" id="wc-a"></span><span class="wc-b" id="wc-b"></span></button>`;
+    else if (mode !== 'none') el.innerHTML = '<div class="wc-info glass"><span class="wc-a" id="wc-a"></span><span class="wc-b" id="wc-b"></span></div>';
+    else el.innerHTML = '';
+    const go = $('wc-go');
+    if (go) go.onclick = startWave;
+  }
+  if (mode === 'none') return;
+  const next = nextWaveDef();
+  let a, b;
+  if (mode === 'start') { a = `Start wave ${state.waveIndex + 1}`; b = waveText(next); }
+  else if (mode === 'count') { a = `Call +${Math.max(0, Math.ceil(state.countdown)) * CONTENT.rules.callBonus}`; b = 'Next: ' + waveText(next); }
+  else if (mode === 'spawn') { a = `Wave ${state.waveIndex} incoming`; b = `${state.spawners.reduce((n, s) => n + s.remaining, 0)} more from the gate`; }
+  else { a = 'Final wave'; b = `${state.enemies.length} left · hold the line`; }
+  const key = a + '|' + b + '|' + (mode === 'count' ? Math.round(state.countdown * 10) : '');
+  if (key === wcKey) return;
+  wcKey = key;
+  $('wc-a').textContent = a;
+  $('wc-b').textContent = b;
+  if (mode === 'count') {
+    const k = Math.max(0, state.countdown / state.countdownMax);
+    $('wc-arc').style.strokeDashoffset = (WC_C * (1 - k)).toFixed(2);
+    $('wc-sec').textContent = Math.max(0, Math.ceil(state.countdown));
+    $('wc-ring').classList.toggle('hot', state.countdown <= 5);
+  }
+}
+
+/* Ability glyphs (drawn in the branch colour) */
+const ABILITY_ICONS = {
+  headshot: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1.5v5M12 17.5v5M1.5 12h5M17.5 12h5"/>',
+  rain: '<path d="M6 3v11M12 6v12M18 3v11"/><path d="M3.5 11.5 6 15l2.5-3.5M9.5 14.5 12 18l2.5-3.5M15.5 11.5 18 15l2.5-3.5"/><path d="M4 21.5h16" opacity=".5"/>',
+  firestorm: '<circle cx="12" cy="13" r="8.5" stroke-dasharray="3 2.4"/><path d="M12 5c2.6 3 4.2 4.6 2.9 7.5a3.1 3.1 0 0 1-5.8 0C8.6 10.6 10.1 9.7 10.3 8c.8 1.2 1.4 1.3 1.7-3z" fill="currentColor" stroke="none"/>',
+  phoenix: '<path d="M12 10C9.5 5.5 6 4 2 4.5c2 2.5 3.5 5.5 8 6.5M12 10c2.5-4.5 6-6 10-5.5-2 2.5-3.5 5.5-8 6.5"/><path d="M12 8v8M9.3 21 12 15.5l2.7 5.5"/>',
+  deepFreeze: '<path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/><path d="M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5M3.8 10.4l3.4-.9-.9-3.4M20.2 13.6l-3.4.9.9 3.4M6.3 17.9l.9-3.4-3.4-.9M17.7 6.1l-.9 3.4 3.4.9"/>',
+  brittle: '<path d="M12 2 19 12 12 22 5 12z"/><path d="M12 2l-1.6 6 3 3-2.6 4 1.2 7"/>',
+  hymn: '<path d="M5 14l7-7 7 7M5 20l7-7 7 7"/><circle cx="12" cy="3.5" r="1.6" fill="currentColor"/>',
+  starsight: '<path d="M2 12.5s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12.5" r="3"/><path d="M12 1.5v2.5M4.5 4l1.5 1.5M19.5 4 18 5.5"/>',
+  snare: '<path d="M3 20c3 0 3-4 6-4s3 4 6 4 3-4 6-4"/><path d="M7 16c-1.5-3 .5-7 5-7s6.5 4 5 7"/><path d="M12 9V3.5M9.5 5 12 3l2.5 2"/>',
+  hemorrhage: '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/><path d="M9.3 14.5a2.7 2.7 0 0 0 2.7 2.7"/>',
+  ramShot: '<path d="M2 12h13"/><path d="M12 6.5 18 12l-6 5.5"/><path d="M21.5 4v16"/>',
+  boltStorm: '<path d="M2 6.5h13M2 12h16M2 17.5h13"/><path d="M12 4l3 2.5L12 9M15 9.5l3 2.5-3 2.5M12 15l3 2.5-3 2.5"/>',
+  thunder: '<path d="M13.5 2 5 13.5h6.2L10 22l9-12.3h-6.2z" fill="currentColor" stroke="none"/>',
+  emp: '<circle cx="12" cy="12" r="9.5" stroke-dasharray="2.6 2.2"/><path d="M13 5.5 8.5 12.5h4l-1 6 4.5-7h-4z" fill="currentColor" stroke="none"/>',
+  overdrive: '<path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l5-6"/><circle cx="12" cy="16" r="1.8" fill="currentColor"/><path d="M4 20.5h16"/>',
+  lightFan: '<path d="M4 20 20 6M4 20l17-6M4 20 14 3"/><circle cx="4" cy="20" r="2" fill="currentColor"/>',
+  orbital: '<ellipse cx="12" cy="18.5" rx="8" ry="3.2"/><path d="M12 2v13"/><path d="M8.8 11.8 12 15.5l3.2-3.7"/>',
+  carpet: '<path d="M2.5 21h19" opacity=".5"/><circle cx="5" cy="16" r="2.2"/><circle cx="12" cy="16" r="2.2"/><circle cx="19" cy="16" r="2.2"/><path d="M5 3.5v8M12 3.5v8M19 3.5v8"/>',
+  blackHole: '<circle cx="12" cy="12" r="2.8" fill="currentColor"/><path d="M12 12c0-3.6 3-6 7-5M12 12c3.6 0 6 3 5 7M12 12c0 3.6-3 6-7 5M12 12c-3.6 0-6-3-5-7"/>',
+  dilation: '<path d="M6 2.5h12M6 21.5h12M7 2.5c0 5.2 10 5.2 10 9.5s-10 4.3-10 9.5M17 2.5c0 5.2-10 5.2-10 9.5s10 4.3 10 9.5"/>',
+  swarm: '<path d="M3.5 9.5 7 4l3.5 5.5zM13.5 9.5 17 4l3.5 5.5zM8.5 20 12 14.5l3.5 5.5z"/>',
+  barrage: '<path d="M4 19 14 9M9 21.5 19 11.5"/><path d="M11.5 6.5 16.5 4 14 9zM16.5 9 21.5 6.5 19 11.5z" fill="currentColor"/>',
+  nullField: '<path d="M12 2.5l7.5 3v5.5c0 5-3.6 8.5-7.5 10.5-3.9-2-7.5-5.5-7.5-10.5V5.5z"/><path d="M4.5 19.5 19.5 4.5"/>',
+  ionStorm: '<circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.4 4.4a10.7 10.7 0 0 0 0 15.2M19.6 4.4a10.7 10.7 0 0 1 0 15.2"/>',
+};
+const abIcon = (kind) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ABILITY_ICONS[kind] || ''}</svg>`;
+
+/* ---------- Ability bar (bottom left) and the panel's ability button ---------- */
+let abSig = '', abButtons = [];
+const AB_C = 2 * Math.PI * 21;
+function updateAbilityUi(force) {
+  const bar = $('ability-bar');
+  const list = state.phase === 'ready' || state.phase === 'wave' ? state.towers.filter((t) => abilityOf(t)) : [];
+  const sig = list.map((t) => t.id + t.branch).join(',');
+  if (sig !== abSig) {
+    const had = new Set(abButtons.map((o) => o.t));
+    abSig = sig;
+    bar.innerHTML = list.map((t) => {
+      const ab = abilityOf(t);
+      return `<button class="ab-btn" style="--bc:${hex(branchColor(t))}" title="${ab.name} · ${t.def.name}${ab.aim ? ' · tap a spot' : ''}" aria-label="${ab.name}"><svg class="ab-ring" viewBox="0 0 48 48"><circle class="ab-trk" cx="24" cy="24" r="21"/><circle class="ab-arc" cx="24" cy="24" r="21" stroke-dasharray="${AB_C.toFixed(1)}"/></svg><span class="ab-gl">${abIcon(ab.kind)}</span><span class="ab-sec"></span>${ab.aim ? '<span class="ab-aim"></span>' : ''}</button>`;
+    }).join('');
+    abButtons = [...bar.children].map((el, i) => ({ el, t: list[i], arc: el.querySelector('.ab-arc'), sec: el.querySelector('.ab-sec'), last: '' }));
+    for (const o of abButtons) {
+      o.el.onclick = () => useAbility(o.t);
+      o.el.onpointerenter = (e) => { if (e.pointerType === 'mouse') abHover = o.t; };
+      o.el.onpointerleave = () => { if (abHover === o.t) abHover = null; };
+      if (!had.has(o.t)) { o.el.classList.add('fresh'); setTimeout(() => o.el.classList.remove('fresh'), 600); }
+    }
+    force = true;
+  }
+  for (const o of abButtons) {
+    const t = o.t, ready = t.abCd <= 0, aimingThis = !!aiming && aiming.tower === t;
+    const k = ready ? 1 : 1 - t.abCd / (t.abMax || 1);
+    const secs = ready ? '' : String(Math.ceil(t.abCd));
+    const key = `${ready}|${secs}|${aimingThis}|${Math.round(k * 60)}`;
+    if (!force && key === o.last) continue;
+    o.last = key;
+    o.el.classList.toggle('ready', ready && !aimingThis);
+    o.el.classList.toggle('cool', !ready);
+    o.el.classList.toggle('aiming', aimingThis);
+    o.sec.textContent = secs;
+    o.arc.style.strokeDashoffset = (AB_C * (1 - k)).toFixed(1);
+  }
+  const use = document.getElementById('ab-use');
+  if (use && selected && abilityOf(selected)) {
+    const t = selected, ab = abilityOf(t);
+    const ready = t.abCd <= 0, aimingThis = !!aiming && aiming.tower === t;
+    const txt = aimingThis ? 'Aiming' : ready ? `Ready · ${ab.cd} s cooldown` : `Recharging · ${Math.ceil(t.abCd)} s`;
+    if (use.dataset.txt !== txt) {
+      use.dataset.txt = txt;
+      $('ab-st').textContent = txt;
+      use.classList.toggle('ready', ready && !aimingThis);
+      use.classList.toggle('cool', !ready);
     }
   }
-  for (const b of wrap.children) {
-    const def = CONTENT.towers[b.dataset.key];
-    b.classList.toggle('active', buildKey === b.dataset.key);
-    b.classList.toggle('poor', state.coins < def.cost);
-  }
-  if (buildKey) { const a = wrap.querySelector('.active'); if (a && a.scrollIntoView) a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
 }
 
 /* ---------- Tower panel ---------- */
@@ -3582,9 +4903,10 @@ function upgradeButton(t, br, wide) {
   const b = t.def.branches[br];
   const cost = upgradeCost(t.def, next);
   const tier = b.tiers[next - 2];
-  const then = next === 2 ? `<small class="then">Tier 3: ${b.tiers[1].desc}</small>` : '';
+  const then = next === 2 ? `<small class="then">Tier 3: ${b.tiers[1].desc}${b.ability ? ` + ${b.ability.name}` : ''}</small>` : '';
+  const abn = next === 3 && b.ability ? `<small class="abn">+ Ability: ${b.ability.name}</small>` : '';
   return `<button class="up-btn${wide ? ' wide' : ''}${state.coins < cost ? ' poor' : ''}" data-up="${br}" data-cost="${cost}" style="--bc:${hex(b.color)}">
-    <b>${next === 2 ? (br === 'a' ? 'A · ' : 'B · ') : 'Tier 3 · '}${b.name}</b><small>${tier.desc}</small>${then}
+    <b>${next === 2 ? (br === 'a' ? 'A · ' : 'B · ') : 'Tier 3 · '}${b.name}</b><small>${tier.desc}</small>${abn}${then}
     <span class="uc">${coinSvg}<span>${cost}</span></span></button>`;
 }
 let infoKey = '';
@@ -3592,24 +4914,26 @@ function renderInfo(full) {
   const el = $('tower-info');
   if (!selected) { el.hidden = true; infoKey = ''; return; }
   const t = selected, d = t.def;
-  const refund = Math.floor(t.spent * TOWER_RULES.sellRefund);
-  const key = [t.id, t.tier, t.branch, t.targeting, t.buff.from > 0].join('|');
+  const key = [t.id, t.tier, t.branch, t.targeting, t.buff.from > 0, t.fresh > 0].join('|');
   if (!full && key === infoKey && !el.hidden) {
     // Quick refresh: numbers and affordability only (keeps buttons under the finger)
     el.querySelectorAll('.up-btn').forEach((b) => b.classList.toggle('poor', state.coins < +b.dataset.cost));
     $('ti-kills').textContent = t.kills;
     $('ti-dealt').textContent = Math.round(t.dealt);
-    $('sell-btn').textContent = `Sell +${refund}`;
+    $('sell-btn').textContent = sellLabel(t);
     return;
   }
   infoKey = key;
   const br = t.branch ? d.branches[t.branch] : null;
+  const ab = abilityOf(t);
   let up = '';
   if (t.tier === 1) up = `<div class="ti-label">Upgrade · pick a branch</div><div class="up-grid">${upgradeButton(t, 'a')}${upgradeButton(t, 'b')}</div>`;
   else if (t.tier === 2) up = `<div class="ti-label">Upgrade</div><div class="up-grid">${upgradeButton(t, t.branch, true)}</div>`;
+  else if (ab) up = `<div class="ti-label">Ability</div><button class="ab-use" id="ab-use" style="--bc:${hex(br.color)}"><span class="ab-gl">${abIcon(ab.kind)}</span><span class="ab-tx"><b>${ab.name}${ab.aim ? '<i class="ab-tag">tap a spot</i>' : ''}</b><small>${ab.desc}</small><span class="ab-st" id="ab-st"></span></span></button><div class="maxed slim">Fully upgraded</div>`;
   else up = `<div class="maxed">Fully upgraded</div>`;
   const tg = d.targets ? `<div class="ti-label">Target</div><div class="target-seg">${TARGETING.map(([m, label, tip]) => `<button class="btn${t.targeting === m ? ' sel' : ''}" data-tg="${m}" title="${tip}">${label}</button>`).join('')}</div>` : '';
   const boosted = t.buff.from > 0 ? `<div class="ti-buff">Boosted by a Rune Shrine</div>` : '';
+  const fresh = t.fresh > 0 ? `<div class="ti-fresh">Full refund on the ${t.fresh} spent this break</div>` : '';
   el.innerHTML = `
     <div class="ti-head"><h3>${d.name}</h3><span class="tier-badge" style="${br ? `color:${hex(br.color)};border-color:${hex(br.color)}88` : ''}">Tier ${t.tier}</span></div>
     ${br ? `<div class="ti-branch" style="color:${hex(br.color)}">${br.name}</div>` : ''}
@@ -3619,20 +4943,23 @@ function renderInfo(full) {
     <div class="stat-row"><span>Kills · dealt</span><span><span id="ti-kills">${t.kills}</span> · <span id="ti-dealt">${Math.round(t.dealt)}</span></span></div></div>
     <div class="ti-tg">${tg}</div>
     <div class="ti-up">${up}</div>
-    <div class="info-actions">
-      <button class="btn danger" id="sell-btn">Sell +${refund}</button>
+    <div class="ti-act"><div class="info-actions">
+      <button class="btn danger" id="sell-btn">${sellLabel(t)}</button>
       <button class="btn ghost" id="close-info">Close</button>
-    </div>`;
+    </div>${fresh}</div>`;
   el.hidden = false;
   $('sell-btn').onclick = () => sellTower(t);
   $('close-info').onclick = () => deselect();
+  if (ab) $('ab-use').onclick = () => useAbility(t);
   el.querySelectorAll('[data-up]').forEach((b) => (b.onclick = () => upgradeTower(t, b.dataset.up)));
   el.querySelectorAll('[data-tg]').forEach((b) => (b.onclick = () => setTargeting(t, b.dataset.tg)));
+  updateAbilityUi(true);
 }
 let infoRefresh = 0;
 
 /* ---------- Settings ---------- */
 let settingsFrom = null;   // 'title' | 'pause' | 'game'
+let settingsResume = false;
 function showSettings(from) {
   settingsFrom = from;
   const st = Save.data.settings;
@@ -3659,35 +4986,75 @@ function showSettings(from) {
   $('settings-back').onclick = () => {
     if (settingsFrom === 'title') showTitle();
     else if (settingsFrom === 'pause') showPause();
-    else { state.paused = false; hideOverlay(); }
+    else { closeMenu(); if (settingsResume) state.paused = false; updatePauseUi(); }
   };
 }
 function openSettings() {
   if (state.phase === 'won' || state.phase === 'lost') return;
   if (state.phase === 'title') { showSettings('title'); return; }
-  if (state.paused) { showSettings('pause'); return; }
+  if (state.menuOpen) { showSettings('pause'); return; }
+  settingsResume = !state.paused;
   state.paused = true;
+  state.menuOpen = true;
+  closeRing();
+  cancelAim();
+  updatePauseUi();
   showSettings('game');
 }
 
+/* ---------- Speed and pause ---------- */
 function toggleSpeed() {
-  state.speed = state.speed === 1 ? 2 : 1;
+  state.speed = state.speed >= 3 ? 1 : state.speed + 1;
   Save.data.settings.speed = state.speed;
   Save.write();
   updateHud();
 }
-
+const PAUSE_ICON = '<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>';
+const PLAY_ICON = '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>';
+/* Pausing shows a slim bar, so you can keep building. Its Menu button opens the full menu. */
 function togglePause() {
   if (state.phase === 'title' || state.phase === 'won' || state.phase === 'lost') return;
-  state.paused = !state.paused;
-  if (state.paused) showPause(); else hideOverlay();
+  if (state.menuOpen) { closeMenu(); state.paused = false; }
+  else state.paused = !state.paused;
+  updatePauseUi();
+}
+function openMenu() {
+  if (state.phase !== 'ready' && state.phase !== 'wave') return;
+  state.paused = true;
+  state.menuOpen = true;
+  closeRing();
+  cancelAim();
+  showPause();
+  updatePauseUi();
+}
+function closeMenu() { state.menuOpen = false; hideOverlay(); updatePauseUi(); }
+function updatePauseUi() {
+  const bar = state.paused && !state.menuOpen && (state.phase === 'ready' || state.phase === 'wave');
+  $('paused-bar').hidden = !bar;
+  document.body.classList.toggle('is-paused', bar);
+  const pb = $('pause-btn');
+  pb.innerHTML = state.paused ? PLAY_ICON : PAUSE_ICON;
+  pb.classList.toggle('on', state.paused);
+  pb.title = state.paused ? 'Resume (Space)' : 'Pause (Space)';
+  pb.setAttribute('aria-label', state.paused ? 'Resume' : 'Pause');
+}
+/* A run just ended: clear anything half-done */
+function endRunUi() {
+  closeRing();
+  cancelAim();
+  deselect();
+  state.paused = false;
+  updatePauseUi();
+  updateAbilityUi(true);
 }
 
 document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('button'); if (b) b.blur(); });
 $('speed-btn').addEventListener('click', toggleSpeed);
 $('pause-btn').addEventListener('click', togglePause);
 $('settings-btn').addEventListener('click', openSettings);
-$('start-wave').addEventListener('click', startWave);
+$('pb-menu').addEventListener('click', openMenu);
+$('pb-resume').addEventListener('click', togglePause);
+$('aim-cancel').addEventListener('click', cancelAim);
 
 /* ---------- Overlays ---------- */
 const overlay = $('overlay');
@@ -3701,8 +5068,8 @@ function setMode(key) {
   const same = JSON.stringify(def.path) === JSON.stringify(map.def.path) && def.cols === map.cols && def.rows === map.rows;
   if (same) map.def = def;   // same board, only the rules change
   else { map = buildMapModel(def); buildBoard(); }
+  buildPads();
   $('test-pill').hidden = !def.test;
-  renderCards();
 }
 function startRun(key) {
   hideOverlay();
@@ -3711,29 +5078,38 @@ function startRun(key) {
   state.phase = 'ready';
   if (!map.def.test) { Save.data.stats.runs++; Save.write(); }
   updateHud(true);
+  updateAbilityUi(true);
   fitCamera();
-  toast(map.def.test ? 'Test range: every tower unlocked, 3000 coins' : 'Place a tower, then start the wave', '', 2400);
+  toast(map.def.test ? 'Test range: all 12 towers, 20 pads, 3000 coins' : 'Tap a glowing pad to build a tower', '', 2600);
+}
+function toTitle() {
+  resetGame();
+  state.phase = 'title';
+  updateHud(true);
+  updateAbilityUi(true);
+  showTitle();
 }
 
 function showTitle() {
   const s = Save.data.stats;
   overlay.innerHTML = `
     <div class="card glass">
-      <div class="eyebrow">Phase 3 · Towers</div>
+      <div class="eyebrow">Phase 3 · Pads, abilities and combos</div>
       <h1>Arcane &amp; Starlight Defense</h1>
-      <p>Raiders are pouring out of the rift gate. Keep them away from the energy core.</p>
+      <p class="intro">Raiders are pouring out of the rift gate. Keep them away from the energy core.</p>
       <ul>
-        <li><b>Build:</b> pick a tower below, then tap a metal deck tile. On a phone, tap once to preview and again to build.</li>
-        <li><b>Upgrade:</b> tap a tower you've built. At tier 2 you pick one of two branches; tier 3 finishes it.</li>
-        <li><b>Target:</b> towers that aim can go for the first, last, strongest or closest enemy.</li>
+        <li><b>Build:</b> tap a glowing pad, then pick a tower from the ring around it.</li>
+        <li><b>Upgrade:</b> tap a tower. Tier 2 picks a branch, and tier 3 unlocks an ability (buttons at the bottom left).</li>
+        <li><b>Waves:</b> press Start for wave 1. After that a 20 s countdown runs between waves. <b>Call</b> sends the next one early for bonus coins.</li>
+        <li><b>Combos:</b> towers working on the same enemy trigger Shatter, Overload, Crush and Exposed.</li>
       </ul>
       <div class="actions">
         <button class="btn" id="title-settings">Settings</button>
         <button class="btn" id="test-btn">Test mode</button>
         <button class="btn primary" id="play-btn">Play</button>
       </div>
-      <div class="foot"><b>Play</b>: World 1 with its three towers. <b>Test mode</b>: all 12 towers, 3000 coins, 12 waves that get tougher.<br>
-      <span class="keys">${s.runs ? `Runs ${s.runs} · Wins ${s.wins} · ` : ''}Keys: 1–9, 0, −, = towers · T target · U upgrade · Enter wave · Space pause · F speed</span></div>
+      <div class="foot"><b>Play</b>: World 1 with its three towers. <b>Test mode</b>: all 12 towers, 20 pads, 3000 coins, 12 waves that get tougher.<br>
+      <span class="keys">${s.runs ? `Runs ${s.runs} · Wins ${s.wins} · ` : ''}Keys: 1–9, 0, −, = build on the pad · Q ability · T target · U upgrade · Enter start/call · Space pause · F speed</span></div>
     </div>`;
   overlay.hidden = false;
   $('title-settings').onclick = () => showSettings('title');
@@ -3745,34 +5121,30 @@ function showPause() {
   const test = map.def.test;
   overlay.innerHTML = `
     <div class="card glass">
-      <div class="eyebrow">Paused${test ? ' · Test range' : ''}</div>
+      <div class="eyebrow">Menu${test ? ' · Test range' : ''}</div>
       <h2>Defense on hold</h2>
       <p>Wave ${state.waveIndex}/${map.def.waves.length} · ${state.lives} lives · ${state.coins} coins</p>
-      ${test ? '<div class="actions"><button class="btn" id="coins-btn">+1000 coins</button><button class="btn" id="skip-btn">Skip to next wave</button></div>' : ''}
+      ${test ? '<div class="actions"><button class="btn" id="coins-btn">+1000 coins</button><button class="btn" id="skip-btn">Skip wave</button></div>' : ''}
       <div class="actions">
-        <button class="btn" id="menu-btn">Menu</button>
+        <button class="btn" id="quit-btn">Quit to title</button>
         <button class="btn" id="restart-btn">Restart</button>
         <button class="btn" id="pause-settings">Settings</button>
+      </div>
+      <div class="actions">
+        <button class="btn" id="stay-btn">Stay paused</button>
         <button class="btn primary" id="resume-btn">Resume</button>
       </div>
+      <div class="foot">While paused you can still build, upgrade, sell, change targeting and aim abilities.</div>
     </div>`;
   overlay.hidden = false;
-  $('resume-btn').onclick = togglePause;
+  $('resume-btn').onclick = () => { closeMenu(); state.paused = false; updatePauseUi(); };
+  $('stay-btn').onclick = () => closeMenu();
   $('pause-settings').onclick = () => showSettings('pause');
   $('restart-btn').onclick = () => startRun(CURRENT_MAP);
-  $('menu-btn').onclick = () => { resetGame(); state.phase = 'title'; showTitle(); };
+  $('quit-btn').onclick = toTitle;
   if (test) {
     $('coins-btn').onclick = () => { state.coins += 1000; bumpPill('coins-pill'); updateHud(); showPause(); };
-    $('skip-btn').onclick = () => {
-      // Clear the board and jump ahead one wave (handy for trying late waves)
-      for (const e of state.enemies) e.alive = false;
-      state.spawners.forEach((s) => (s.remaining = 0));
-      if (state.phase === 'ready' && state.waveIndex < map.def.waves.length) state.waveIndex++;
-      state.phase = 'ready';
-      if (state.waveIndex >= map.def.waves.length) state.waveIndex = map.def.waves.length - 1;
-      updateHud(true);
-      showPause();
-    };
+    $('skip-btn').onclick = () => { skipWave(); showPause(); };
   }
 }
 
@@ -3788,18 +5160,19 @@ function showEnd(won) {
     <div class="card glass ${won ? 'win' : 'lose'}">
       <div class="eyebrow">${won ? 'Victory' : 'Defeat'}${test ? ' · Test range' : ''}</div>
       <h2>${won ? (state.lives === map.def.startLives ? 'Flawless defense!' : state.lives <= 5 ? 'Held by a thread!' : 'The core holds!') : 'The core has fallen'}</h2>
-      <p>${won ? `You cleared ${map.def.waves.length > 1 ? 'every wave' : 'the wave'} with ${state.lives} of ${map.def.startLives} lives left.` : 'Too many raiders reached the core. Try upgrading towers near the corners, where the path passes twice.'}</p>
+      <p>${won ? `You cleared ${map.def.waves.length > 1 ? 'every wave' : 'the wave'} with ${state.lives} of ${map.def.startLives} lives left.` : 'Too many raiders reached the core. Try upgrading towers on the pads inside the bends, where the road passes twice.'}</p>
       <div class="stats">
         <div class="stat"><b>${state.lives}</b><span>Lives</span></div>
         <div class="stat"><b>${s.kills}</b><span>Kills</span></div>
         <div class="stat"><b>${s.earned}</b><span>Coins won</span></div>
       </div>
+      ${s.combos || s.interest ? `<p>${s.combos ? `${s.combos} combo${s.combos > 1 ? 's' : ''}` : ''}${s.combos && s.interest ? ' · ' : ''}${s.interest ? `${s.interest} coins of interest` : ''}</p>` : ''}
       <div class="actions"><button class="btn" id="menu-btn">Menu</button><button class="btn primary" id="again-btn">Play again</button></div>
       <div class="foot">${test ? 'Test runs are not counted in your stats.' : `Best: ${Save.data.stats.bestLives} lives · Wins ${Save.data.stats.wins} of ${Save.data.stats.runs} runs`}</div>
     </div>`;
   overlay.hidden = false;
   $('again-btn').onclick = () => startRun(CURRENT_MAP);
-  $('menu-btn').onclick = () => { resetGame(); state.phase = 'title'; showTitle(); };
+  $('menu-btn').onclick = toTitle;
 }
 
 /* =====================================================================
@@ -3811,7 +5184,7 @@ function fitCamera() {
   camera.aspect = W / H;
   camera.clearViewOffset();
   const topPx = $('hud').getBoundingClientRect().bottom + 6;
-  const bottomPx = H - $('bottom-bar').getBoundingClientRect().top + 6;
+  const bottomPx = H - $('speed-btn').getBoundingClientRect().top + 6;
   const side = 8;
   const ax0 = -1 + (2 * side) / W, ax1 = 1 - (2 * side) / W;
   const ay0 = -1 + (2 * bottomPx) / H, ay1 = 1 - (2 * topPx) / H;
@@ -3848,6 +5221,7 @@ function fitCamera() {
   scene.fog.near = hi * 1.1;
   scene.fog.far = hi * 2.6;
   camBase.copy(camera.position);
+  positionRing();
   $('rotate-hint').hidden = !(H > W && W < 700) || state.phase === 'title';
 }
 window.addEventListener('resize', fitCamera);
@@ -3894,6 +5268,7 @@ function frame(now) {
   Floaters.update(vdt);
   updateHelpers(dt, realTime);
   updateHud();
+  updateAbilityUi();
   if (selected && (infoRefresh -= dt) <= 0) { infoRefresh = 0.4; const k = selected.kills; if (k !== selected._shownKills) { selected._shownKills = k; renderInfo(); } }
 
   // Camera shake
@@ -3937,6 +5312,7 @@ function drawWorld(dt, vdt, alpha) {
     else if (e.slowT > 0) { r = 0.05; g = 0.18; b = 0.45 * e.slowAmt * 2; }
     if (e.burnT > 0) { const k = 0.25 + Math.sin(t * 18 + e.id) * 0.12; r += k * 1.4; g += k * 0.5; }
     if (e.vulnT > 0) { r += 0.1; b += 0.15; }
+    if (e.exposedT > 0) g += 0.14 + Math.sin(t * 10 + e.id) * 0.06;
     e.bodyMat.emissive.setRGB(Math.min(1.5, r + e.flash), Math.min(1.5, g + e.flash), Math.min(1.5, b + e.flash));
     // Ice shell and root vines
     if (e.holdKind === 'freeze' && !e.ice) {
@@ -3957,6 +5333,7 @@ function drawWorld(dt, vdt, alpha) {
       if (e.slowT > 0 && !held && Math.random() < fxk * 4) Particles.burst(tmpV.copy(e.mesh.position).setY(0.5), { count: 1, color: 0xbff4ff, speed: 0.3, up: 0.2, lifeTime: 0.5, gravity: 1.5 });
       if (e.bleedT > 0 && Math.random() < fxk * 6) Particles.burst(tmpV.copy(e.mesh.position).setY(0.3), { count: 1, color: 0xff3a4e, speed: 0.2, up: 0.2, lifeTime: 0.5, gravity: 6 });
       if (e.holdKind === 'stun' && Math.random() < fxk * 16) { const a = t * 9 + e.id; Particles.trail(tmpV.set(e.mesh.position.x + Math.cos(a) * 0.2, 0.75, e.mesh.position.z + Math.sin(a) * 0.2), 0xffe36a, 0.2); }
+      if (e.exposedT > 0 && Math.random() < fxk * 3) Particles.burst(tmpV.copy(e.mesh.position).setY(0.6), { count: 1, color: 0x8dff6a, speed: 0.5, up: 1, lifeTime: 0.35, gravity: 0 });
       if (e.shredT > 0 && Math.random() < fxk * 3) Particles.burst(tmpV.copy(e.mesh.position).setY(0.45), { count: 1, color: 0xff9a3a, speed: 1, up: 0.8, lifeTime: 0.25, gravity: 4 });
     }
     const hpK = Math.max(0, e.hp / e.maxHp);
@@ -3983,8 +5360,11 @@ function drawWorld(dt, vdt, alpha) {
       if (Math.random() < 0.5) Particles.trail(tmpV.set(tw.pos.x + (Math.random() - 0.5) * 0.7, h, tw.pos.z + (Math.random() - 0.5) * 0.7), tw.def.color, 0.3);
       if (tw.popT >= 1 && tw.scanRing) { scene.remove(tw.scanRing); tw.scanRing.material.dispose(); tw.scanRing = null; }
     }
+    const abl = abilityOf(tw);
+    const fanOn = tw.abT > 0 && abl && abl.kind === 'lightFan';
     if (u.head) {
-      if (u.aims && tw.targetId) u.head.rotation.y = lerpAngle(u.head.rotation.y, tw.yaw, 1 - Math.exp(-18 * dt));
+      if (fanOn) u.head.rotation.y = tw.fanAng;
+      else if (u.aims && tw.targetId) u.head.rotation.y = lerpAngle(u.head.rotation.y, tw.yaw, 1 - Math.exp(-18 * dt));
       else u.head.rotation.y += vdt * 0.4;   // idle scan
     }
     tw.recoil = Math.max(0, tw.recoil - vdt * 6);
@@ -3993,12 +5373,46 @@ function drawWorld(dt, vdt, alpha) {
       if (u.recoilAxis === 'y') u.recoil.position.y = off; else u.recoil.position.z = off;
     }
     const flick = Math.sin(t * 2 + tw.id) * 0.2;
-    u.glow.emissiveIntensity = 1.5 + tw.recoil * 3 + flick + (selected === tw ? 0.8 : 0);
+    u.glow.emissiveIntensity = 1.5 + tw.recoil * 3 + flick + (selected === tw ? 0.8 : 0) + (tw.headshot ? 1.4 + Math.sin(t * 12) * 0.9 : 0);
     if (u.runeRing) u.runeRing.rotation.z += dt * (0.5 + tw.recoil * 2);
     u.runeMat.opacity = 0.6 + Math.sin(t * 1.7 + tw.id) * 0.2;
     if (u.tierGlow) u.tierGlow.emissiveIntensity = 0.9 + Math.sin(t * 3 + tw.id) * 0.25 + (selected === tw ? 0.5 : 0);
     if (u.halo) { u.halo.rotation.y += dt * 1.1; u.halo.position.y = (u.height - 0.08) / tw.mesh.scale.y + Math.sin(t * 2 + tw.id) * 0.03; }
     if (u.anim) u.anim(tw, dt, t, vdt);
+    // Ability states: an armed Headshot, or a timed ability that is running
+    if (tw.headshot || tw.abT > 0) {
+      const col = branchColor(tw);
+      if (!tw.statusRing) {
+        tw.statusRing = new THREE.Mesh(geo('RingGeometry', 0.5, 0.62, 6), STYLE.holo(col, 0.8));
+        tw.statusRing.rotation.x = -Math.PI / 2;
+        tw.statusRing.renderOrder = 5;
+        scene.add(tw.statusRing);
+      }
+      const sr = tw.statusRing;
+      sr.visible = true;
+      sr.position.set(tw.pos.x, TILE_H + 0.1, tw.pos.z);
+      sr.rotation.z += dt * 2.2;
+      sr.material.color.set(col);
+      sr.material.opacity = 0.55 + Math.sin(t * 9) * 0.3;
+      sr.scale.setScalar(1 + Math.sin(t * 9) * 0.05);
+    } else if (tw.statusRing) tw.statusRing.visible = false;
+    // Area abilities show their area while they run: Time Dilation, Hemorrhage
+    const zoneOn = tw.abT > 0 && abl && (abl.kind === 'dilation' || abl.kind === 'hemorrhage');
+    if (zoneOn) {
+      if (!tw.zoneFx) {
+        tw.zoneFx = new THREE.Mesh(geo('CircleGeometry', 1, 72), STYLE.holo(0xffffff, 0.6, rangeTex));
+        tw.zoneFx.rotation.x = -Math.PI / 2;
+        tw.zoneFx.renderOrder = 4;
+        scene.add(tw.zoneFx);
+      }
+      const zf = tw.zoneFx, r = tRange(tw), dil = abl.kind === 'dilation';
+      zf.visible = true;
+      zf.position.set(tw.pos.x, TILE_H + 0.02, tw.pos.z);
+      zf.scale.set(r, r, r);
+      zf.material.color.set(dil ? 0x58e6ff : 0xff3a4e);
+      zf.material.opacity = Math.min(1, tw.abT * 2) * (0.6 + Math.sin(t * (dil ? 2 : 7)) * 0.15);
+      zf.rotation.z += dt * (dil ? 0.25 : 1.4);
+    } else if (tw.zoneFx) tw.zoneFx.visible = false;
     // Rune Shrine boost: a violet rune ring under boosted towers
     if (tw.buff.from > 0) {
       if (!tw.buffRing) {
@@ -4011,6 +5425,9 @@ function drawWorld(dt, vdt, alpha) {
       tw.buffRing.position.set(tw.pos.x, TILE_H + 0.015, tw.pos.z);
       tw.buffRing.rotation.z -= dt * 0.7;
       tw.buffRing.material.opacity = 0.45 + Math.sin(t * 2.5 + tw.id) * 0.15;
+      // Battle Hymn turns the ring gold, Starsight cyan
+      tw.buffRing.material.color.set(tw.buff.boost === 'hymn' ? 0xffcf5a : tw.buff.boost === 'sight' ? 0x58e6ff : 0xffffff);
+      if (tw.buff.boost) { tw.buffRing.rotation.z -= dt * 2.5; tw.buffRing.material.opacity += 0.3; }
     } else if (tw.buffRing) tw.buffRing.visible = false;
     // Laser beams
     if (tw.def.attack === 'beam') {
@@ -4029,14 +5446,27 @@ function drawWorld(dt, vdt, alpha) {
         if (!on) return;
         const to = tmpV.copy(e.mesh.position).setY(e.mesh.position.y + e.def.hitHeight);
         const ramp = tw.ramp, wob = 1 + Math.sin(t * 50 + i) * 0.12;
-        const w = (0.02 + ramp * 0.035) * wob * (i ? 0.75 : 1);
+        const over = tw.abT > 0 && abl && abl.kind === 'overdrive';
+        const w = (0.02 + ramp * 0.035) * wob * (i ? 0.75 : 1) * (over ? 1.7 : 1);
         Fx.place(bm.core, from, to, w);
         Fx.place(bm.glow, from, to, w * 3.2);
         bm.core.material.opacity = 0.95;
         bm.glow.material.opacity = 0.35 + ramp * 0.35;
-        bm.glow.material.color.set(tw.branch === 'b' && i ? 0xc9a6ff : tw.def.color);
+        bm.glow.material.color.set(over ? 0xffcf5a : tw.branch === 'b' && i ? 0xc9a6ff : tw.def.color);
         if (vdt > 0 && Math.random() < vdt * (8 + ramp * 20) * Q.fx) Particles.burst(to, { count: 1, color: Math.random() < 0.5 ? tw.def.color : 0xffffff, speed: 1.8, up: 1, lifeTime: 0.25, gravity: 5 });
       });
+      // Light Fan: the sweeping beam
+      if (fanOn) {
+        if (!tw.fanFx) { tw.fanFx = { core: Fx.makeSeg(0xffffff), glow: Fx.makeSeg(0xc9a6ff) }; scene.add(tw.fanFx.core, tw.fanFx.glow); }
+        const from = muzzleOf(tw).clone(), r = tRange(tw);
+        const to = tmpV.set(tw.pos.x + Math.sin(tw.fanAng) * r, 0.35, tw.pos.z + Math.cos(tw.fanAng) * r);
+        tw.fanFx.core.visible = tw.fanFx.glow.visible = true;
+        Fx.place(tw.fanFx.core, from, to, 0.05);
+        Fx.place(tw.fanFx.glow, from, to, 0.22);
+        tw.fanFx.core.material.opacity = 0.95;
+        tw.fanFx.glow.material.opacity = 0.5 + Math.random() * 0.2;
+        if (vdt > 0) Particles.burst(to, { count: 2, color: Math.random() < 0.5 ? 0xc9a6ff : 0xffffff, speed: 2, up: 1, lifeTime: 0.3, gravity: 4 });
+      } else if (tw.fanFx) tw.fanFx.core.visible = tw.fanFx.glow.visible = false;
     }
     // Drones fly between steps, so they are smoothed like enemies
     for (const d of tw.drones) {
@@ -4053,6 +5483,7 @@ function drawWorld(dt, vdt, alpha) {
     if (p.mesh.userData.look === 'arrow') p.mesh.lookAt(p.aim);
     if (vdt > 0) {
       Particles.trail(p.mesh.position, p.color, p.kind === 'shell' ? 0.3 : p.kind === 'fireball' ? 0.25 : 0.14);
+      if (p.ram) Particles.burst(p.mesh.position, { count: 2, color: 0xffd28a, speed: 0.8, up: 0.3, lifeTime: 0.35, gravity: 0 });
       if (p.kind === 'fireball' && Math.random() < 0.6) Particles.burst(p.mesh.position, { count: 1, color: 0xffcf5a, speed: 0.4, up: 0.6, lifeTime: 0.3, gravity: -0.5 });
     }
   }
@@ -4060,8 +5491,13 @@ function drawWorld(dt, vdt, alpha) {
   for (const z of state.zones) {
     const d = z.mesh.userData.disc;
     d.material.opacity = Math.min(1, z.time * 2) * (0.5 + Math.sin(t * 12 + z.pos.x * 7) * 0.12);
-    if (vdt > 0 && Math.random() < vdt * 12 * Q.fx) { const a = Math.random() * Math.PI * 2, rr = Math.random() * z.radius; Particles.burst(tmpV.set(z.pos.x + Math.cos(a) * rr, PATH_H + 0.05, z.pos.z + Math.sin(a) * rr), { count: 1, color: Math.random() < 0.5 ? 0xff7a2e : 0xffcf5a, speed: 0.2, up: 1.3, lifeTime: 0.5, gravity: -0.8 }); }
+    if (vdt > 0 && Math.random() < vdt * (z.ring ? 40 : 12) * Q.fx) { const a = Math.random() * Math.PI * 2, rr = z.ring ? z.radius * (0.65 + Math.random() * 0.28) : Math.random() * z.radius; Particles.burst(tmpV.set(z.pos.x + Math.cos(a) * rr, PATH_H + 0.05, z.pos.z + Math.sin(a) * rr), { count: 1, color: Math.random() < 0.5 ? 0xff7a2e : 0xffcf5a, speed: 0.2, up: 1.3, lifeTime: 0.5, gravity: -0.8 }); }
   }
+  // Abilities that play out over time
+  for (const f of state.effects) if (f.draw) f.draw(dt, t, vdt, alpha);
+  // Build pads breathe
+  padMats.edge.emissiveIntensity = 1.3 + Math.sin(t * 2.4) * 0.5;
+  padMats.mark.opacity = 0.45 + Math.sin(t * 2.4) * 0.2;
   Fx.update(vdt);
   // Sold towers scan out top-down
   for (let i = fx.vanishing.length - 1; i >= 0; i--) {
@@ -4105,7 +5541,7 @@ function drawWorld(dt, vdt, alpha) {
     c.group.scale.setScalar(1 + c.hurt * 0.1 + (lowLife ? Math.sin(t * 8) * 0.02 : 0));
   }
   if (portal) {
-    const busy = state.phase === 'wave' ? 1 : 0;
+    const busy = state.spawners.length ? 1 : 0;
     portal.swirl.rotation.z -= dt * (1.6 + busy * 2.2);
     portal.runeDisc.rotation.z += dt * 0.4;
     portal.light.intensity = 2.5 + Math.sin(t * 3) * 0.6 + busy * 1.8;
@@ -4148,8 +5584,8 @@ document.addEventListener('visibilitychange', () => {
 applyQuality();
 map = buildMapModel(CONTENT.maps[CURRENT_MAP]);
 buildBoard();
+buildPads();
 resetGame();
-renderCards();
 updateHud(true);
 fitCamera();
 showTitle();
@@ -4159,7 +5595,10 @@ requestAnimationFrame((t) => { last = t; frame(t); });
 
 // Handy for testing in the browser console
 window.ASD = {
-  state, CONTENT, startWave, buildTower, upgradeTower, setTargeting, setMode, startRun, step, map: () => map,
+  state, CONTENT, startWave, launchWave, skipWave, buildTower, buildOnPad, upgradeTower, sellTower, sellValue, setTargeting, setMode, startRun, step, map: () => map,
+  pads: () => pads, openRing, closeRing, useAbility, abilityOf, fireAimed, togglePause, openMenu, toggleSpeed, selectTower, deselect,
+  aiming: () => aiming, ring: () => ringPad, Events, effects: () => state.effects, sceneCount: () => scene.children.length,
+  worldToScreen(v) { const p = v.clone().project(camera); return { x: (p.x * 0.5 + 0.5) * innerWidth, y: (-p.y * 0.5 + 0.5) * innerHeight }; },
   tileToScreen(c, r) { const v = map.toWorld(c, r, TILE_H).project(camera); return { x: (v.x * 0.5 + 0.5) * innerWidth, y: (-v.y * 0.5 + 0.5) * innerHeight }; },
 };
 </script>
