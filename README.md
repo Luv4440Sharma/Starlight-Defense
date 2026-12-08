@@ -4,32 +4,57 @@ A fantasy-and-sci-fi tower defense game that runs in a single web page. Built ph
 
 **Play:** https://luv4440sharma.github.io/Starlight-Defense/
 
-## Current build: Phase 3 follow-up (pads, waves, combos, abilities)
+## Current build: Phase 4 (raiders, bosses and core shards)
 
-### Building on pads
-- Towers go on glowing hex **build pads**: 12 on Training Grove, 20 in Test mode.
-- Tap a free pad and a **ring of towers** opens around it, each with its price (greyed out if you can't afford it). One tap builds. Tap empty ground to close the ring.
-- Tap a built tower to open its panel: upgrades, targeting, sell and its ability.
-- The tower bar along the bottom is gone, so the board is bigger.
+### Core shards (replace lives)
+- The energy core holds **20 shards** in Play and **50** in Test mode. They orbit the crystal, and the crystal dims as they go.
+- A raider that reaches the core takes as many shards as it can carry (1 for most, 2 for a Mech, 3 for a boss), turns round and runs for the gate. If the core is empty it turns back empty-handed.
+- Kill a carrier and its shards drop on the road, then **float home** at 1.5 tiles a second. Any raider with room that touches a loose shard grabs it and heads for the gate.
+- A carrier that gets out of the gate loses those shards for good. **The core falls when every shard is lost.** Finish with none lost for a **Flawless** win.
+- The HUD shows shards at the core, plus "N out" in amber while some are being carried or floating home. Carriers wear their glowing shards.
+- "First" targeting now means "closest to stealing a shard": a raider running home with shards counts as further along than one still walking in.
 
-### Waves and coins
-- Wave 1 waits for **Start**. After that, a **20 s countdown** starts once the last enemy of a wave is out of the gate, and the next wave starts on its own at zero.
-- **Call** sends the next wave early and pays 1 coin for every second left.
-- **Interest:** clearing a wave pays 5% of your unspent coins, up to 25.
-- **Undo:** towers and upgrades bought during a break (before wave 1, or during a countdown) sell back for 100% until the next wave starts. Everything else sells for 70%.
+### Raiders
 
-### Pause and speed
-- Pausing shows a slim bar instead of a menu, so you can keep building, upgrading, selling, changing targeting and aiming abilities. **Menu** on the bar opens the full menu.
-- Speed cycles 1×, 2× and 3× (bottom right).
+| Raider | Health | Speed (tiles/s) | Armor | Takes | Carries | Coins | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Goblin | 50 | 1.85 | 0 | Full damage | 1 | 5 | Quick and fragile, comes in packs |
+| Skeleton | 110 | 1.3 | 1 | Pierce −40% | 1 | 8 | Falls apart when killed |
+| Wraith | 90 | 1.6 | 0 | Pierce, Energy, Blast −40% | 1 | 10 | 1 in 4 non-Magic hits miss; towers boosted by a tier-3 Far Rune never miss |
+| Drone | 70 | 2.3 | 0 | Energy −50% | 1 | 8 | Flies: Fire Brazier, Thornwall and Plasma Mortar can't hit it |
+| Mech | 600 | 0.85 | 10 | Full damage | 2 | 30 | Beams, burns, bleeds and auras ignore armor; Ion Pulse strips it; Exposed hits go straight through |
+| Swarmling | 24 | 2.2 | 0 | Blast +50% | 1 | 2 | Comes 20 to 30 at a time |
 
-### Tower combos
-- **Shatter:** a frozen enemy hit for 40 or more takes double damage, and the ice breaks.
-- **Overload:** a Tesla Coil hit on a burning enemy makes the burn explode for 30 in a 1.2-tile splash.
-- **Crush:** a mortar shell landing on enemies a Gravity Well pulled in the last 2 s blasts 40% wider.
-- **Exposed:** after Ion Pulse strips an enemy, every other tower's hits on it ignore armor for 4 s.
+Armor takes that many points off every hit.
 
-### Tier-3 abilities
-Every tier-3 branch unlocks an ability with a cooldown. Its button appears in the tower panel and in the ability bar (bottom left). Abilities marked "tap a spot" ask you to tap the map. Cooldowns follow game speed.
+### Bosses
+Every boss carries 3 shards and has three **marks** at 75%, 50% and 25% health. Crossing a mark triggers its move after a short wind-up (the boss stops and glows). A tier-3 **Ion Pulse Disruptor** cancels the next boss move, once every 15 s.
+
+| Boss | Health | Speed | Armor | Coins | Move |
+| --- | --- | --- | --- | --- | --- |
+| Troll King | 3,500 | 0.7 | 3 | 150 | **Stomp** at each mark: towers within 2.5 tiles stop working for 3 s. After the last stomp he enrages and walks 40% faster. |
+| Lich Warlord | 3,000 | 0.75 | 0 (Magic −40%) | 150 | **Raise Dead:** 3 Skeletons every 20 s, and a ring of 6 at each mark. Raised skeletons count toward the wave. |
+| Mech Titan | 4,000 hull + 1,500 shield | 0.65 | 6 (hull) | 200 | The hull takes no damage until the shield breaks. **Shield Reboot** at each mark brings it back with 1,000. Tesla Overcharge does +50% to shields; Ion Pulse strips them. |
+| Hive Queen | 5,500 | 0.6 | 2 | 250 | **Brood:** 6 Swarmlings every 15 s. At each mark she releases 14 and heals 15% over 3 s. |
+
+### On screen
+- **Next-wave strip** under the wave button: a chip per raider type with its count and badges (P, M, E, B for damage it resists or is weak to, wings for flying, and its armor), a red BOSS chip, and the wave's health boost. Tap a chip to open that raider's card.
+- **Raider card:** tap any raider on the road (or a chip) to see its health, speed, armor, what damage it takes, dodge, flying, what it carries and its reward. For a raider on the road it also shows live health, what it is doing (heading for the core, running home with shards, winding up a move) and its effects (frozen, slowed, burning, exposed and so on). A ring marks it on the road.
+- **Boss bar** under the HUD while a boss is out: health, the Titan's shield in blue, the three marks, and the move name when it fires.
+- On short phone screens the card gets a close button in its corner, and the next-wave strip slides left so a side panel never covers it.
+
+### Modes
+- **Play:** Training Grove, 6 waves of Goblins and Skeletons with the **Troll King** at the end. World 1 towers only (Arcane Archer, Fire Brazier, Frost Obelisk).
+- **Test mode:** all 12 towers on 20 pads, 3000 coins, 50 shards, and 12 waves that tour every raider and all four bosses. Ordinary raiders get 10% more health each wave. The menu has **Test tools**: +1000 coins, Skip wave, and **Send from the gate**, which sends any raider or boss (they come out when you resume).
+
+### From earlier phases
+- **Building:** tap a glowing pad and pick a tower from the ring. Tap a tower to upgrade it, change targeting, sell it, or use its tier-3 ability. Tier 2 costs 1.2× the build cost, tier 3 costs 2×; at tier 2 you pick Branch A or B.
+- **Waves and coins:** Start sends wave 1, then a 20 s countdown runs between waves. **Call** sends the next wave early and pays 1 coin per second left. Clearing a wave pays 5% interest on unspent coins (up to 25). Towers and upgrades bought during a break sell back for 100% until the next wave starts; otherwise 70%.
+- **Pause and speed:** pausing shows a slim bar, so you can keep building and aiming; **Menu** opens the full menu. Speed cycles 1×, 2× and 3×.
+- **Damage types** (Pierce, Magic, Energy, Blast), status effects, and targeting per tower (First, Last, Strong, Close).
+- **Combos:** Shatter (big hit on a frozen raider), Overload (Tesla on a burning raider), Crush (mortar on raiders a Gravity Well pulled in), Exposed (Ion Pulse strip lets other towers ignore armor).
+
+#### Tier-3 abilities
 
 | Tower | Branch A | Branch B |
 | --- | --- | --- |
@@ -46,18 +71,18 @@ Every tier-3 branch unlocks an ability with a cooldown. Its button appears in th
 | Drone Hive | Launch Swarm | Missile Barrage |
 | Ion Pulse | Null Field | Ion Storm |
 
-### From Phase 3
-- 12 towers with three tiers; at tier 2 you pick Branch A or B. Tier 2 costs 1.2× the build cost, tier 3 costs 2×.
-- Damage types (Pierce, Magic, Energy, Blast), status effects, and targeting per tower (First, Last, Strong, Close).
-- **Play** gives World 1 with its three towers and one wave. **Test mode** unlocks all 12 towers on 20 pads with 3000 coins and 12 waves that get tougher, plus +1000 coins and Skip wave in the menu.
+Towers stunned by the Troll King's stomp show "zz", and their abilities wait until the stun wears off.
 
 ## How it's built
 
 - `index.html` is the whole game. Three.js (and its glow add-ons) loads from the jsDelivr CDN, and fonts from Google Fonts, so it needs internet.
-- Towers, abilities, combos, rules, enemies, maps, pads and waves live in the `CONTENT` block at the top of the script. New content is added there without changing the engine.
+- Towers, abilities, combos, rules, raiders, bosses, maps, pads and waves live in the `CONTENT` block at the top of the script. New content is added there without changing the engine.
+- Every raider and boss is modelled in code (no image or model files): each has its own walk or hover animation, boss wind-ups, and its own death (bones scatter, wraiths fade to wisps, drones spark and drop, mechs explode, swarmlings splat).
 - The simulation runs at a fixed 60 steps per second, separate from drawing, so it plays the same at any frame rate.
 - Add `?fps` to the link to show a frame counter.
 
-## Controls (keyboard)
+## Controls
 
-`1`-`9`, `0`, `-`, `=` build on the open (or hovered) pad · `Q` use the selected tower's ability · `T` change target · `U` upgrade to tier 3 · `Enter` or `C` start or call the wave · `Space` pause · `F` speed · `S` sell selected · `Esc` cancel · right-click cancels too
+**Touch or mouse:** tap a pad to build, tap a tower for its panel, tap a raider or a next-wave chip for its card, tap empty ground to close.
+
+**Keyboard:** `1`-`9`, `0`, `-`, `=` build on the open (or hovered) pad · `Q` use the selected tower's ability · `T` change target · `U` upgrade to tier 3 · `Enter` or `C` start or call the wave · `Space` pause · `F` speed · `S` sell selected · `Esc` cancel or close the card · right-click cancels too
