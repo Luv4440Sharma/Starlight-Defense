@@ -633,6 +633,102 @@
     #raider-card .rc-bds { display: none; }
     .card.pause .test-tools .actions .btn { height: 36px; }
   }
+
+  /* Hero: face button with an XP ring, then its two ability buttons, bottom left */
+  #hero-bar { position: fixed; left: calc(10px + var(--safe-l)); bottom: calc(8px + var(--safe-b)); z-index: 6; display: flex; align-items: flex-end; gap: 7px; padding: 3px; --hc: #ff7a2e; }
+  #hero-bar[hidden] { display: none; }
+  .hb-face { position: relative; flex: none; width: 62px; height: 62px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--hc) 30%, #0b1522), #060a12 75%); transition: transform 0.12s; }
+  .hb-face:active { transform: scale(0.94); }
+  .hb-face img { position: absolute; left: 6px; top: 6px; width: 50px; height: 50px; border-radius: 50%; object-fit: cover; }
+  .hb-face .hb-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); pointer-events: none; }
+  .hb-ring circle { fill: none; stroke-width: 4; }
+  .hb-ring .trk { stroke: rgba(230, 246, 255, 0.14); }
+  .hb-ring .xp { stroke: var(--hc); stroke-linecap: round; filter: drop-shadow(0 0 3px var(--hc)); transition: stroke-dashoffset 0.4s ease-out; }
+  .hb-face.max .hb-ring .xp { stroke: #ffcf5a; filter: drop-shadow(0 0 4px #ffcf5a); }
+  .hb-lv { position: absolute; right: -4px; bottom: -4px; min-width: 24px; height: 24px; padding: 0 5px; border-radius: 12px; background: #070c16; border: 2px solid var(--hc); color: #fff; font: 800 12px/20px var(--font-display); text-align: center; }
+  .hb-face.max .hb-lv { border-color: #ffcf5a; color: #ffcf5a; }
+  .hb-face.sel { box-shadow: 0 0 0 2px var(--hc), 0 0 20px var(--hc); }
+  .hb-face.stunned img { filter: grayscale(0.85) brightness(0.7); }
+  .hb-face.lvup { animation: hbLv 0.9s ease-out; }
+  @keyframes hbLv { 0% { transform: scale(1); } 30% { transform: scale(1.18); box-shadow: 0 0 0 8px rgba(255, 207, 90, 0.35), 0 0 30px #ffcf5a; } 100% { transform: scale(1); } }
+  #hb-abs { display: flex; gap: 7px; }
+  .hab .hk { position: absolute; left: -4px; top: -4px; width: 17px; height: 17px; border-radius: 5px; background: #070c16; border: 1px solid rgba(230, 246, 255, 0.3); color: #cfe1f0; font: 700 10px/15px var(--font-display); text-align: center; }
+  @media (hover: none) { .hab .hk { display: none; } }
+  .hab.locked { filter: grayscale(1) brightness(0.6); }
+  .hab.locked .ab-gl { opacity: 0.45; }
+  .hab.locked .ab-sec { color: #ffcf5a; font-size: 12px; }
+  body.has-hero #ability-bar { left: calc(10px + var(--safe-l) + var(--hero-w, 0px)); max-width: calc(100% - 104px - var(--hero-w, 0px) - var(--safe-l) - var(--safe-r)); }
+  @media (max-height: 460px) {
+    .hb-face { width: 54px; height: 54px; }
+    .hb-face img { left: 5px; top: 5px; width: 44px; height: 44px; }
+    .hb-lv { min-width: 21px; height: 21px; font-size: 11px; line-height: 17px; }
+  }
+  .st.lost { color: #ecd2ff; border-color: rgba(213, 155, 255, 0.6); background: rgba(213, 155, 255, 0.14); }
+  .st.hero { color: #fff0c2; border-color: rgba(255, 207, 90, 0.55); background: rgba(255, 207, 90, 0.12); }
+
+  /* Hero picker */
+  .card.picker { width: min(880px, 100%); }
+  .pk-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  .pk-btn { --hc: #58e6ff; display: grid; justify-items: center; align-content: start; gap: 1px; padding: 9px 6px 10px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--hc) 30%, transparent); background: #0a111f; color: var(--text); cursor: pointer; transition: transform 0.12s, background 0.2s; }
+  .pk-btn:active { transform: scale(0.97); }
+  .pk-btn img { width: 66px; height: 66px; border-radius: 50%; object-fit: cover; border: 2px solid color-mix(in srgb, var(--hc) 45%, transparent); }
+  .pk-btn b { font: 800 13px var(--font-display); color: var(--hc); margin-top: 5px; }
+  .pk-btn span { font-size: 12.5px; color: var(--muted); line-height: 1.2; }
+  .pk-btn.on { border-color: var(--hc); background: color-mix(in srgb, var(--hc) 13%, #0a111f); box-shadow: 0 0 0 2px color-mix(in srgb, var(--hc) 45%, transparent), 0 0 22px color-mix(in srgb, var(--hc) 30%, transparent); }
+  .pk-btn.on img { border-color: var(--hc); }
+  .pk-card { --hc: #58e6ff; display: grid; grid-template-columns: 148px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 16px; align-items: start; margin-top: 12px; padding: 12px; border-radius: 12px; text-align: left; border: 1px solid color-mix(in srgb, var(--hc) 40%, transparent); background: linear-gradient(160deg, color-mix(in srgb, var(--hc) 11%, #0b1424), #0b1424 60%); }
+  .pk-pic { grid-row: 1 / span 2; }
+  .pk-pic img { display: block; width: 148px; height: 222px; object-fit: cover; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--hc) 35%, transparent); }
+  .pk-n { display: block; font: 800 19px/1.15 var(--font-display); color: var(--hc); }
+  .pk-r { display: block; font-size: 14.5px; color: var(--muted); margin-top: 3px; }
+  .pk-fun { margin: 8px 0 0; padding-left: 10px; border-left: 2px solid var(--hc); font-size: 14px; line-height: 1.35; color: #c8d6e4; }
+  .pk-kit { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+  .pk-kit li { display: grid; grid-template-columns: 4.4em minmax(0, 1fr); gap: 8px; font-size: 14.5px; line-height: 1.3; }
+  .pk-kit i { font-style: normal; font-weight: 700; font-size: 12px; color: var(--hc); padding-top: 2px; }
+  .pk-kit b { color: #fff; }
+  @media (max-width: 640px) {
+    .pk-row { gap: 6px; }
+    .pk-btn img { width: 46px; height: 46px; }
+    .pk-btn span { display: none; }
+    .pk-card { grid-template-columns: 84px minmax(0, 1fr); column-gap: 12px; padding: 10px; }
+    .pk-pic { grid-row: 1; }
+    .pk-pic img { width: 84px; height: 126px; }
+    .pk-kit { grid-column: 1 / -1; }
+    .pk-kit li { display: block; font-size: 14px; }
+    .pk-kit i { margin-right: 4px; }
+  }
+  /* Short landscape phones: picks on the left, the chosen hero on the right (it scrolls) */
+  @media (max-height: 460px) and (min-width: 600px) {
+    .card.picker { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr); grid-template-rows: auto auto 1fr auto; column-gap: 14px; text-align: left; overflow: hidden; }
+    .card.picker .eyebrow { grid-column: 1; grid-row: 1; }
+    .card.picker h2 { grid-column: 1; grid-row: 2; font-size: 18px; }
+    .card.picker .pk-row { grid-column: 1; grid-row: 3; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; align-content: start; }
+    .card.picker .pk-btn { grid-template-columns: auto minmax(0, 1fr); justify-items: start; align-items: center; column-gap: 7px; padding: 5px 7px; }
+    .card.picker .pk-btn img { grid-row: span 2; width: 36px; height: 36px; }
+    .card.picker .pk-btn b { margin: 0; font-size: 12px; }
+    .card.picker .pk-btn span { display: block; font-size: 11px; }
+    .card.picker .actions { grid-column: 1; grid-row: 4; margin-top: 8px; }
+    .card.picker .pk-card { grid-column: 2; grid-row: 1 / span 4; margin-top: 0; max-height: calc(100vh - 56px - var(--safe-t) - var(--safe-b)); overflow-y: auto; grid-template-columns: 72px minmax(0, 1fr); column-gap: 10px; padding: 9px; }
+    .card.picker .pk-pic { grid-row: 1; }
+    .card.picker .pk-pic img { width: 72px; height: 108px; }
+    .card.picker .pk-n { font-size: 15px; } .card.picker .pk-r { font-size: 12.5px; }
+    .card.picker .pk-fun { font-size: 12.5px; margin-top: 5px; }
+    .card.picker .pk-kit { grid-column: 1 / -1; margin-top: 8px; gap: 4px; }
+    .card.picker .pk-kit li { display: block; font-size: 12.5px; line-height: 1.3; }
+    .card.picker .pk-kit i { margin-right: 4px; }
+    .card.picker .foot { display: none; }
+  }
+
+  /* Test tools: hero row */
+  .hr-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; align-items: center; }
+  .hr-btn { --hc: #58e6ff; display: flex; align-items: center; gap: 6px; height: 36px; padding: 3px 10px 3px 3px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--hc) 35%, transparent); background: #0a111f; color: var(--text); font: 700 13px var(--font-body); cursor: pointer; }
+  .hr-btn img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+  .hr-btn.on { border-color: var(--hc); background: color-mix(in srgb, var(--hc) 16%, #0a111f); color: #fff; }
+  .hr-lv > span { font-size: 13px; color: var(--muted); margin-right: 2px; }
+  .hr-l { width: 36px; height: 36px; border-radius: 8px; border: 1px solid rgba(230, 246, 255, 0.2); background: #0a111f; color: var(--text); font: 800 13px var(--font-display); cursor: pointer; }
+  .hr-l.on { border-color: #ffcf5a; color: #ffcf5a; background: rgba(255, 207, 90, 0.1); }
+  .hr-fill { height: 36px; padding: 0 11px; border-radius: 8px; border: 1px solid rgba(230, 246, 255, 0.2); background: #0a111f; color: var(--text); font: 700 13px var(--font-body); cursor: pointer; }
+  @media (max-height: 460px) { .hr-btn { height: 32px; padding: 3px; } .hr-btn span { display: none; } .hr-btn img { width: 24px; height: 24px; } .hr-l, .hr-fill { height: 32px; } .hr-l { width: 30px; } .hr-row { gap: 5px; margin-top: 4px; } }
 </style>
 <script type="importmap">
   { "imports": {
@@ -672,6 +768,7 @@
 </div>
 
 <div id="ability-bar"></div>
+<div id="hero-bar" hidden><button class="hb-face" id="hb-face" aria-label="Hero"><svg class="hb-ring" viewBox="0 0 64 64"><circle class="trk" cx="32" cy="32" r="28"/><circle class="xp" id="hb-xp" cx="32" cy="32" r="28" stroke-dasharray="175.9"/></svg><img id="hb-img" alt=""><span class="hb-lv" id="hb-lv">1</span></button><div id="hb-abs"></div></div>
 <button class="icon-btn glass" id="speed-btn" title="Game speed (F)" aria-label="Game speed">1×</button>
 <div id="ring" hidden></div>
 <div id="paused-bar" class="glass slim-bar" hidden><span class="pb-t">PAUSED</span><span class="pb-s">Keep building</span><button class="btn" id="pb-menu">Menu</button><button class="btn primary" id="pb-resume">Resume</button></div>
@@ -714,6 +811,12 @@ const CONTENT = {
     breakRefund: 1,       // towers and upgrades bought in the current break sell back in full until the next wave starts
     bossMarks: [0.75, 0.5, 0.25],   // a boss's big move goes off as its health passes each mark
     shardFloat: 1.5,      // tiles per second a dropped shard floats back to the core
+    heroXp: [40, 120, 240, 400],  // XP to reach hero levels 2, 3, 4 and 5 (a kill gives its coins in XP, double for the hero's own)
+    heroLevelDamage: 0.15,        // each hero level adds this to attack and ability damage
+    heroHold: 2,                  // seconds Aldric or Nova-7 can hold one raider in place
+    heroStart: 2.6,               // the hero appears this far along the road before the core
+    wardRadius: 1.15,             // Holy Ward: raiders wait this far from the core
+    shardGuard: { radius: 1.5, speed: 2 },   // dropped shards near the hero can't be grabbed and float home faster
   },
   /* Tower combos: two towers working on the same enemy */
   combos: {
@@ -1021,6 +1124,75 @@ const CONTENT = {
       model: 'hiveQueen', color: 0x7dff6a, accent: 0x9dff5a, hitHeight: 0.6, lane: 0,
       move: { kind: 'brood', name: 'Brood', every: 15, count: 6, markCount: 14, heal: 0.15, healTime: 3, minion: 'swarmling', windup: 0.7 },
       blurb: 'Releases 6 Swarmlings every 15 s. At 75%, 50% and 25% health she releases 14 and heals 15% of her health over 3 s.',
+    },
+  },
+  /* Heroes (Phase 5): one per map, picked before it starts. Numbers are for level 1;
+     each level adds rules.heroLevelDamage to attack and ability damage. An ability's
+     `up` replaces some of its numbers from that level on. Level 5 doubles the passive. */
+  heroes: {
+    lyra: {
+      name: 'Lyra Emberhand', short: 'Lyra', side: 'Fantasy', role: 'Fire mage · ranged', color: 0xff7a2e, speed: 2.2, hotkey: '1',
+      attack: { name: 'Firebolt', style: 'bolt', damage: 22, type: 'magic', interval: 1.0, range: 3, splash: 0.6, air: true, speed: 8.5,
+        text: '22 Magic every 1 s, range 3, small splash. Hits flying raiders.' },
+      abilities: [
+        { kind: 'fireball', name: 'Fireball', aim: 'spot', cd: 20, damage: 140, radius: 1.2, burn: 8, burnTime: 3, patch: 0,
+          text: '140 Magic in a 1.2-tile blast, then a 3 s burn.',
+          up: { level: 3, radius: 1.6, patch: 3, note: 'bigger blast that leaves burning ground' } },
+        { kind: 'emberRain', name: 'Ember Rain', aim: 'spot', cd: 40, radius: 2.2, burn: 15, time: 5,
+          text: 'Embers fall on a 2.2-tile circle for 5 s, burning everything inside.',
+          up: { level: 4, time: 8, note: 'lasts 8 s' } },
+      ],
+      passive: { kind: 'kindling', name: 'Kindling', value: 0.1, max: 0.2, radius: 2,
+        text: 'Towers within 2 tiles of her fire 10% faster.', maxNote: 'towers near her fire 20% faster' },
+      fun: 'Park her beside your best towers, then drop fire where a pack bunches at a corner.',
+    },
+    aldric: {
+      name: 'Brother Aldric', short: 'Aldric', side: 'Fantasy', role: 'Holy warrior · close range', color: 0xffd25a, speed: 2.2, hotkey: '2',
+      attack: { name: 'Hammer', style: 'hammer', damage: 40, type: 'magic', interval: 1.3, range: 1.2, cleave: 0.8, undead: 0.5, hold: true, air: false, hitDelay: 0.27,
+        text: '40 Magic every 1.3 s to everything around his target, +50% on undead. Holds raiders. Can\'t hit flying.' },
+      abilities: [
+        { kind: 'holyWard', name: 'Holy Ward', aim: '', cd: 60, time: 10,
+          text: 'A golden dome over the core for 10 s. Raiders that reach it can\'t take shards and wait outside until it fades.',
+          up: { level: 3, time: 15, note: 'the Ward lasts 15 s' } },
+        { kind: 'smite', name: 'Smite', aim: 'raider', cd: 35, damage: 300, jumps: 0, jumpDamage: 150, jumpRange: 3,
+          text: 'Tap any raider: a pillar of light hits it for 300 Magic, anywhere on the map.',
+          up: { level: 4, jumps: 2, note: 'Smite jumps to 2 more raiders' } },
+      ],
+      passive: { kind: 'restoration', name: 'Restoration', value: 1, max: 2,
+        text: 'After each cleared wave the core regrows 1 lost shard, never above the starting count.', maxNote: 'regrows 2 shards a wave' },
+      fun: 'The comeback hero. Plant him on the road to hold raiders under your towers, and save the Ward for when a pack reaches the core.',
+    },
+    vex: {
+      name: 'Commander Vex', short: 'Vex', side: 'Sci-fi', role: 'Tactician · long range', color: 0x5aa8ff, speed: 2.2, hotkey: '3',
+      attack: { name: 'Rail rifle', style: 'rail', damage: 34, type: 'pierce', interval: 1.2, range: 4, ignoreArmor: 1, air: true,
+        text: '34 Pierce every 1.2 s, range 4, ignores armor. Hits flying raiders.' },
+      abilities: [
+        { kind: 'skyLance', name: 'Sky Lance', aim: 'spot', cd: 35, damage: 220, radius: 1.5, delay: 1.5, beams: 1,
+          text: 'After a 1.5 s warning, a beam hits a 1.5-tile circle for 220 Blast.',
+          up: { level: 3, beams: 2, note: 'a second beam lands 1 s later' } },
+        { kind: 'rallyCall', name: 'Rally Call', aim: '', cd: 45, rate: 0.5, radius: 2.5, time: 8,
+          text: 'Towers within 2.5 tiles of him fire 50% faster for 8 s.',
+          up: { level: 4, time: 12, note: 'Rally Call lasts 12 s' } },
+      ],
+      passive: { kind: 'requisition', name: 'Requisition', value: 0.1, max: 0.15,
+        text: 'Towers and upgrades cost 10% less.', maxNote: 'towers and upgrades 15% off' },
+      fun: 'The builder\'s hero. More towers sooner, then a burst from every tower around him as a boss walks past.',
+    },
+    nova: {
+      name: 'Nova-7', short: 'Nova-7', side: 'Sci-fi', role: 'Infiltrator android · close range, fastest', color: 0xff4fd8, speed: 3, hotkey: '4',
+      attack: { name: 'Twin blades', style: 'blades', damage: 12, hits: 2, type: 'energy', interval: 0.6, range: 1.0, hold: true, air: false, hitDelay: 0.07,
+        text: 'Two 12 Energy hits every 0.6 s. Holds raiders. Can\'t hit flying.' },
+      abilities: [
+        { kind: 'cloak', name: 'Cloak', aim: '', cd: 30, radius: 2.5, time: 4,
+          text: 'She vanishes and raiders within 2.5 tiles lose their way, walking back the way they came for 4 s. Bosses ignore it.',
+          up: { level: 3, radius: 3, time: 6, note: 'Cloak lasts 6 s over 3 tiles' } },
+        { kind: 'staticBurst', name: 'Static Burst', aim: 'spot', cd: 25, radius: 1.8, stun: 2, bossStun: 1, expose: 0,
+          text: 'Stuns every raider in a 1.8-tile circle for 2 s (bosses 1 s).',
+          up: { level: 4, expose: 4, note: 'stunned raiders are also Exposed for 4 s' } },
+      ],
+      passive: { kind: 'scavenger', name: 'Scavenger', value: 1, max: 2,
+        text: '1 extra coin for every raider killed, anywhere.', maxNote: '2 extra coins per kill' },
+      fun: 'The fastest hero. Sprint to wherever the line is breaking, turn the pack round, and rake in coins.',
     },
   },
   maps: {
@@ -2559,6 +2731,529 @@ function deathQueen(e) {
   return true;
 }
 
+/* =====================================================================
+   HERO MODELS — Style D, built from simple shapes like the raiders, with
+   heroic proportions (big heads and hands, so they read from the game camera).
+   Each hero stands on a glowing ring in its own colour. userData lists the
+   moving parts and the hero's animate(h, t, dt, mode) function.
+   ===================================================================== */
+const HK = {};    // shared shapes and materials, one set per hero
+/* Shapes made with `new` for one merge only: collect them, then free them */
+function heroKit(build) {
+  const tmp = [];
+  const t = (g) => (tmp.push(g), g);
+  const k = build(t);
+  tmp.forEach((g) => g.dispose());
+  return k;
+}
+const lathe = (pts, segs = 20, open = 0) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), segs, open, Math.PI * 2 - open * 2);
+const capsule = (r, len) => new THREE.CapsuleGeometry(r, len, 4, 12);
+const halfSphere = (r) => new THREE.SphereGeometry(r, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2);
+const sideMat = (color, roughness = 0.85) => new THREE.MeshStandardMaterial({ color, roughness, metalness: 0, side: THREE.DoubleSide });
+/* Body layout shared by all heroes (metres above the ground) */
+const HB = { hip: 0.36, sho: 0.645, head: 0.82 };
+/* A limb hung from a pivot: upper part, then a joint (elbow/knee) holding the lower parts */
+function limb(at, len, upper, lower) {
+  const pivot = new THREE.Group(); pivot.position.set(at[0], at[1], at[2]);
+  for (const [g, m] of upper) pivot.add(mesh(g, m));
+  const joint = new THREE.Group(); joint.position.y = -len; pivot.add(joint);
+  for (const [g, m] of lower) joint.add(mesh(g, m));
+  pivot.userData.joint = joint;
+  return pivot;
+}
+/* Where a point on a joint sits in the body's space (after posing) */
+function jointPoint(body, joint, x = 0, y = 0, z = 0) {
+  body.updateMatrixWorld(true);
+  const v = new THREE.Vector3(x, y, z); joint.localToWorld(v); return body.worldToLocal(v);
+}
+/* Turn a group so its +y axis points from `from` towards `to` */
+function aimUp(obj, from, to) {
+  obj.position.copy(from);
+  obj.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), to.clone().sub(from).normalize());
+}
+/* The glowing ring every hero stands on (brighter when selected) */
+function heroRing(color) {
+  const ring = new THREE.Group();
+  const outer = mesh(geo('RingGeometry', 0.34, 0.38, 48), STYLE.holo(color, 0.7), 0, 0.02, 0);
+  const inner = mesh(geo('RingGeometry', 0.16, 0.34, 48), STYLE.holo(color, 0.1), 0, 0.019, 0);
+  const tickMat = STYLE.holo(color, 0.85);
+  const ticks = [0, 1, 2].map((i) => { const m = mesh(geo('RingGeometry', 0.4, 0.43, 4, 1, 0, Math.PI / 7), tickMat, 0, 0.021, 0); m.rotation.set(-Math.PI / 2, 0, (i * Math.PI * 2) / 3); ring.add(m); return m; });
+  for (const m of [outer, inner]) { m.rotation.x = -Math.PI / 2; ring.add(m); }
+  for (const m of [outer, inner, ...ticks]) m.renderOrder = 3;
+  ring.userData = { outer, inner, tickMat };
+  return ring;
+}
+function heroShadows(g, ...casters) {
+  g.traverse((o) => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = true; } });
+  for (const c of casters) if (c) c.castShadow = true;
+  return g;
+}
+/* Simple face parts shared by the human heroes */
+function faceParts({ r, eyeY = 0.0, eyeX = 0.038, browTilt = 0.12 }) {
+  return {
+    gHead: mergeParts([
+      { g: geo('SphereGeometry', r, 22, 16), s: [0.96, 1, 0.98] },
+      { g: geo('SphereGeometry', r * 0.2, 8, 6), p: [0, -r * 0.18, r * 0.94], s: [0.8, 0.9, 0.8] },
+      ...both((s) => ({ g: geo('SphereGeometry', r * 0.22, 8, 6), p: [s * r * 0.94, -r * 0.05, 0], s: [0.45, 1, 0.75] })),
+    ]),
+    gEyes: mergeParts(both((s) => ({ g: geo('SphereGeometry', r * 0.15, 10, 8), p: [s * eyeX, eyeY, r * 0.9], s: [0.8, 1.15, 0.5] }))),
+    gBrows: mergeParts(both((s) => ({ g: geo('BoxGeometry', r * 0.36, r * 0.07, r * 0.08), p: [s * eyeX, eyeY + r * 0.26, r * 0.9], r: [0, 0, -s * browTilt] }))),
+  };
+}
+
+const HERO_MODELS = {
+  /* ---- Lyra Emberhand: fire mage in a crimson battle coat, staff with an ember crystal ---- */
+  lyra() {
+    const R = 0.104;
+    const K = (HK.lyra ||= heroKit((t) => ({
+      mCoat: STYLE.matte(0x8a2434, 0.75), mTails: sideMat(0x8a2434, 0.78), mCape: sideMat(0x4c1421, 0.85), mSkin: STYLE.matte(0xf0c0a0, 0.65),
+      mHair: STYLE.matte(0xa43c1c, 0.6), mArmor: STYLE.metal(0x39404c, 0.38, 0.8), mBronze: STYLE.metal(0xd09a52, 0.3, 0.85),
+      mLeg: STYLE.matte(0x2a2632, 0.85), mDark: STYLE.matte(0x2a1a16, 0.6), halo: addGlowSprite(0xff9a4a, 0.9), ember: addGlowSprite(0xffb060, 0.95),
+      ...faceParts({ r: R, eyeY: -0.004, eyeX: 0.036, browTilt: -0.08 }),
+      gThigh: mergeParts([{ g: t(capsule(0.042, 0.09)), p: [0, -0.085, 0] }]),
+      gShin: mergeParts([{ g: t(capsule(0.036, 0.06)), p: [0, -0.06, 0] }]),
+      gBoot: mergeParts([{ g: geo('CylinderGeometry', 0.046, 0.042, 0.13, 12), p: [0, -0.115, 0] }, { g: geo('BoxGeometry', 0.08, 0.05, 0.13), p: [0, -0.165, 0.03] }, { g: geo('SphereGeometry', 0.04, 10, 8), p: [0, -0.165, 0.09], s: [1, 0.6, 0.8] }]),
+      gTorso: mergeParts([
+        { g: t(lathe([[0.09, 0.36], [0.098, 0.42], [0.112, 0.5], [0.128, 0.57], [0.13, 0.62], [0.11, 0.66], [0.05, 0.7]])) },
+        { g: geo('CylinderGeometry', 0.045, 0.05, 0.05, 12), p: [0, 0.71, 0] },
+      ]),
+      gTails: mergeParts([{ g: t(lathe([[0.1, 0.4], [0.12, 0.34], [0.15, 0.25], [0.175, 0.15], [0.18, 0.13]], 22, 0.55)) }]),
+      gCorset: mergeParts([
+        { g: geo('CylinderGeometry', 0.104, 0.098, 0.09, 16), p: [0, 0.43, 0] },
+        ...both((s) => ({ g: t(halfSphere(0.058)), p: [s * 0.142, 0.645, 0], r: [0, 0, -s * 0.4], s: [1.05, 0.8, 1.1] })),
+      ]),
+      gBronze: mergeParts([
+        { g: geo('TorusGeometry', 0.103, 0.01, 6, 28), p: [0, 0.475, 0], r: [Math.PI / 2, 0, 0] },
+        { g: geo('TorusGeometry', 0.099, 0.01, 6, 28), p: [0, 0.385, 0], r: [Math.PI / 2, 0, 0] },
+        { g: geo('BoxGeometry', 0.04, 0.05, 0.02), p: [0, 0.43, 0.1] },
+      ]),
+      gTrim: mergeParts([
+        { g: geo('TorusGeometry', 0.178, 0.007, 4, 40, Math.PI * 2 - 1.1), p: [0, 0.135, 0], r: [Math.PI / 2, 0, Math.PI / 2 + 0.55] },
+        ...both((s) => ({ g: geo('BoxGeometry', 0.008, 0.27, 0.008), p: [Math.sin(s * 0.55) * 0.145, 0.27, Math.cos(0.55) * 0.145], r: [-0.3, 0, s * 0.05] })),
+        ...both((s) => ({ g: geo('TorusGeometry', 0.058, 0.005, 4, 20, Math.PI), p: [s * 0.142, 0.645, 0], r: [0, Math.PI / 2, -s * 0.4] })),
+      ]),
+      gCape: mergeParts([{ g: t(new THREE.CylinderGeometry(0.12, 0.2, 0.44, 16, 3, true, Math.PI * 0.6, Math.PI * 0.8)), p: [0, 0.46, -0.02] }]),
+      gCollar: mergeParts([{ g: t(new THREE.CylinderGeometry(0.1, 0.075, 0.08, 16, 1, true, Math.PI * 0.55, Math.PI * 0.9)), p: [0, 0.71, -0.005] }]),
+      gUpper: mergeParts([{ g: t(capsule(0.034, 0.09)), p: [0, -0.075, 0] }]),
+      gFore: mergeParts([{ g: t(capsule(0.03, 0.07)), p: [0, -0.06, 0] }, { g: geo('CylinderGeometry', 0.04, 0.036, 0.08, 12), p: [0, -0.085, 0] }]),
+      gRune: mergeParts([{ g: geo('TorusGeometry', 0.041, 0.005, 4, 16), p: [0, -0.085, 0], r: [Math.PI / 2, 0, 0] }]),
+      gHand: mergeParts([{ g: geo('SphereGeometry', 0.037, 12, 10), p: [0, -0.15, 0.005], s: [0.9, 1.05, 0.85] }]),
+      gHair: mergeParts([
+        { g: t(new THREE.SphereGeometry(R * 1.09, 22, 14, 0, Math.PI * 2, 0, Math.PI * 0.56)), p: [0, 0.008, -0.004], r: [-0.55, 0, 0] },
+        { g: geo('SphereGeometry', R * 0.55, 12, 10), p: [-0.035, R * 0.72, R * 0.6], s: [1.6, 0.55, 0.85], r: [0, 0, 0.35] },
+        { g: geo('SphereGeometry', R * 0.4, 12, 10), p: [0.05, R * 0.66, R * 0.62], s: [1.2, 0.5, 0.8], r: [0, 0, -0.5] },
+        ...both((s) => ({ g: t(capsule(R * 0.2, R * 0.75)), p: [s * R * 0.88, -R * 0.42, R * 0.22], r: [0.15, 0, s * 0.08] })),
+        { g: geo('SphereGeometry', R * 0.42, 12, 10), p: [0, R * 0.2, -R * 1.02] },
+        { g: geo('ConeGeometry', R * 0.36, R * 2.2, 10), p: [0, -R * 0.75, -R * 1.45], r: [0.5, 0, 0] },
+      ]),
+      gTips: mergeParts([{ g: geo('ConeGeometry', R * 0.2, R * 0.7, 8), p: [0, -R * 1.95, -R * 2.06], r: [0.5, 0, 0] }, ...both((s) => ({ g: geo('SphereGeometry', R * 0.15, 8, 6), p: [s * R * 0.92, -R * 0.95, R * 0.25] }))]),
+      gCirclet: mergeParts([{ g: geo('TorusGeometry', R * 1.0, 0.006, 4, 30), p: [0, R * 0.38, -R * 0.08], r: [Math.PI / 2 - 0.42, 0, 0] }]),
+      gStaff: mergeParts([
+        { g: geo('CylinderGeometry', 0.014, 0.019, 1.16, 8), p: [0, 0.58, 0] },
+        { g: geo('CylinderGeometry', 0.022, 0.022, 0.12, 8), p: [0, 0.5, 0] },
+        { g: geo('TorusGeometry', 0.07, 0.012, 6, 24, Math.PI * 1.45), p: [0, 1.24, 0], r: [0, 0, Math.PI * 0.775] },
+        ...[0, 1, 2].map((i) => { const a = -0.95 + i * 0.95; return { g: geo('ConeGeometry', 0.014, 0.09, 5), p: [Math.sin(a) * 0.076, 1.24 + Math.cos(a) * 0.076, 0], r: [0, 0, -a] }; }),
+        { g: geo('SphereGeometry', 0.026, 10, 8), p: [0, 1.16, 0] },
+        { g: geo('ConeGeometry', 0.02, 0.06, 6), p: [0, -0.005, 0], r: [Math.PI, 0, 0] },
+      ]),
+    })));
+    const trimMat = STYLE.glow(0xff8a3a, 1.9), crystalMat = STYLE.glow(0xffa040, 3), ballMat = STYLE.glow(0xff7a2e, 3.2), runeMat = STYLE.glow(0xff8a3a, 2.2);
+    const g = new THREE.Group();
+    const ring = heroRing(0xff7a2e); g.add(ring);
+    const body = new THREE.Group(); g.add(body);
+    const legs = both((s) => {
+      const L = limb([s * 0.055, HB.hip, 0], 0.17, [[K.gThigh, K.mLeg]], [[K.gShin, K.mLeg], [K.gBoot, K.mArmor]]);
+      body.add(L); return L;
+    });
+    const torso = mesh(K.gTorso, K.mCoat), tails = mesh(K.gTails, K.mTails);
+    body.add(torso, tails, mesh(K.gCorset, K.mArmor), mesh(K.gBronze, K.mBronze), mesh(K.gTrim, trimMat), mesh(K.gCollar, K.mCape));
+    const cape = mesh(K.gCape, K.mCape); body.add(cape);
+    const head = new THREE.Group(); head.position.set(0, HB.head, 0.01); body.add(head);
+    head.add(mesh(K.gHead, K.mSkin), mesh(K.gEyes, K.mDark), mesh(K.gBrows, K.mHair), mesh(K.gHair, K.mHair), mesh(K.gTips, trimMat), mesh(K.gCirclet, K.mBronze));
+    const gem = mesh(geo('OctahedronGeometry', 0.016, 0), crystalMat, 0, R * 0.62, R * 0.9); head.add(gem);
+    const arms = both((s) => {
+      const A = limb([s * 0.15, HB.sho - 0.01, 0], 0.15, [[K.gUpper, K.mCoat]], [[K.gFore, K.mArmor], [K.gRune, runeMat], [K.gHand, K.mSkin]]);
+      body.add(A); return A;
+    });
+    // right hand grips the staff at her side; left hand holds up a fireball
+    arms[1].rotation.set(-0.2, 0, 0.16); arms[1].userData.joint.rotation.set(-0.85, 0, 0);
+    arms[0].rotation.set(-0.75, 0, -0.38); arms[0].userData.joint.rotation.set(-1.45, 0, 0.3);
+    const hand = jointPoint(body, arms[1].userData.joint, 0, -0.15, 0);
+    const staff = new THREE.Group(); staff.position.set(hand.x + 0.012, 0, hand.z + 0.01); body.add(staff);
+    staff.add(mesh(K.gStaff, K.mBronze));
+    const crystal = mesh(geo('OctahedronGeometry', 0.046, 0), crystalMat, 0, 1.24, 0);
+    const halo = sprite(K.halo, 0.42, 0, 1.24, 0);
+    staff.add(crystal, halo);
+    const embers = [0, 1, 2].map(() => { const e = sprite(K.ember, 0.06); staff.add(e); return e; });
+    const fire = new THREE.Group(); fire.position.set(0, -0.22, 0.03); arms[0].userData.joint.add(fire);
+    const ball = mesh(geo('SphereGeometry', 0.038, 14, 10), ballMat); const ballGlow = sprite(K.halo, 0.3);
+    fire.add(ball, ballGlow);
+    g.updateMatrixWorld(true); arms[1].userData.joint.attach(staff);
+    heroShadows(g, torso, tails, cape, staff.children[0], ...legs.map((l) => l.children[0]));
+    g.userData = { ring, body, legs, arms, head, cape, tails, staff, crystal, crystalMat, halo, embers, fire, ball, ballMat, ballGlow, trimMat, muzzle: fire,
+      ownMats: [trimMat, crystalMat, ballMat, runeMat], color: 0xff7a2e, height: 1.3, animate: animLyra };
+    return heroBase(g);
+  },
+
+  /* ---- Brother Aldric: armoured warrior monk in white and gold, rune hammer on his shoulder ---- */
+  aldric() {
+    const R = 0.106;
+    const K = (HK.aldric ||= heroKit((t) => ({
+      mRobe: STYLE.matte(0xece6d6, 0.72), mSkirt: sideMat(0xece6d6, 0.75), mTabard: STYLE.matte(0x2c4290, 0.78), mSkin: STYLE.matte(0xd9a07a, 0.65),
+      mBeard: STYLE.matte(0x6e5644, 0.8), mSteel: STYLE.metal(0xbcc5d2, 0.28, 0.85), mGold: STYLE.metal(0xdcae42, 0.28, 0.9),
+      mDark: STYLE.matte(0x2a2730, 0.88), mHandle: STYLE.metal(0x5a4434, 0.5, 0.45), mEye: STYLE.matte(0x1c1410, 0.6), halo: addGlowSprite(0xffd25a, 0.5),
+      ...faceParts({ r: R, eyeY: 0.006, eyeX: 0.034, browTilt: 0.18 }),
+      gThigh: mergeParts([{ g: t(capsule(0.052, 0.08)), p: [0, -0.08, 0] }]),
+      gShin: mergeParts([{ g: t(capsule(0.046, 0.06)), p: [0, -0.06, 0] }]),
+      gBoot: mergeParts([{ g: geo('CylinderGeometry', 0.056, 0.05, 0.12, 12), p: [0, -0.11, 0] }, { g: geo('BoxGeometry', 0.1, 0.06, 0.15), p: [0, -0.165, 0.03] }, { g: geo('SphereGeometry', 0.045, 10, 8), p: [0, -0.02, 0.035], s: [1, 0.85, 0.7] }]),
+      gChest: mergeParts([
+        { g: t(lathe([[0.105, 0.36], [0.112, 0.42], [0.138, 0.5], [0.162, 0.57], [0.165, 0.62], [0.14, 0.665], [0.06, 0.7]])) },
+        { g: geo('CylinderGeometry', 0.058, 0.064, 0.05, 12), p: [0, 0.71, 0] },
+      ]),
+      gSkirt: mergeParts([{ g: t(lathe([[0.112, 0.4], [0.135, 0.34], [0.165, 0.24], [0.192, 0.14], [0.196, 0.12]], 22, 0.42)) }]),
+      gTabard: mergeParts([{ g: geo('BoxGeometry', 0.13, 0.27, 0.012), p: [0, 0.255, 0.165], r: [-0.2, 0, 0] }]),
+      gPlate: mergeParts([
+        { g: t(halfSphere(0.098)), p: [0.168, 0.655, 0], r: [0, 0, -0.42], s: [1.15, 0.85, 1.15] },
+        { g: t(halfSphere(0.098)), p: [-0.168, 0.655, 0], r: [0, 0, 0.42], s: [1.15, 0.85, 1.15] },
+        ...both((s) => ({ g: t(halfSphere(0.08)), p: [s * 0.185, 0.615, 0], r: [0, 0, -s * 0.7], s: [1.1, 0.75, 1.1] })),
+        { g: geo('CylinderGeometry', 0.118, 0.11, 0.07, 18), p: [0, 0.395, 0] },
+      ]),
+      gGold: mergeParts([
+        { g: geo('TorusGeometry', 0.196, 0.009, 4, 40, Math.PI * 2 - 0.84), p: [0, 0.125, 0], r: [Math.PI / 2, 0, Math.PI / 2 + 0.42] },
+        { g: geo('TorusGeometry', 0.12, 0.013, 6, 30), p: [0, 0.43, 0], r: [Math.PI / 2, 0, 0] },
+        ...both((s) => ({ g: geo('TorusGeometry', 0.098, 0.008, 4, 24, Math.PI), p: [s * 0.168, 0.655, 0], r: [0, Math.PI / 2, -s * 0.42] })),
+        { g: geo('BoxGeometry', 0.13, 0.012, 0.014), p: [0, 0.125, 0.192] },
+        { g: geo('BoxGeometry', 0.05, 0.045, 0.02), p: [0, 0.43, 0.122] },
+      ]),
+      gUpper: mergeParts([{ g: t(capsule(0.046, 0.08)), p: [0, -0.07, 0] }]),
+      gFore: mergeParts([{ g: t(capsule(0.042, 0.06)), p: [0, -0.055, 0] }, { g: geo('CylinderGeometry', 0.052, 0.045, 0.08, 12), p: [0, -0.085, 0] }]),
+      gFist: mergeParts([{ g: geo('SphereGeometry', 0.046, 12, 10), p: [0, -0.15, 0.008], s: [1, 0.95, 1] }]),
+      gBeard: mergeParts([
+        { g: t(new THREE.SphereGeometry(R * 1.0, 20, 12, Math.PI * 0.1, Math.PI * 0.8, Math.PI * 0.56, Math.PI * 0.42)), p: [0, -0.006, 0.01], s: [1.02, 1.25, 1.04] },
+        { g: geo('ConeGeometry', R * 0.55, R * 0.95, 12), p: [0, -R * 1.22, R * 0.42], r: [Math.PI - 0.3, 0, 0] },
+        ...both((s) => ({ g: geo('SphereGeometry', R * 0.24, 10, 8), p: [s * R * 0.24, -R * 0.36, R * 0.9], s: [1.4, 0.55, 0.7], r: [0, 0, s * 0.35] })),
+      ]),
+      gHammer: mergeParts([
+        { g: geo('CylinderGeometry', 0.018, 0.018, 0.72, 8), p: [0, 0.28, 0] },
+        { g: geo('CylinderGeometry', 0.025, 0.025, 0.05, 8), p: [0, -0.06, 0] },
+        { g: geo('SphereGeometry', 0.028, 10, 8), p: [0, -0.09, 0] },
+      ]),
+      gHead2: mergeParts([
+        { g: geo('CylinderGeometry', 0.075, 0.075, 0.26, 6), p: [0, 0.68, 0], r: [0, 0, Math.PI / 2] },
+        ...both((s) => ({ g: geo('CylinderGeometry', 0.085, 0.085, 0.035, 6), p: [s * 0.13, 0.68, 0], r: [0, 0, Math.PI / 2] })),
+        { g: geo('ConeGeometry', 0.035, 0.08, 4), p: [0, 0.78, 0], r: [0, Math.PI / 4, 0] },
+      ]),
+      gRunes: mergeParts([{ g: geo('CylinderGeometry', 0.077, 0.077, 0.06, 6), p: [0, 0.68, 0], r: [0, 0, Math.PI / 2] }]),
+    })));
+    const glowGold = STYLE.glow(0xffc94a, 2.2), emblemMat = STYLE.glow(0xffd25a, 1.8), haloMat = STYLE.glow(0xffd25a, 1.6);
+    const g = new THREE.Group();
+    const ring = heroRing(0xffd25a); g.add(ring);
+    const body = new THREE.Group(); g.add(body);
+    const legs = both((s) => {
+      const L = limb([s * 0.07, HB.hip, 0], 0.16, [[K.gThigh, K.mDark]], [[K.gShin, K.mDark], [K.gBoot, K.mSteel]]);
+      body.add(L); return L;
+    });
+    const chest = mesh(K.gChest, K.mSteel), skirt = mesh(K.gSkirt, K.mSkirt);
+    body.add(chest, skirt, mesh(K.gTabard, K.mTabard), mesh(K.gPlate, K.mSteel), mesh(K.gGold, K.mGold));
+    const emblem = mesh(geo('CircleGeometry', 0.034, 20), emblemMat, 0, 0.555, 0.162); emblem.rotation.x = -0.25; body.add(emblem);
+    const rays = mesh(geo('RingGeometry', 0.042, 0.056, 8, 1), emblemMat, 0, 0.555, 0.161); rays.rotation.x = -0.25; body.add(rays);
+    const sun = mesh(geo('CircleGeometry', 0.028, 16), emblemMat, 0, 0.265, 0.177); sun.rotation.x = -0.2; body.add(sun);
+    const head = new THREE.Group(); head.position.set(0, HB.head, 0.012); body.add(head);
+    head.add(mesh(K.gHead, K.mSkin), mesh(K.gBeard, K.mBeard), mesh(K.gEyes, K.mEye), mesh(K.gBrows, K.mBeard));
+    const halo = new THREE.Group(); halo.position.set(0, 0.07, -0.1); head.add(halo);
+    const haloRing = mesh(geo('TorusGeometry', 0.13, 0.007, 6, 40), haloMat); halo.add(haloRing, sprite(K.halo, 0.34));
+    const spokes = mesh(geo('RingGeometry', 0.138, 0.158, 12, 1), STYLE.holo(0xffd25a, 0.22)); halo.add(spokes);
+    const arms = both((s) => {
+      const A = limb([s * 0.17, HB.sho - 0.015, 0], 0.14, [[K.gUpper, K.mRobe]], [[K.gFore, K.mSteel], [K.gFist, K.mSteel]]);
+      body.add(A); return A;
+    });
+    // hammer over the right shoulder, left fist at his side
+    arms[1].rotation.set(-0.45, 0, 0.14); arms[1].userData.joint.rotation.set(-1.45, 0, 0);
+    arms[0].rotation.set(0.05, 0, -0.22); arms[0].userData.joint.rotation.set(-0.25, 0, 0);
+    const grip = jointPoint(body, arms[1].userData.joint, 0, -0.15, 0.008);
+    const hammer = new THREE.Group(); body.add(hammer);
+    aimUp(hammer, grip, new THREE.Vector3(0.21, 0.95, -0.2));
+    const hHead = new THREE.Group(); hammer.add(hHead);
+    hammer.add(mesh(K.gHammer, K.mHandle));
+    hHead.add(mesh(K.gHead2, K.mSteel), mesh(K.gRunes, glowGold));
+    g.updateMatrixWorld(true); arms[1].userData.joint.attach(hammer);
+    heroShadows(g, chest, skirt, hHead.children[0], ...legs.map((l) => l.children[0]));
+    const hamMuzzle = new THREE.Object3D(); hamMuzzle.position.y = 0.68; hammer.add(hamMuzzle);
+    g.userData = { ring, body, legs, arms, head, halo, haloRing, spokes, hammer, glowGold, emblemMat, haloMat, muzzle: hamMuzzle,
+      ownMats: [glowGold, emblemMat, haloMat, spokes.material], color: 0xffd25a, height: 1.2, animate: animAldric };
+    return heroBase(g);
+  },
+
+  /* ---- Commander Vex: armoured greatcoat, visor helmet, rail rifle and a command drone ---- */
+  vex() {
+    const K = (HK.vex ||= heroKit((t) => ({
+      mCoat: STYLE.matte(0x232d3d, 0.72), mTails: sideMat(0x232d3d, 0.75), mArmor: STYLE.metal(0x6a7686, 0.3, 0.85), mDark: STYLE.metal(0x272e3a, 0.42, 0.75),
+      mHelmet: STYLE.metal(0x3d4757, 0.28, 0.85), mLeg: STYLE.matte(0x1b212b, 0.88), mStrap: STYLE.matte(0x3d3329, 0.9),
+      halo: addGlowSprite(0x5aa8ff, 0.8),
+      gThigh: mergeParts([{ g: t(capsule(0.047, 0.08)), p: [0, -0.08, 0] }]),
+      gShin: mergeParts([{ g: t(capsule(0.042, 0.06)), p: [0, -0.06, 0] }, { g: geo('BoxGeometry', 0.06, 0.07, 0.04), p: [0, 0.0, 0.04] }]),
+      gBoot: mergeParts([{ g: geo('CylinderGeometry', 0.052, 0.05, 0.13, 12), p: [0, -0.115, 0] }, { g: geo('BoxGeometry', 0.095, 0.06, 0.15), p: [0, -0.165, 0.03] }]),
+      gTorso: mergeParts([
+        { g: t(lathe([[0.1, 0.36], [0.106, 0.42], [0.13, 0.5], [0.15, 0.57], [0.152, 0.62], [0.13, 0.665], [0.06, 0.7]])) },
+        { g: geo('CylinderGeometry', 0.075, 0.092, 0.08, 14), p: [0, 0.715, -0.008] },
+      ]),
+      gTails: mergeParts([{ g: t(lathe([[0.11, 0.42], [0.128, 0.34], [0.152, 0.24], [0.178, 0.11], [0.18, 0.09]], 22, 0.48)) }]),
+      gVest: mergeParts([
+        { g: geo('BoxGeometry', 0.2, 0.15, 0.06), p: [0, 0.56, 0.108], r: [-0.1, 0, 0] },
+        { g: t(halfSphere(0.1)), p: [-0.165, 0.645, 0], r: [0, 0, 0.5], s: [1.25, 0.85, 1.2] },
+        { g: t(halfSphere(0.075)), p: [0.16, 0.64, 0], r: [0, 0, -0.42], s: [1.1, 0.8, 1.1] },
+        { g: geo('BoxGeometry', 0.05, 0.1, 0.05), p: [-0.2, 0.71, -0.045] },
+        { g: geo('CylinderGeometry', 0.112, 0.106, 0.06, 18), p: [0, 0.4, 0] },
+      ]),
+      gBelt: mergeParts([
+        { g: geo('TorusGeometry', 0.112, 0.014, 6, 28), p: [0, 0.43, 0], r: [Math.PI / 2, 0, 0] },
+        ...[-0.07, 0.07, 0.115].map((x) => ({ g: geo('BoxGeometry', 0.042, 0.046, 0.03), p: [x, 0.415, 0.106 - Math.abs(x) * 0.3], r: [0, x * 3, 0] })),
+        { g: geo('BoxGeometry', 0.028, 0.34, 0.012), p: [0.015, 0.55, 0.138], r: [-0.08, 0, -0.62] },
+      ]),
+      gTrim: mergeParts([
+        { g: geo('TorusGeometry', 0.18, 0.007, 4, 40, Math.PI * 2 - 0.96), p: [0, 0.095, 0], r: [Math.PI / 2, 0, Math.PI / 2 + 0.48] },
+        ...both((s) => ({ g: geo('BoxGeometry', 0.008, 0.33, 0.008), p: [Math.sin(s * 0.48) * 0.152, 0.25, Math.cos(0.48) * 0.152], r: [-0.22, 0, 0] })),
+        ...[0, 1, 2].map((i) => ({ g: geo('BoxGeometry', 0.028, 0.007, 0.007), p: [-0.055, 0.6 - i * 0.02, 0.142] })),
+        { g: geo('BoxGeometry', 0.07, 0.011, 0.011), p: [-0.19, 0.675, 0.035], r: [0, 0, 0.5] },
+      ]),
+      gUpper: mergeParts([{ g: t(capsule(0.04, 0.08)), p: [0, -0.07, 0] }]),
+      gFore: mergeParts([{ g: t(capsule(0.036, 0.06)), p: [0, -0.055, 0] }]),
+      gGlove: mergeParts([{ g: geo('CylinderGeometry', 0.044, 0.04, 0.06, 12), p: [0, -0.1, 0] }, { g: geo('SphereGeometry', 0.042, 12, 10), p: [0, -0.15, 0.006] }]),
+      gHelmet: mergeParts([
+        { g: geo('SphereGeometry', 0.112, 22, 16), s: [1, 1.02, 1.06] },
+        { g: geo('BoxGeometry', 0.15, 0.06, 0.07), p: [0, -0.07, 0.07], r: [0.3, 0, 0] },
+        { g: geo('BoxGeometry', 0.024, 0.07, 0.2), p: [0, 0.1, -0.01] },
+        ...both((s) => ({ g: geo('CylinderGeometry', 0.04, 0.04, 0.03, 14), p: [s * 0.108, -0.005, 0], r: [0, 0, Math.PI / 2] })),
+      ]),
+      gVisor: mergeParts([{ g: t(new THREE.CylinderGeometry(0.116, 0.112, 0.04, 24, 1, true, -0.95, 1.9)), p: [0, 0.012, 0.012], s: [1, 1, 1.08] }]),
+      gAntenna: mergeParts([{ g: geo('CylinderGeometry', 0.004, 0.006, 0.2, 5), p: [-0.118, 0.12, -0.02], r: [0, 0, 0.12] }]),
+      gRifle: mergeParts([
+        { g: geo('BoxGeometry', 0.05, 0.07, 0.36), p: [0, 0, 0] },
+        { g: geo('BoxGeometry', 0.04, 0.05, 0.16), p: [0, -0.008, -0.24] },
+        { g: geo('CylinderGeometry', 0.014, 0.016, 0.24, 8), p: [0, 0.012, 0.3], r: [Math.PI / 2, 0, 0] },
+        { g: geo('CylinderGeometry', 0.017, 0.017, 0.12, 10), p: [0, 0.06, 0.02], r: [Math.PI / 2, 0, 0] },
+        { g: geo('BoxGeometry', 0.032, 0.09, 0.035), p: [0, -0.07, -0.06], r: [0.3, 0, 0] },
+        { g: geo('BoxGeometry', 0.03, 0.07, 0.05), p: [0, -0.06, 0.08] },
+      ]),
+      gRifleGlow: mergeParts([
+        ...both((s) => ({ g: geo('BoxGeometry', 0.004, 0.012, 0.3), p: [s * 0.026, 0.012, 0] })),
+        { g: geo('CylinderGeometry', 0.012, 0.012, 0.006, 10), p: [0, 0.06, 0.081], r: [Math.PI / 2, 0, 0] },
+      ]),
+      gDrone: mergeParts([
+        { g: geo('CylinderGeometry', 0.06, 0.07, 0.03, 14), p: [0, 0, 0] },
+        { g: geo('SphereGeometry', 0.045, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), p: [0, 0.012, 0] },
+        ...both((s) => ({ g: geo('BoxGeometry', 0.05, 0.012, 0.025), p: [s * 0.085, 0, 0] })),
+        ...both((s) => ({ g: geo('CylinderGeometry', 0.018, 0.02, 0.03, 10), p: [s * 0.11, 0, 0] })),
+      ]),
+    })));
+    const glow = STYLE.glow(0x5aa8ff, 2.2), visorMat = STYLE.glow(0x6cc0ff, 2.8), eyeMat = STYLE.glow(0x8fd0ff, 3);
+    const g = new THREE.Group();
+    const ring = heroRing(0x5aa8ff); g.add(ring);
+    const body = new THREE.Group(); g.add(body);
+    const legs = both((s) => {
+      const L = limb([s * 0.065, HB.hip, 0], 0.16, [[K.gThigh, K.mLeg]], [[K.gShin, K.mLeg], [K.gBoot, K.mDark]]);
+      body.add(L); return L;
+    });
+    const torso = mesh(K.gTorso, K.mCoat), tails = mesh(K.gTails, K.mTails);
+    body.add(torso, tails, mesh(K.gVest, K.mArmor), mesh(K.gBelt, K.mStrap), mesh(K.gTrim, glow));
+    const head = new THREE.Group(); head.position.set(0, HB.head + 0.005, 0.01); body.add(head);
+    const visor = mesh(K.gVisor, visorMat);
+    head.add(mesh(K.gHelmet, K.mHelmet), visor, mesh(K.gAntenna, K.mDark));
+    const tip = mesh(geo('SphereGeometry', 0.011, 8, 6), visorMat, -0.13, 0.22, -0.01); head.add(tip);
+    const arms = both((s) => {
+      const A = limb([s * 0.165, HB.sho - 0.01, 0], 0.14, [[K.gUpper, K.mCoat]], [[K.gFore, K.mCoat], [K.gGlove, K.mDark]]);
+      body.add(A); return A;
+    });
+    // rifle held low across the body, barrel to the front-left
+    arms[1].rotation.set(-0.12, 0, 0.14); arms[1].userData.joint.rotation.set(-1.05, 0, -0.32);
+    arms[0].rotation.set(-0.5, 0, 0.12); arms[0].userData.joint.rotation.set(-0.75, 0, 0.42);
+    const rh = jointPoint(body, arms[1].userData.joint, 0, -0.15, 0), lh = jointPoint(body, arms[0].userData.joint, 0, -0.15, 0);
+    const rifle = new THREE.Group(); body.add(rifle);
+    rifle.position.copy(rh).add(lh).multiplyScalar(0.5);
+    rifle.lookAt(rifle.position.clone().add(lh.clone().sub(rh)));
+    rifle.add(mesh(K.gRifle, K.mDark), mesh(K.gRifleGlow, glow));
+    const drone = new THREE.Group(); drone.position.set(-0.32, 1.02, 0.0); g.add(drone);
+    const droneBody = mesh(K.gDrone, K.mArmor); drone.add(droneBody);
+    const droneEye = mesh(geo('SphereGeometry', 0.018, 10, 8), eyeMat, 0, 0.0, 0.065); drone.add(droneEye, sprite(K.halo, 0.16, 0, 0, 0.07));
+    const jets = both((s) => { const j = sprite(K.halo, 0.12, s * 0.11, -0.03, 0); drone.add(j); return j; });
+    const muzzle = new THREE.Object3D(); muzzle.position.set(0, 0.012, 0.43); rifle.add(muzzle);
+    g.updateMatrixWorld(true); arms[1].userData.joint.attach(rifle);
+    heroShadows(g, torso, tails, ...legs.map((l) => l.children[0]), rifle.children[0]);
+    g.userData = { ring, body, legs, arms, head, visor, visorMat, rifle, glow, drone, droneEye, eyeMat, jets, muzzle,
+      ownMats: [glow, visorMat, eyeMat], color: 0x5aa8ff, height: 1.1, animate: animVex };
+    return heroBase(g);
+  },
+
+  /* ---- Nova-7: pearl-white infiltrator android with wrist energy blades ---- */
+  nova() {
+    const K = (HK.nova ||= heroKit((t) => ({
+      mShell: STYLE.metal(0xe6ebf2, 0.26, 0.45), mSuit: STYLE.matte(0x16181e, 0.7), mJoint: STYLE.metal(0x2a2e38, 0.4, 0.8),
+      mFace: STYLE.metal(0x0c0e13, 0.12, 0.9), halo: addGlowSprite(0xff4fd8, 0.85),
+      gThigh: mergeParts([{ g: t(capsule(0.04, 0.09)), p: [0, -0.08, 0] }]),
+      gShin: mergeParts([{ g: t(capsule(0.035, 0.07)), p: [0, -0.07, 0] }, { g: geo('BoxGeometry', 0.062, 0.045, 0.13), p: [0, -0.165, 0.03], r: [0.05, 0, 0] }, { g: geo('ConeGeometry', 0.032, 0.06, 4), p: [0, -0.168, 0.115], r: [Math.PI / 2, Math.PI / 4, 0], s: [1, 1, 0.55] }]),
+      gKnee: mergeParts([{ g: geo('SphereGeometry', 0.034, 10, 8), p: [0, 0, 0.01] }]),
+      gHips: mergeParts([{ g: geo('SphereGeometry', 0.092, 16, 10), p: [0, 0.37, 0], s: [1.1, 0.62, 0.85] }, { g: geo('CylinderGeometry', 0.07, 0.085, 0.1, 14), p: [0, 0.44, 0] }]),
+      gTorso: mergeParts([
+        { g: t(lathe([[0.074, 0.47], [0.1, 0.52], [0.122, 0.58], [0.126, 0.625], [0.1, 0.665], [0.045, 0.695]])) },
+        ...both((s) => ({ g: t(halfSphere(0.06)), p: [s * 0.14, 0.64, 0], r: [0, 0, -s * 0.55], s: [1, 0.8, 1.05] })),
+        { g: geo('CylinderGeometry', 0.032, 0.042, 0.08, 10), p: [0, 0.715, 0] },
+        ...both((s) => ({ g: geo('BoxGeometry', 0.055, 0.1, 0.035), p: [s * 0.088, 0.33, 0.045], r: [0.12, 0, s * 0.18] })),
+      ]),
+      gSeams: mergeParts([
+        ...both((s) => ({ g: geo('BoxGeometry', 0.005, 0.12, 0.005), p: [s * 0.105, 0.575, 0.06], r: [0.15, 0, -s * 0.2] })),
+        { g: geo('TorusGeometry', 0.08, 0.005, 4, 24), p: [0, 0.47, 0], r: [Math.PI / 2, 0, 0] },
+        ...both((s) => ({ g: geo('BoxGeometry', 0.004, 0.08, 0.004), p: [s * 0.088, 0.33, 0.066], r: [0.12, 0, s * 0.18] })),
+      ]),
+      gUpper: mergeParts([{ g: t(capsule(0.03, 0.09)), p: [0, -0.075, 0] }]),
+      gFore: mergeParts([{ g: t(capsule(0.031, 0.07)), p: [0, -0.065, 0] }, { g: geo('SphereGeometry', 0.034, 10, 8), p: [0, -0.15, 0.005], s: [0.85, 1.1, 0.8] }]),
+      gMount: mergeParts([{ g: geo('BoxGeometry', 0.02, 0.09, 0.04), p: [0, -0.075, 0] }]),
+      gHead: mergeParts([
+        { g: geo('SphereGeometry', 0.096, 22, 16), s: [0.92, 1.05, 1.02] },
+        ...both((s) => ({ g: geo('BoxGeometry', 0.012, 0.06, 0.08), p: [s * 0.088, 0.03, -0.035], r: [0.4, 0, s * 0.18] })),
+        { g: geo('BoxGeometry', 0.012, 0.05, 0.1), p: [0, 0.09, -0.02], r: [-0.2, 0, 0] },
+      ]),
+      gFace: mergeParts([{ g: t(new THREE.SphereGeometry(0.0985, 22, 12, Math.PI * 0.16, Math.PI * 0.68, Math.PI * 0.3, Math.PI * 0.42)), p: [0, -0.004, 0.006], s: [0.93, 1.04, 1.03] }]),
+      gVisor: mergeParts([{ g: t(new THREE.CylinderGeometry(0.098, 0.098, 0.014, 22, 1, true, -0.78, 1.56)), p: [0, 0.012, 0.009], s: [0.94, 1, 1.05] }]),
+    })));
+    const glow = STYLE.glow(0xff4fd8, 2.2), bladeMat = STYLE.glow(0xff6be0, 3.4), visorMat = STYLE.glow(0xff6be0, 3), coreMat = STYLE.glow(0xff4fd8, 2.6);
+    const g = new THREE.Group();
+    const ring = heroRing(0xff4fd8); g.add(ring);
+    const body = new THREE.Group(); g.add(body);
+    const legs = both((s) => {
+      const L = limb([s * 0.058, HB.hip, 0], 0.17, [[K.gThigh, K.mShell]], [[K.gShin, K.mShell], [K.gKnee, K.mJoint]]);
+      body.add(L); return L;
+    });
+    const torso = mesh(K.gTorso, K.mShell);
+    body.add(mesh(K.gHips, K.mSuit), torso, mesh(K.gSeams, glow));
+    const core = mesh(geo('CircleGeometry', 0.024, 16), coreMat, 0, 0.585, 0.122); core.rotation.x = -0.2; body.add(core);
+    const head = new THREE.Group(); head.position.set(0, HB.head - 0.005, 0.008); body.add(head);
+    const visor = mesh(K.gVisor, visorMat);
+    head.add(mesh(K.gHead, K.mShell), mesh(K.gFace, K.mFace), visor);
+    const arms = both((s) => {
+      const A = limb([s * 0.145, HB.sho - 0.01, 0], 0.15, [[K.gUpper, K.mSuit]], [[K.gFore, K.mShell], [K.gMount, K.mJoint]]);
+      body.add(A); return A;
+    });
+    const blades = arms.map((A, i) => {
+      const s = i ? 1 : -1;
+      const b = new THREE.Group(); b.position.set(s * 0.03, -0.09, 0); A.userData.joint.add(b);
+      const blade = mesh(geo('BoxGeometry', 0.008, 0.42, 0.032), bladeMat, 0, -0.16, -0.02); blade.rotation.x = 0.18;
+      const edge = mesh(geo('ConeGeometry', 0.016, 0.07, 4), bladeMat, 0, -0.4, -0.06); edge.rotation.set(Math.PI + 0.18, 0, 0); edge.scale.set(0.5, 1, 1);
+      b.add(blade, edge); return b;
+    });
+    // ready stance: weight on one leg, blades trailing behind the arms
+    arms[0].rotation.set(0.18, 0, -0.3); arms[0].userData.joint.rotation.set(-0.55, 0, 0.1);
+    arms[1].rotation.set(0.18, 0, 0.3); arms[1].userData.joint.rotation.set(-0.55, 0, -0.1);
+    legs[0].rotation.set(0.1, 0, -0.07); legs[1].rotation.set(-0.12, 0, 0.07);
+    const jets = legs.map((L) => { const j = sprite(K.halo, 0.12, 0, -0.2, -0.03); L.userData.joint.add(j); return j; });
+    heroShadows(g, torso, ...legs.map((l) => l.children[0]));
+    g.userData = { ring, body, legs, arms, head, visor, visorMat, blades, bladeMat, glow, core, coreMat, jets, muzzle: core,
+      ownMats: [glow, bladeMat, visorMat, coreMat], color: 0xff4fd8, height: 1.0, animate: animNova };
+    return heroBase(g);
+  },
+};
+/* ---- Hero animation ----
+   m = { selected, moving, walk (gait phase), atkT, atkN, castT, stunT }; the timers run from 1 down to 0.
+   Each frame the limbs start from the pose the model was built in, then walk, attack and cast add to it. */
+function heroBase(g) {
+  const u = g.userData;
+  u.base = {
+    arms: u.arms.map((a) => a.rotation.clone()), armJ: u.arms.map((a) => a.userData.joint.rotation.clone()),
+    legs: u.legs.map((l) => l.rotation.clone()), legJ: u.legs.map((l) => l.userData.joint.rotation.clone()),
+  };
+  u.walkK = 0;
+  return g;
+}
+/* Rises fast to 1 at `peak`, then eases back to 0 as the timer runs out */
+function heroEnv(T, peak = 0.2) {
+  if (!(T > 0)) return 0;
+  const p = 1 - T;
+  return p < peak ? Math.sin((p / peak) * Math.PI / 2) : Math.cos(((p - peak) / (1 - peak)) * Math.PI / 2);
+}
+function heroRingTick(u, t, dt, sel) {
+  u.ring.rotation.y += dt * (sel ? 1.2 : 0.4);
+  const o = u.ring.userData.outer.material;
+  o.opacity = sel ? 0.85 + Math.sin(t * 6) * 0.12 : 0.42 + Math.sin(t * 3) * 0.08;
+  u.ring.userData.inner.material.opacity = sel ? 0.22 : 0.08;
+}
+function heroPose(u, t, dt, m, swing) {
+  const B = u.base;
+  u.walkK += ((m.moving ? 1 : 0) - u.walkK) * Math.min(1, dt * 10);
+  const k = u.walkK, ph = m.walk || 0;
+  for (let i = 0; i < 2; i++) {
+    const s = Math.sin(ph + i * Math.PI);
+    u.legs[i].rotation.set(B.legs[i].x * (1 - k) + s * 0.62 * k, B.legs[i].y, B.legs[i].z * (1 - k));
+    u.legs[i].userData.joint.rotation.set(B.legJ[i].x + Math.max(0, -Math.sin(ph + i * Math.PI + 0.7)) * 0.75 * k, B.legJ[i].y, B.legJ[i].z);
+    u.arms[i].rotation.set(B.arms[i].x - s * swing[i] * k, B.arms[i].y, B.arms[i].z);
+    u.arms[i].userData.joint.rotation.copy(B.armJ[i]);
+  }
+  u.body.position.y = Math.abs(Math.sin(ph)) * 0.035 * k + Math.sin(t * 1.6) * 0.006 * (1 - k);
+  u.body.rotation.set(0.07 * k, 0, 0);
+  u.head.rotation.set(0, Math.sin(t * 0.5) * 0.12 * (1 - k), 0);
+  if (m.stunT > 0) { u.body.rotation.z = Math.sin(t * 9) * 0.06; u.head.rotation.z = Math.sin(t * 7) * 0.14; u.head.rotation.x = 0.25; }
+}
+function animLyra(h, t, dt, m = {}) {
+  const u = h.userData;
+  heroRingTick(u, t, dt, m.selected);
+  heroPose(u, t, dt, m, [0.12, 0.16]);
+  const a = heroEnv(m.atkT, 0.25), c = heroEnv(m.castT, 0.3);
+  u.arms[0].rotation.x -= 0.55 * a + 0.35 * c;            // fireball hand thrusts at the target
+  u.arms[0].userData.joint.rotation.x += 0.3 * a;
+  u.arms[1].rotation.x -= 1.15 * c; u.arms[1].rotation.z += 0.3 * c;   // staff raised to cast
+  u.body.rotation.x -= 0.12 * c;
+  u.cape.rotation.x = 0.04 + Math.sin(t * 1.3) * 0.03 + u.walkK * 0.18;
+  u.crystal.rotation.y += dt * (1.6 + c * 8); u.crystal.position.y = 1.24 + Math.sin(t * 2) * 0.012;
+  u.crystalMat.emissiveIntensity = 2.8 + Math.sin(t * 5) * 0.5 + c * 5;
+  u.halo.scale.setScalar(0.4 + Math.sin(t * 5) * 0.04 + c * 0.5);
+  u.embers.forEach((e, i) => { const k = t * (1.8 + c * 4) + i * 2.1; e.position.set(Math.cos(k) * 0.1, 1.24 + Math.sin(k * 1.3) * 0.06, Math.sin(k) * 0.1); });
+  u.ball.scale.setScalar(1 + Math.sin(t * 9) * 0.08 + a * 0.8); u.ballMat.emissiveIntensity = 3 + Math.sin(t * 11) * 0.6 + a * 3;
+  u.fire.position.y = -0.22 + Math.sin(t * 2.4) * 0.01;
+}
+function animAldric(h, t, dt, m = {}) {
+  const u = h.userData;
+  heroRingTick(u, t, dt, m.selected);
+  heroPose(u, t, dt, m, [0.4, 0.06]);
+  // Hammer swing: wind up overhead, slam down in front, recover (the hit lands at the slam)
+  if (m.atkT > 0) {
+    const p = 1 - m.atkT;
+    let arm, elb;
+    if (p < 0.45) { const w = Math.sin((p / 0.45) * Math.PI / 2); arm = -1.9 * w; elb = 0.85 * w; }
+    else if (p < 0.58) { const s = (p - 0.45) / 0.13; arm = -1.9 + 2.3 * s; elb = 0.85 + 0.3 * s; }
+    else { const r = (p - 0.58) / 0.42, k = 1 - r * r * (3 - 2 * r); arm = 0.4 * k; elb = 1.15 * k; }
+    u.arms[1].rotation.x += arm; u.arms[1].userData.joint.rotation.x += elb;
+    u.body.rotation.x += (p < 0.45 ? -0.08 : 0.12) * Math.sin(p * Math.PI);
+  }
+  const c = heroEnv(m.castT, 0.3);
+  u.arms[1].rotation.x -= 1.7 * c; u.arms[0].rotation.x -= 2.5 * c; u.arms[0].rotation.z -= 0.35 * c;
+  u.haloRing.rotation.z += dt * (0.5 + c * 6); u.spokes.rotation.z -= dt * 0.3;
+  u.halo.scale.setScalar(1 + c * 0.6);
+  u.haloMat.emissiveIntensity = 1.5 + Math.sin(t * 2) * 0.25 + c * 4;
+  u.glowGold.emissiveIntensity = 2 + Math.sin(t * 2.6) * 0.4 + c * 3 + heroEnv(m.atkT, 0.55) * 2;
+}
+function animVex(h, t, dt, m = {}) {
+  const u = h.userData;
+  heroRingTick(u, t, dt, m.selected);
+  heroPose(u, t, dt, m, [0.06, 0.06]);
+  const a = heroEnv(m.atkT, 0.08), c = heroEnv(m.castT, 0.3);
+  u.arms[1].rotation.x += 0.2 * a; u.arms[0].rotation.x += 0.14 * a;   // recoil
+  u.body.rotation.x -= 0.05 * a;
+  u.arms[0].rotation.x -= 1.05 * c; u.arms[0].userData.joint.rotation.x += 0.45 * c; u.arms[0].rotation.z += 0.2 * c;   // points: "go"
+  u.drone.position.y = 1.02 + Math.sin(t * 2.2) * 0.03 + c * 0.12;
+  u.drone.rotation.y = Math.sin(t * 0.7) * 0.5;
+  u.eyeMat.emissiveIntensity = 3 + a * 4 + c * 4;
+  u.visorMat.emissiveIntensity = 2.6 + Math.sin(t * 3.4) * 0.3 + c * 2;
+}
+function animNova(h, t, dt, m = {}) {
+  const u = h.userData;
+  heroRingTick(u, t, dt, m.selected);
+  heroPose(u, t, dt, m, [0.5, 0.5]);
+  const a = heroEnv(m.atkT, 0.35), c = heroEnv(m.castT, 0.3), i = m.atkN ? 1 : 0, s = i ? 1 : -1;
+  u.arms[i].rotation.x -= 1.75 * a; u.arms[i].rotation.z -= s * 0.45 * a; u.arms[i].userData.joint.rotation.x += 0.4 * a;   // slash across
+  for (let j = 0; j < 2; j++) { const sj = j ? 1 : -1; u.arms[j].rotation.x -= 1.2 * c; u.arms[j].rotation.z -= sj * 0.5 * c; }
+  u.bladeMat.emissiveIntensity = 3.2 + Math.sin(t * 13) * 0.35 + Math.sin(t * 31) * 0.15 + a * 3 + c * 3;
+  u.visorMat.emissiveIntensity = 2.6 + Math.sin(t * 4) * 0.5 + c * 2;
+  u.coreMat.emissiveIntensity = 2.3 + Math.sin(t * 2.5) * 0.5 + c * 3;
+}
+
 const MODELS = {
   towers: {
     arcaneArcher(def, tier = 1, branch = null) {
@@ -3664,6 +4359,10 @@ const state = {
   countdownMax: 20,
   waveLive: {},     // wave number -> enemies of that wave still to spawn or still alive
   effects: [],      // abilities that play out over time
+  hero: null,       // the hero on the board
+  wardT: 0,         // Holy Ward time left
+  wardMax: 0,
+  wardFx: null,
 };
 
 const tmpV = new THREE.Vector3();
@@ -3685,12 +4384,14 @@ function clearFx() {
 }
 
 function resetGame() {
+  removeHero();
   for (const e of state.enemies) removeEnemyMesh(e);
   for (const t of state.towers) { scene.remove(t.mesh); removeTowerExtras(t); }
   for (const p of state.projectiles) releaseProjectileMesh(p.mesh);
   for (const z of state.zones) scene.remove(z.mesh);
   for (const f of state.effects) if (f.dispose) f.dispose();
   state.effects = [];
+  state.wardT = state.wardMax = 0;
   for (const s of state.loose) scene.remove(s.mesh);
   state.loose = [];
   FxAnims.clear();
@@ -3757,6 +4458,7 @@ function callEarly() {
     bumpPill('coins-pill');
   }
   Events.emit('callEarly', { seconds: secs, bonus });
+  heroCutCooldowns(secs);
   launchWave(bonus);
 }
 function launchWave(bonus = 0) {
@@ -3788,6 +4490,7 @@ function enemyGone(e) {
 function waveCleared(n) {
   delete state.waveLive[n];
   if (state.shardsLost >= state.shardsMax || n >= map.def.waves.length) return;   // the last wave ends the map instead
+  heroRestore();
   const R = CONTENT.rules;
   const gain = Math.min(R.interestCap, Math.floor(state.coins * R.interest));
   if (gain > 0) {
@@ -3864,7 +4567,7 @@ function placeOnRoad(e, dt) {
   sideV.set(Math.cos(yaw), 0, -Math.sin(yaw));
   if (dt) e.side.lerp(sideV, 1 - Math.exp(-10 * dt)).normalize(); else e.side.copy(sideV);
   if (e.lane) e.pos.addScaledVector(e.side, e.lane);
-  e.yaw = e.dir < 0 ? yaw + Math.PI : yaw;
+  e.yaw = (e.lostT > 0 ? -e.dir : e.dir) < 0 ? yaw + Math.PI : yaw;
 }
 
 function disposeHealthBar(e) {
@@ -4033,7 +4736,7 @@ function towerStats(def, tier, branch) {
   return s;
 }
 function upgradeCost(def, nextTier) {
-  return Math.round((def.cost * (nextTier === 2 ? TOWER_RULES.tier2Cost : TOWER_RULES.tier3Cost)) / 5) * 5;
+  return Math.round(Math.round((def.cost * (nextTier === 2 ? TOWER_RULES.tier2Cost : TOWER_RULES.tier3Cost)) / 5) * 5 * costMul());
 }
 const noBuff = () => ({ damage: 0, rate: 0, range: 0, trueSight: false, from: 0, boost: '' });
 const tRange = (t) => t.s.range * (1 + t.buff.range);
@@ -4067,6 +4770,18 @@ function updateBuffs() {
       b.from++;
     }
   }
+  // Heroes: Lyra's Kindling and Vex's Rally Call speed up towers near them
+  const H = state.hero;
+  if (H) {
+    const kin = H.def.passive.kind === 'kindling' ? heroPassive(H) : 0, kr = H.def.passive.radius || 0;
+    const rally = H.rallyT > 0 ? H.rallyRate : 0;
+    if (kin || rally) for (const t of state.towers) {
+      if (t.def.attack === 'support') continue;
+      const d2 = flatDist2(t.pos, H.pos), b = t.buff;
+      if (kin && d2 <= kr * kr + 0.01) { b.rate += kin; b.from++; if (!b.boost) b.boost = 'kindle'; }
+      if (rally && d2 <= H.rallyR * H.rallyR + 0.01) { b.rate += rally; b.from++; b.boost = 'rally'; }
+    }
+  }
 }
 
 /* ---------- Enemy status effects ----------
@@ -4091,7 +4806,7 @@ function enemySpeed(e) {
   return e.def.speed * (e.enraged && mv && mv.enrage ? 1 + mv.enrage : 1) * (1 - (e.slowT > 0 ? e.slowAmt : 0));
 }
 function predictPos(e, time, out) {
-  samplePath(map, Math.max(0, Math.min(map.total, e.dist + enemySpeed(e) * e.dir * time)), out);
+  samplePath(map, Math.max(0, Math.min(map.total, e.dist + enemySpeed(e) * (e.lostT > 0 ? -e.dir : e.dir) * (e.warded ? 0 : 1) * time)), out);
   if (e.lane) out.addScaledVector(e.side, e.lane);
   return out;
 }
@@ -4195,16 +4910,17 @@ function expose(e) {
 function killEnemy(e, src) {
   e.alive = false;
   e.dissolve = true;
-  state.coins += e.def.reward;
+  const reward = e.def.reward + (heroHas('scavenger') ? heroPassive(state.hero) : 0);   // Nova-7's Scavenger
+  state.coins += reward;
   state.stats.kills++;
-  state.stats.earned += e.def.reward;
+  state.stats.earned += reward;
   if (src) src.kills++;
   const big = e.def.boss ? 2.5 : 1;
   const at = new THREE.Vector3(e.pos.x, e.pos.y + (e.mesh.userData.bodyY || 0.35), e.pos.z);
   Particles.burst(at, { count: Math.round(10 * big), color: e.def.color, speed: 1.8 * big, up: 1.6, lifeTime: 0.5 });
   Particles.burst(at, { count: Math.round(8 * big), color: STYLE.palette.holo, speed: 0.6, up: 2.4, lifeTime: 0.8, gravity: -0.5 });
   Particles.burst(at, { count: Math.round(6 * big), color: 0xffcf5a, speed: 1, up: 2.6, lifeTime: 0.7, gravity: 4 });
-  Floaters.add('+' + e.def.reward, at.clone().setY(at.y + 0.45), e.def.boss ? 'gold big' : 'gold');
+  Floaters.add('+' + reward, at.clone().setY(at.y + 0.45), e.def.boss ? 'gold big' : 'gold');
   bumpPill('coins-pill');
   if (e.carry > 0) dropShards(e);
   if (e.def.boss) bossDefeated(e);
@@ -4220,7 +4936,7 @@ function killEnemy(e, src) {
       Fx.seg(tmpV.copy(e.pos).setY(0.3), o.pos.clone().setY(0.3), 0xff5f74, 0.04, 0.25, 0.8);
     }
   }
-  Events.emit('enemyKilled', { enemy: e });
+  Events.emit('enemyKilled', { enemy: e, src });
 }
 
 /* =====================================================================
@@ -4351,15 +5067,16 @@ function recoverShard(s) {
 }
 /* Dropped shards drift home; a raider with room that touches one grabs it */
 function updateLoose(dt) {
-  const speed = CONTENT.rules.shardFloat;
+  const speed = CONTENT.rules.shardFloat, G = CONTENT.rules.shardGuard, H = state.hero;
   for (let i = state.loose.length - 1; i >= 0; i--) {
     const s = state.loose[i];
     s.prev.copy(s.pos);
     s.pop = Math.min(1, s.pop + dt * 2.5);
-    if (s.pop >= 1) s.dist += speed * dt;
+    s.guarded = !!H && flatDist2(s.pos, H.pos) <= G.radius * G.radius;   // Shard guard: near the hero
+    if (s.pop >= 1) s.dist += speed * (s.guarded ? G.speed : 1) * dt;
     if (s.dist >= map.total - 0.3) { recoverShard(s); state.loose.splice(i, 1); continue; }
     samplePath(map, s.dist, s.pos);
-    if (s.pop < 0.6) continue;
+    if (s.pop < 0.6 || s.guarded) continue;
     for (const e of state.enemies) {
       if (!e.alive || e.carry >= e.cap || Math.abs(e.dist - s.dist) > 0.32) continue;
       grabShard(e, s);
@@ -4477,6 +5194,7 @@ const BOSS_MOVES = {
     let n = 0;
     const r2 = mv.radius * mv.radius;
     for (const t of state.towers) if (flatDist2(t.pos, e.pos) <= r2) { n++; stunTower(t, mv.stun); }
+    if (state.hero && flatDist2(state.hero.pos, e.pos) <= r2) stunHero(mv.stun);
     const at = e.pos.clone().setY(PATH_H + 0.02);
     Fx.ring(at, 0.3, mv.radius, 0xffcf5a, 0.55, { thick: true });
     Fx.ring(at, 0.2, mv.radius * 1.12, 0xffffff, 0.4, { opacity: 0.6 });
@@ -4661,7 +5379,7 @@ function canBuildAt(c, r, key) {
   const def = CONTENT.towers[key];
   if (!padAt(c, r)) return { ok: false, why: 'Towers go on the glowing pads' };
   if (towerAt(c, r)) return { ok: false, why: 'This pad is taken' };
-  if (state.coins < def.cost) return { ok: false, why: `Need ${def.cost - state.coins} more coins` };
+  if (state.coins < buildCost(def)) return { ok: false, why: `Need ${buildCost(def) - state.coins} more coins` };
   return { ok: true };
 }
 function towerAt(c, r) { return state.towers.find((t) => t.c === c && t.r === r) || null; }
@@ -4688,15 +5406,15 @@ function buildTower(c, r, key) {
   const pos = map.toWorld(c, r, TILE_H);
   const t = {
     id: nextId++, key, def, c, r, pos, tier: 1, branch: null, s: towerStats(def, 1, null), buff: noBuff(),
-    mesh: null, clip: null, scanRing: null, cooldown: 0.45, targetId: 0, kills: 0, dealt: 0, spent: def.cost,
+    mesh: null, clip: null, scanRing: null, cooldown: 0.45, targetId: 0, kills: 0, dealt: 0, spent: buildCost(def),
     yaw: 0, recoil: 0, popT: 0, targeting: 'first', shotCount: 0, ramp: 0, beamTargets: [], drones: [],
     active: false, rootCd: 2,
-    fresh: inBreak() ? def.cost : 0,   // coins spent in the current break (refunded in full)
+    fresh: inBreak() ? buildCost(def) : 0,   // coins spent in the current break (refunded in full)
     abCd: 0, abMax: 0, abT: 0, headshot: 0, burst: null, fanAng: 0, stunT: 0, zzT: 0,
   };
   t.mesh = makeTowerMesh(t);
   state.towers.push(t);
-  state.coins -= def.cost;
+  state.coins -= buildCost(def);
   refreshPads();
   syncDrones(t);
   Particles.burst(tmpV.copy(pos).setY(TILE_H + 0.05), { count: 16, color: def.color, speed: 1.8, up: 0.5, lifeTime: 0.45, gravity: 2 });
@@ -4922,6 +5640,7 @@ function fireShell(t, target, o = {}) {
 }
 
 function shellLanded(p) {
+  if (p.hero) { heroShotLanded(p); return; }
   const t = p.tower, s = t.s;
   // CRUSH: a shell landing on enemies a Gravity Well pulled in the last 2 s blasts 40% wider
   let splash = p.splash;
@@ -4957,6 +5676,7 @@ function shellLanded(p) {
 
 /* Impact of a homing shot */
 function shotLanded(p) {
+  if (p.hero) { heroShotLanded(p); return; }
   const t = p.tower, s = t.s;
   if (p.kind === 'fireball') {
     splashAt(p.pos, s.splash, p.damage, p.type, t, { groundOnly: !s.air, onHit: (e) => { if (!e.def.flying || s.air) { addEffect(e, 'burn', s.burnDps * tDmg(t), s.burnTime); e.burnSrc = t; } } });
@@ -5823,6 +6543,873 @@ function abilityEnded(t) {
   if (ab && ab.kind === 'swarm') syncDrones(t);
 }
 
+/* Hero pictures (rendered from the 3D models) for the picker and the hero button */
+const HERO_PICS = {
+  lyra: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBUODAsLDBkSEw8VHhsgHx4bHR0hJTApISMtJB0dKjkqLTEzNjY2ICg7Pzo0PjA1NjP/2wBDAQkJCQwLDBgODhgzIh0iMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzP/wgARCAFNAN4DASIAAhEBAxEB/8QAGwAAAgMBAQEAAAAAAAAAAAAAAwQAAgUBBgf/xAAYAQADAQEAAAAAAAAAAAAAAAABAgMABP/aAAwDAQACEAMQAAAB8BOzHnZBpJNpJNpJNpJ3bnZNo4ndW2Gslzn6dM2eaVXjZ7wwbDDgYAwk2UidpISTp5JJ3bk7NpJNpOzHk7Nudk2kk2s0n1W1T5B5V1NbzW1OkTqkQ2BUFEMrzlY9khWSTaTsxkk2k7NuTs25OzHnZBpJNpJMO7/n95KIIOosnJIyznZt2SYydm3Ozu3J2Y872Dc722NOkgI4SbC4WuFOW4Rzdwt9HzUXkWnOd4wkkOt2dDc73oNe2m1e2gNe2vsJpvdS6Lgrc/R1H1WGF8uLexenmBW9aS5u4e4jZqTgXQMkI5JCC9llfne2DV7boNZbuNLdsNqA2PST6fI+iaDo6OFr44GAh7TzlB5+t60lXbxdyb5ajqlJ1525A+EGQxbllpLSytztiBhEcZnTN7rRWJ6fz+qCJPTBWGj47XEMfD2cDHJqatJh28fYU54nBvKvZQrW9H8mZe990DsS6vzRmjC42GWIUSM4wFzpu5pCKzStlHwQ3VnO1NyVfngdhG0UdfN1CqAyq0gai8IdcGXQFetj0WMJpauaCj/N0HcFqItOO8pFLO0kJXz0tNN741Hg1xNbCvpegxNNFEwmQlpLMS0E3kJlbXZCyTQHel26rOKNJXTeQ0OW7urm6hjflatMecdOXSJJhFrrLxapPFY0t/BYGpAZRpuRQd6UlLjWK6N1CpIluMtUTADC+ptYPpeexrpUUOg6qpuvVcW4gRCjCXsKqc7TpmewDmq7aji8yVCirz8pdvKWp+S5rtZ/a9D1wmdz6eW6j7NV3ZHuHqeczGWGunXFiCYiEQZStuQpVxVrMJmpZosB5ro5MbQLHkOp6qj1VLSJr5/a10dXz7rj1w/O9eeh5l3MnZ3uf3n7dlNKTaweqEPDV4yF9Nh+sVw+dZUQDJDdvGCGlJgqW+wCnHhe4ZizYF9iwPcVVuUjck1NaNvJMa4FyCGtRTn89hgkp73mNI722TcdIYA3RUitU9mVfjMIpHpVUeucBU6zUMPtgA5xBM8/Vo+j876KHR59MihUh12GHqPNejwJNhNA7eWiHtBI8D2sTdpZkkkIblaXQvBXDWlYDZNoKvluW7Dtc9B5/f5beWXYA6QwSsPT4+tmRfEC8z1Q4m8jpkhL2irR3jKjx/mDFHl6Qp2oxQ0Ggrsp9IlOF72Pc3vYe5yv5cLb5GITTy2HolDyZwG1j9cepPoiRr1v0Qry3GXnLQjYxt3LHLnLlDukTQtZaZjxdqV8GaC0O421j68lwNvzUpPdxV+EeiKhpxfzZCP2yefqZhibqferlai9nUspYqdEh2hnm3JLpSu3M9dLMvOvoUkXeWy9y+bR0m8x7okEFgHbXqvCenhR9rMSZbYb+eQxU5qpgi9Pn0ji10l3n6Q+fohuDiopeU4yl5Tqt3lRgjzHEkYbS5StAnodzWy2QdOyLDDqLqEKM2qS82R8fV8CbCN+U+rkPg8A8itJyRlk5AeiJNs9XXWGxzvc2T5pTDD0HyYiNaEjzdPM56PmXlpssoPrXmQUNIf/xAAsEAACAgECBAYCAwEBAQAAAAABAgADEQQSEBMhMRQgIiMyMzBANEFCQwUV/9oACAEBAAEFAvzo0UwGAwGZndK+lGYTCYTCf0AcRWitA0DTdKutZ9Ne6FoWjNGb9EHEV4Ggabppz6LWm6FoWjPCf0w8DzfNK3t3tC8Lwv8Ar5mjPtagzP7Wj+nUft6T6dR+3pvo1H58cKqWtKaNFnKQQhVlmxoylT5NN9F/f8yMUanTG0jZWrXgSti5/wDnnlv7UfZaHUo3HT/Rf8imK/yjGTfN7NKdHddKdDy428rdpXaW6eys2g7OOn+i/wCX5sdUrFjVUVVC/myp7nJaPZapTdt1o2txo+i4ZcjBmxoVI/DtM2TYZvwiNmvXk+F/83OywKF1rE2152aptz8afouUlhXAAOK1h/MFzFrgrnLnLhT01N7RabsQsxJgMs6txp+h+J4KNq+RVzESKkCTZFqjJEGFMPF/i1ZhXHGr6LIDDwrGWmwzYZsMFZiVmJXFSBIK4FgoBFqbGJjEQ2LDbNMnMss0KBLajDU02GVjFNkJxNxmTEG1fIgiCKIoipFrhTE3kB/VCsdY1ZzsMqs2Ftazrpqq7ZfXscwfXcccaVy3lSJFiCVrxsWGNGjcCMxAN9LCi7U2Cy5xtP8AzsTdChHCtdq+VIkWJE7cLI0aNHMzMz+tqHQvvSNebZ/zbh0zzVgcHypEiysZIwBmFhHbMJjGOY5hM3TdFfo7w9/+bcTE7eRZXKU3MWAffN8LdS0JjGO0YwnipjcP8NxCbjy1nL4WrsYQSo9dKer9GDRRvJ6EmFozR2hh4qen9T/LcaV6cFVtzqrjYs2iKsRts9Fw8OYcVozdS0ZozQw8f6Sf1/r+tu5djTYc9uGczDwcwQGzALQFomYlZMC7ZY9YWx4WhPAw8T2RdzCpoKsMR0rXIm4TcJnM2rOVCmOO8Caa1Q3MRhy0aamrl12GB0ZcUGcnTbWophqrnLSBaBLnTbUvq0+lNosr0qK8Rcja0w8xZPcE9wzmkTxBjXPn3DE6QW4nPE5wlluYxgPTPXM7wr04HvQMtqX5VZ3OWPSrtx+XAAmCuAAeTMzLW9cHbEMT4t8cZm2MMRGxL7xfpakWuq7QIY1dtJ3WzfZC7Gc0znDh6plpuMBMzMng5y8pKctdLS1B0O6HRWKDQ2EoEXTU+E1O3EoOa01QxZqYz7zD1nbjvsnNac6c4TnLObXOak5i8B1Ncr/hOYWmSZXulPXRXD0ygmZaMThPgTAMefAm1ZsWctJZWi1ysda4n8G08UM0vXTWRhg1NsfnrG7CxFVbEm9Zkfi1B9tQTFGBXG6aC3infQ/G2OInS3aI3ZUUryUnh654ZJ4ZZ4eFhNwmV8tiAzmQSuWfwLeKd9B8rhhuzPWrcG7J8PKVM2TGPI9wWepyMcK5b/BsmJiL30H3aj7DB1WN2X4deGZmZEfCzcsJnryzBI1rPNoEVWeFQplc1PTSldzLpLMPpbMf60WRfqx7x71/ExuyfDy3LuU1Q1zpNxJOIuWIayd+Fc1X8fdtZdaxXUatimeukbF2sHvN3r+REbsvw8rSx1SO5eEelKyxStUm5d2morsjVYJQxBNX9FndMvG6MDNP9mtHu7Ouno326jNdjdueqTxNc59c5iTcvCy6YzDEpJgwAATFraVHlkrXdG0jTlMs1zYSw9dIZqD74lD4bUIbCujhaukW1K0bstNTo2gsw1DKeVOVNk7SvT23RadPp4VNh2ok5kyTAYLYupYS3We3dezxjNKZefezFfEo1DKrahmjPGMbtW45YQTnOotNJ4bnlGmQR7i5VQsZ/IRmbTMkS5m2k8Ku1vzgzEf0B5kQxuy/HtEszLKQ0wQccFXatk2iYmDPVMmFjN8uf08Kj1s79Z1lTZEGcEdG7L8cTETqtydJ/cs7+e/611GAX6od729J4k7N5zQSwGZuhYYbtWPRwr+NrYr3cKmypGR52UOPDVTw1cFKrOUrTw9c5FcVVXi3ZuygbIi7mxNRaQyNun//xAAkEQACAgEEAQUBAQAAAAAAAAAAAQIREAMSITFBEyAiMDJCUf/aAAgBAwEBPwH3xdEZFj6I9FkpfSnQpilZuHMbv64dj+misw7H9GnpXyxKKLU+icNuIdj91FGpPab2RkxzvjEOx5WEhQNhrLhYSILsoh2PEnQhEVhyN6lwOLKPjFUSiR7GUSdkSIiUqN7IUIcSfBfkh3ibpYRERqMogqEWSZsW0gqdD7NtjRFiL4NpFCWGxkeivkx9jdIvCN9HrI052J4YyMqHyT/RJWbBbhElZRpETn/cUNYn3m/ZFG2sdlEpUhWN5vKogiXRfJfIvJPo0x9+6PZo8k/B/R5F2zUdGn5H2WWRYhISNJVEn4K5Ghfo1VwaY+8wFiPIkT7RKhC/RNcEY0SXOYRlLo9NoWnXZGkJyXRbfLJMTL8jt942pklRZpvd8VwhuuFhG9inwSYmOQpWRwmpcMnHa6NB80TXOWih5RHGnHyaz+R//8QAIhEAAgIBBAIDAQAAAAAAAAAAAAECETEDEBIhIEETMDJR/9oACAECAQE/AfNqyURooqxIjH6WrHAlHoURQEq+vU/JHH02Xvqfkjj6JTolJikyMr21PyQx9HE4o4IS21MEceTmfIQl2WWN7amCOPGbHYjuPYntJuyMrNTBHHhIkJWcENP2IR8diTUqNXAseEiRpxY2NiFskavaI4GNifoZJdikPaK2W2pgjgls6bstDipHwslp0cfGZprocLPiLmIR0TJIpoV/0o5O6JKjS/O/FeEmSnQ5JoUkhTs4Wx0R6RbOTK27Oxk8iSoaVEciNQjjyeBksiwehZIqzX9EV0ikcVu2NkiRypClYjTZreiH5W8X6GUSfE5WMiitlOjUlyog1Re0mlk5Wcv4STZKJXZBDRwIwJqqE2kRdlEo12xK+3vxQ49kV2NCiUauRYGuPaIu0aiIvwYlsttbIsE5Gng//8QAMRAAAgAFAQYGAgIBBQAAAAAAAAECEBEhMSADEjAycZEiQEFRYYEzQoKhkhMjNKLB/9oACAEBAAY/AvKrqQebf2bNfHm+5D5vuQdPN9yDp5vuQdPN9yDp5v6ZB08j4V9ni8TOSHsWS7F4Sj0/TIenHUULo0b8doX/AGUVkWlWtylC+fRlHo+mQ9CGOqvxlXBaXLRe5zKpu75+rMMrF6aPpi6eQSdEvdnhhVfc3odtDBCleqE/9XZxwfClSLabOGuLFI2oiOClsrR/EhXwUlgxxLEL+B097kfs2ZufRDXNDaQ6P4kPQuyy48PSVi7nE/fR/Eh6ceuumn6IemivkMlhL3G07mDBg+hdNFPJV9TdHvZIlL6F0nX28pStEJt29yJw3UvoXSdPKp18ckn6H0KVWj184+DReTpo+tL8gp7003upENcowcqMIqitaOVPXhOblysw9HqWRfdMLucv9mCyZ4oh54VC4q8DmMzyeJGaHMVrLxQdjMaPy36H/IX+J+Sv0Xii7F99m7BAkIriEpWsQzND8j7H5P8Aqc6/xMwdj9DmKUKbqL1ORs5X2MMyzmrOk86EQ7OGw92FxUy/aT0V9JWRdluI9ML/AHVhQJDcEW78ehu0hf2ci7n4v7PxRdz8UZyR9pYMGNLkoYoRxHh2sBbabPuX2kBfaI3n3Fuw0Sk18l8lisqLR+M5DlZhnr2MnMjmWiLRkiU2kYkiizwcI5TA3TQ9O00Yi7So4rnOjmRnhfZZcDaL4HKHqYUlVGDEss52YMGJ5MicbsjdgVFNaYl8DldTXEtdlWUU4dUUlczJSwYnc5kWaMouUWC5bBRTgRRHKV3ZIi0rVQ5V3OV9zMWjCKz2ZUVWjdqryhHpXCse7OQfhVhz2fSVlUpiUM17DhpWW6z1MnMjmUrF5ViwURZSrU+S1y6IF8SiIpQkNDxMpDkcVbyVds4IvlWKwuCNHighOT+zli7n7ysqQ+7L+OMruqBStOxkapk8TrSUQ5p1qZ0JRIrs4nD0KbaBRw+5/tqJSwb+1ihb9qm7s7L3P/S3CehaVKjyVhs9NJZZk9DBgw9DUsa1o3uIyjhTLF/YTN1osN0rc5Weo7yWhz6cGjRh95WLnKciPCkpuSsepzMybtLGD//EACkQAAIBAwMDBAIDAQAAAAAAAAABESExQRBRYSBxkYGhsfDh8TBAwdH/2gAIAQEAAT8h/mVH1D6iqjZvgfuJfuPov1/6EzpyEGg/VB+AL6BFX+i3oGo3nPwIl2v5H0XGN/0lQYtFCRTCu586PKMY3P8AWkMN/m+Rtv8A2z875/owQQQQR0o16T875/opEEEEEDXRa+9T5Hz/AAwQQQQQJm4Sl8EEEoK7WQuu8SEtQCCj7BUtJl5SqMKWmh9Fn6VHo7f6/ggggggggw9kyfbYnkKlEjGnEpLI37JMDqTwe+4sOgDQuqHr9zk+zyPmBPZOq64IIIIIIF5RUfZYWENi49TTbpFG3AzcalO8Ch19WCoIhhUNNoTY9fucn0+f4IIIIIIIFJFuyHKXRYhXKFUZOchm+FXE9Dv0wGmbJ2FJIRTf8HrQvd8lRkpy7k3Q4cU0kzE1dCEQQQQQJxMSGmJ5Eo0Txdq/YZZgj7B+KYKCBRWGkDorEkewshojSz9XIEX22fhCyiG9G7leohCIIH6HgFw0QKuCbjgUodhqsQXYnUkEG02lKIFLsiWYRjQ0NFn6uNVPquraRizkQhCRM6FUJqkURrlyTKBvTBu7kh9h4aGi193L/pcwsaFpwhaLjFxi4xl40zBo03NGUtkwlgQ1WhvBG5T/ANskl1yZSKFJKoFAxMjdzf8Aa4hB7hzsjWvnRC0kfSSbqoTqKhSh2zyymNZnERZTHJRwhYxTeCN14I4hZeXOwkbw66V/b5dCEKILoIiX0ax0tajCd4Z2qUVBF0HwtCu7CszDGCntpD5Z1QhdNPrag2h9B6bciIa7tIjpiVwKL3IXwHwaJQyIIG07CCh3JW4hC1lIRCQEQEskrohq6pCOIwhVFRfBFy7a3dwlL6EPDGlkUhHoJabiVum8lehJJQLBn+EXLtrCpdsgUJDTcVyNStZq0AqSzAjkXGZHQWWR5F0tDakSN3HUtEV9kL7NYGbNtGRhQwlIz5QC2YsQKTsFJdRZAqW6gZ5HLZ6ZO2h6OjMsQRTUc1GE6TqmMxNh6kCSRKyRK3IJKJroIyt60REQl30e2wN+0ZykQrfElyjij0KY1jWoxablrdkHAW9IiYU6ZhOw6I73g5xLYxorCXsfaBqSpehVCE9DSdkYYlMRO0Nk2pJGJ0MxEtDF/wAhZLS65DA8gWd/YVPULgV3yUhvv7MvyIkdpPMAxrZsTW5YHPh4PB+uG37Byv1yO84u4agbTcORZ/tcnsPuoErxxUasGXeBMuyagdREgsq/Q2V+hHiSEzI/UUk4tLchpcgZyG63FeCoJReWWLGqjNFValQSMe+6FVsW502J3dD/AIaoWUloidFOSbsQ2JLkpkRzJJ1bnsBSEiUUbWBJ6RdwtVCVaXZJQztchAWUIM/Y7ngU9YMwh+oIrhY3hqTYuoGiuScC9yV8kjnrFMtre7wL+SZBmAqyW4VSf7FCjKlq6EyuYXJglzAcWUZCmoYpaqtozbzMSSQtYL/Igu/k5H+vGzKBI/DRqLfuEyJAtNPMRqjOUwhZVENqJGQxB94Mzzy9M7kewhIXXJdLwP8ABHGPtYoVWBFxtp92UNE4K48DgWjJlFVabTVkcALgsKJFkRUyt3cktvKSWTzrK3XXEi3DWGN8D4nfOh7WXoWpWAte4e6pSPUB/hi6MapA2/mMD5TYKat5mcho+YQufJHLIe4r+gzg8W46fRWiw95oQ76DrmCI8icDdpNzFlXGXesbITO9BLZ0UPvMF0sgBFugvEw2koDewWO6XE2JWGn+hdJ4LE7F5JY7h2Pwcw7Kokf5gm/3kbQJpeuw5sbBVNTGOG4WtiokJQaMVxiES2NymJPLC4IasO8dAWoepbPUew6lsgm7qR3/AAD1VpXBcVKUxVBkChRTBhFPLFFFLgctJVYkWIoJxUdUVwZZYugSaARcghpZbr+EI0pMctXeyGXHshEnd7lNPXYSe4xUEPVEjdJgclAgxyjQHaKzKcrwx2x6lhlQevyOh2G7MTa5EPxJxJeKBDoSZCZ+JOSdbykzZryMdKUNgdWRiXYJCIRdBkqsLT1PNgtiG6pUKHSBqcXFiSQYkXJH+XA+ZUig3kO+SvpO91xIO9NJEQQfKgb7fQttvsKdnoOKvchXJA1n156YZczqvkbYQZjZCQuoWZdxUypCJ2RErIJvgrIhMRUMRkvglySzoKTxFzzkPgAiGE98sO1Bpf8AhChXAoQjuCQnm73DXSlb9DMjkMKpCTuPdxyUgrbNCnYSVhyTwSjcOocaXshNtKcM2L8jwgYY2CaaaEzGxaFnJGkVydzyfcz9lHd4HC8iyv8ARnJHoKacMlxZjb2JY0DxbMiRTYlUY2VEMUsRkY2fYYezFMSjXriHAqq+icI9Epe/U6oaaLrlC3yjOS7Qex3LAoobuJMI0RyDPyXVEyURWE9B9V0aEnZIjSiW4scsLRzkwiJjUNrpzo+zk9INVp8jExYWUhLwP0glhJxr7LQnd0DUWaeo6JwEl+AowQUkF2H/2gAMAwEAAgADAAAAEMIhjn+5+3xnAWlDu8z0MIHfoxWDPD38hEcfLjiwIP0hh6XJwJDOkmB1wDKpZhoCy6lkXLrCusmO+n+0EevWlTP9YwQqFiw9TDp68o0f49cSm6Jaeb0r60hvU7A7oySavH5yz3CNagXn/ucgptwXWd6SdqS5gRosdZOLIi2HWWODJFTUlKbataxld2/CIfF7qgN4noDdEa2R2V7HwifQHP2mCv5TK6Nt92Iz8OLn7OVjyV0UdSSGOPvz6FGbOQN3z0zX/C6AcI40wlu30U/erakelUz2f1ojF5ZGFVFP/8QAJBEBAQEAAwACAgICAwAAAAAAAQARECExQVFhcSAwgfCRocH/2gAIAQMBAT8Q/notInedATMP6Xh8DJHP/WcTr/DLLLLOROb08hBZZI51L8EuhCTIp1+J4vTyEEHAidFtTRCOOISbU8XpngQWkjZtoDrLCfv+Jg7TdeMHUiREFoXxF4V9K3uZCNvbZPANXholpDW82S7tvmJQPctCk6H4SFJKa8A8Pd4i8hPk4yE8DeCwvaA+4hwu0J5PeklxgHg3OBy0zij2tZtWajJj57E6Y0t0Sy4GMZaWSLgsT8g53YOpcE9lp02COvzJXtsAz23pJ97bY5BdUZa24+2agb1Zj9XZo2y7KfVp9RBIS0bRC8v2WnKWzIX+n+IaoPexdMjwMRdBB0t4/ayJfF+rxPzxN1atWhvBG+izPzeh+f8AyB2WDdG9P1baj7e3PVydpEHZEAF/o/V90gALof1arZN7JqRmZwQTB1g9LxBEdv8AmMHRlvwO8HpP0Q7t+5/0x+X/AA9NqQY4e/bF8ciWSThI9rQsQkzq+RLplhc9kkIvtY6+44BjBjfpHZ2SbALy3t26YHB8X//EACIRAQEBAAMBAAICAwEAAAAAAAEAERAhMUEgUTBhcYGRof/aAAgBAgEBPxD88nI9O503+NB4ebtw4x/jHtHr/AvIPN5/htttsXQ9sGrEeyyRxBevLLbbbdnqW6STdyExjjHV5ZlyA4Arg6vCGdXS22RkZZTX2BtW8bdufLBeN48jpLCcrwnLLVkBeLG3hQYdi5iZvPBGth7as7xBIPskFvPjg9Q9QbxlOpLZwHB9l1vOWFsg4epSMy7rMXuAOCxeyfhOlXqP6n9WGeoKdxz2z4ZSvjP0WkEesdT9lRDrZZAfh2QdLIbEvd4IGkV0kkA5hX7kf3ZHBt6nOw5U9y8y8OXnuohOOrHPccBPV8v6r+iHTZgJH2fcu28FgujdmTn/AIOexV/SEzdtkxd2vy6MvcTGHQsXv5A/fAuqD2TqW+IDuHbfSxS7mUrdl1EQ7/72SLE/2eSSB7a/JIMlt7H4sJqsWznyHSPSVR2VsbaGcjlrdJN9kR6YIzreE+l8Ahn+d//EACgQAQACAQMDBAMBAQEBAAAAAAEAESExQVEQYXGBkaHBILHR8DDh8f/aAAgBAQABPxD8KlSpUqV+KQSXhmYzM08wK1ncndi3PX+ZzfD+8/k7s7s7s18znfjX41KldKlRBTSYDM0czuTuTuTdxyPIZsDg+Z353Jq5mrmcrpX411rpUr8GMOIfMHmdydyGi2Wz2TXMncmHWauZXeZal/CutdK/4pVjNYhu8HmXy9/0JqiDuQ40mIssetda/CpXWpUr8BrSAZtjru31IEykTqpd/hXWutSpXSpUqVKlSpUrqqf+6HQj/wAKlSpUqVKlQ/J9OldEKlCh8H10I/jUqVKlSpUqVKgdAmpvKcnvO2PSJ0r/AIMcCVK/MAk5MALWXGkpOY/zjaf44hx5i/0H2yuHOKRECa0BK0moKDwzXysJDEldMYa6rqt+V/Or1CBCCD8QJwVZbMuwBbdXKcHeDwTgywI18lRLPO8xYKzJ+0vUCdw/8lUjiyPc7QRIk0pP8ndFo4Bco5PxCBCCD8QEq3VXkvMp4kUGANpmSV2IgaO2I1wbgfYYJjqKp1X5goFc0pfMVUrYH6dGF1AJSjqQRInQn+7uldXoECEEEH4DdGgHzLuyATDau8MIbjq+MekB0RJEzrfqFQFitOqhpTo3Kt4etlMxc4/zLQ0slSuKnJQKF4vyP0wRJUBRKtHyqKUggVQWtXaIkoyVY1wysw0HqlSwJXbNdBBCCCCBuhc2iDwUGREuBF5ude8ejCr1EvNSuPdr2tIp26Nui03XxCVveuF8TLRopvlv5i4KSvzWZrQii7Jp0WEmPlftLp037QHX0v7nuQavvKBWKre8QKg1GMwQQQgjacQKMdNhhx0l4GgH2iXnIL0x9QLUKKRyMMCJoEA9INptFSwBoKCniGjUFrGqyh7/AIKfIftDEY2+7rc1sSraJ6ovKCCDoKCmJgMTQxC4nZgIwDQiqxKs4LEauNT0btic/HhwS9Vqv1NROtD/AE5T/T3SjLjmeQ2jM8N316cP3The6cL3QiV7oasHvA1gggwTiEdcMSqioHpqbERgX8paBb3gRUnpFUC+AZYo28GD0iWIuUjO7eRhjWJCVtLuuANIPluf6+6WB12It1hsG0uaGXaKkutrv0EECZCoeMQaMSysS6sQrGRkewmxcaXtG5yRylkESyOsH7wyfAIipNnMuaoUhrAmCFfdBqTNUAPoIQmf6sSlW3pgzf8AOzqHQJozRmAmkzE3iUVEuANmjDwCDWDWHMWZpYmiaxxWtIE1a5TEfA7EixReSzpIkNSmmNWZ/BzlKboG+IHny7/iCDSDSDSPJglhOJcWHQmZi1hZlSwJTmCxc19ICtZ3O0rXuM/iBSJ0UzUeUFaOPuxlUCVjWbiUB4XC0nCyoJoPeauq9I9JgI2i3vCXuR5IK6mIjczs15qx2lxCK5j8zXF5YxsljqFvHnL4D765scp6WqErNwEq9y+mplQTgsysEIGgm73iDeKdUvI7yy8zWzNXMxOZcvSbsJoGZnfpdf8ArEFeH99UZu64N2BCACjMDoppCXnTmCObjLtjo1HREb5hCqxaaEX3mP8AdXaHbaTXzNbM1cxlQY0VvQS5cMgg2m8UEjYCekQUjVS6jGVgzh4dVkAW2j2tlyCgg1876QwAXpPtO4XXxLhvCySxipyO8Ln31wJQMiV2vVmrmamZZYMRVYukMzwAirwGM1JpKq4UwQpI01Q07wAuA3DELIhabKIbShRLmgLxARBOSOWvzMcbyiBbnXOR+pufSf8AItz6R/kfVv0DLADtVTK1DuMGRSrK1lK5ltr1lzUdYKi6BMacscuhQe9XntiOoXOq1l1UvGdXbpdga0FofMQi6HBKePrnIz0Zd5q1jd7u45TDU/75lZHsfcBKcPiN7S3h5LGKzXF7PiF8RwYj63ry3GcsUAZaE0TJaYseH2jpfig/UbKkav8AoZWzuR/tMiJ4/wBsC+MVj8sSp4hPC4VRbHrlRGmjeul50gh2Cquh5haAbQNkri5nYZwN+5EXFPC/1HbPX+koNV3giWxlsvuaOtinXpEKsYGMe836QRcZZdB6SpWWyCekKvoi+ENFxgP7DEKuX5FxRfENle8FMwKXSKcirhoOdEzVzMfLYWVExVb3lK9kxPE0EgIeshpuwJIuFBlV09Neo0ejguYK1seXPTVa3ZRHKPovfWFV3Q1fWFOoPkjDQA7Qk7o0W0O7L8FoDJXeWxWU1esXO83mf6xW8m0NedEs3gze8QFExiM0ZVkKRT4TgR8/uBEnCDSpXlZr96gI45D9TNiAlXxHXeiP3K9zwP1AAC+CL7SjCNcD+x0hfVEhdKy3gD3gWp9oDr8GZoR5mqq4N2GgK8uvtADevJyzOWr/AJ05vQXjLfI4YPbCqxHkEDso7RZDL0Yuh1iDh5qW2id1uPAfg5rgGXlIcq1fMvGsoT5pmGIMHmO/VQ7Kgo81GM2ri2OPMEAAaHS+8/iEfU2H/wA5JU0XhIbo+6bE987mm1XVVcG+xqIEVBaBmDVu+Y3IMEFl3UR7lPEsXW9yNi/xNEPeFzl1SvuMdOe2wp8QP/iA6JxPg/cMmf4HMN+ouq/jbyxzrnzHUPyIrX2EUP0lRbb6KOWAbrytdNieyoJgvd+ohBnMqRsYwpbZmCdRnE12Q0ZEdWXtPvHR6Ljlt8xImVpS4ZqvTA2X4EsdEfErtLP6TGzE/HtvfBcBuWwuULouHDDiaFrA9IxLrHTTY64E9zStUjWi8QlgqgiXriM1T09AcVWTaTUKQjd8fyKKKehGqhe/9lCgn+N4Joo5jvfAgzRZ2IMWV9U8f1nF6gSuL1gJlloUp/8AkPB79aXzxNHTwt3sTVBiaMwMUlykqfZQtGMvEpEBhMQrvM76D4/R6PnoO84teD5mlvV16gsMai12P7HQ9tevobShQVvU0wSflhUVGGkIbGYsze9YokrPEOZHlo5aazb/AAdA8URyWUfV/wCI8/0SW39mV3Hyp4HkYWTOiyL0+FEr5GCwfDzQX4njLDVjY+0f2wgbgdjwSlDnUzRVZO70MSabktxRQBrAuEl5GJ8xVbYlYW9CWHQFMqF1uUQs/wAxgoYM5YGoYselylUdhc5t5SEoRuD+41hWg0kDDNoLvLtaaTuxLuh2rg8ONqf2F4jUOJkg9yYB11jUwljGIFc3zKNTjNCUjcGxVLWYbTbcyIHYP1RwXtDTnxZedOnr1M3TSARNQbTzE4uG2kKcb8C+pXLHdaRpMoyF+0TaudRPqMoFUNzsR00p0qYUMAsbz4SYRjyxRwl2CHirpS69YyMnvK0Jg4uIQMJi9qWhocu0RxpBPSYwT2cGRKzmGqD0P7Nxnlw+6WTVl6YgZ/oYGs8u7HFsDtu+YUNrY0lLdtbn+QAM9iN+wEUGr3bhACu4SvkfWt5eqDtKGwctQngFHptm9i1esVKVUy+CZSUY6CBN5do0lQd3DLEuYKd8BzaK57x2mEwbIEzir7d52IwdsUcXq4A/bH3AbDyxS+JL9RGpt5RzwU7OxqwQCWgBp8aHrbCa4Q5Q0H3z7RhRjvmOs3rN+4lQKVuQMUJtGEdAI6SmpRl2OJm7hlFFC/eXG0UT2Ok1JpIyUuK7q4PVJwR7WliFLsx5yrKmtXq8S53DxepOUWmsO5p+pajuoz2mX5ibbtoktV5JXIdGnnzl+PMfccrSn0fMrhNV/wAYmuHuHpfEGAUVOKgWhjgI8GHpVs9puyJOBfSNGm5MhGA+IOb2mgI8y/AgCFhvwwDJNbNGLOfBS/LkIKKEwO0WAm7o/hGDlSJpNGJZijxGyC8rll5gkvDXiOyDwiWNB90p0foMKb3lED3fFIWNfWhlT5KUwVyJSS+2J0veH1y7sdBUBbjWliADfEfrX1iDQeFwDsV07RaEdBmEVdE9Kc3IjLMHqQARYaXmV2FR3EoNoCGQRZY5NHMc2Ir26MVrEFlwlTNts5I61ofsnIfE/aXLEvA5mPUAad5e+WhW6nBX2qYaDv6lsqzYK0Q2SOyMpUmOXBILIBEjkVvGAGItTLTrsjel2UeVi7k6Zo7UPJHGm/EzJdNRfwVw6btJA1FigvUzTB9UfopSlyrEMzLBlY31zb9wPVfMI3ptDVsvPTIu7pNQFG26hfAHBpYLTDfaVgohtCNUW4tYaKV73P/Z',
+  aldric: 'data:image/jpeg;base64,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',
+  vex: 'data:image/jpeg;base64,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',
+  nova: 'data:image/jpeg;base64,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',
+};
+const HERO_FACES = {
+  lyra: 'data:image/jpeg;base64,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',
+  aldric: 'data:image/jpeg;base64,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',
+  vex: 'data:image/jpeg;base64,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',
+  nova: 'data:image/jpeg;base64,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',
+};
+/* =====================================================================
+   HEROES — one per map, picked before it starts. The hero walks where you
+   send it (tap it, then tap the board), fights on its own, and has two
+   abilities (the second from level 2) and a passive. It climbs from level 1
+   to 5 during the map on kill XP. Raiders never fight back, so heroes have
+   no health; the Troll King's Stomp can still stun one.
+   ===================================================================== */
+const HERO_UNDEAD = new Set(['skeleton', 'wraith', 'lichWarlord']);
+const HERO_KEYS = Object.keys(CONTENT.heroes);
+const HERO_ATK_TIME = { bolt: 0.3, hammer: 0.5, rail: 0.25, blades: 0.3 };   // attack animation length
+const heroMult = (H) => 1 + CONTENT.rules.heroLevelDamage * (H.level - 1);
+/* An ability's numbers at the hero's level: its upgrade replaces some of them from that level on */
+function heroAb(H, slot) {
+  const a = H.def.abilities[slot];
+  return a.up && H.level >= a.up.level ? { ...a, ...a.up } : a;
+}
+const heroLocked = (H, slot) => slot === 1 && H.level < 2;
+const heroPassive = (H) => (H.level >= 5 ? H.def.passive.max : H.def.passive.value);
+const heroHas = (kind) => !!state.hero && state.hero.def.passive.kind === kind;
+/* Vex's Requisition: towers and upgrades cost less */
+const costMul = () => (heroHas('requisition') ? 1 - heroPassive(state.hero) : 1);
+const buildCost = (def) => Math.round(def.cost * costMul());
+const capFirst = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/* Road tiles sit lower than the deck */
+function groundY(x, z) {
+  const c = Math.floor(x + map.cols / 2), r = Math.floor(z + map.rows / 2);
+  return map.inside(c, r) && map.isPath(c, r) ? PATH_H : TILE_H;
+}
+/* Where the hero may stand: on the board, never on a pad, not inside the core */
+function heroSpot(p) {
+  const out = p.clone();
+  const hx = map.cols / 2 - 0.3, hz = map.rows / 2 - 0.3;
+  out.x = Math.max(-hx, Math.min(hx, out.x));
+  out.z = Math.max(-hz, Math.min(hz, out.z));
+  for (const pd of pads) if (flatDist2(pd.pos, out) < 0.5 * 0.5) { samplePath(map, nearestPathDist(out), out); break; }
+  if (crystal) {
+    const cp = crystal.group.position, d = Math.sqrt(flatDist2(cp, out));
+    if (d < 0.75) { const k = d > 1e-3 ? 0.75 / d : 0; out.x = cp.x + (out.x - cp.x) * k - (k ? 0 : 0.75); out.z = cp.z + (out.z - cp.z) * k; }
+  }
+  out.y = groundY(out.x, out.z);
+  return out;
+}
+
+/* ---------- Spawning ---------- */
+function spawnHero(key, at = null, level = 1) {
+  removeHero();
+  const def = CONTENT.heroes[key];
+  if (!def) return null;
+  const mesh = HERO_MODELS[key]();
+  const pos = new THREE.Vector3();
+  let yaw;
+  if (at) { pos.copy(at); yaw = at.yaw != null ? at.yaw : Math.PI; }
+  else yaw = samplePath(map, Math.max(0, map.total - CONTENT.rules.heroStart), pos) + Math.PI;   // facing the gate
+  pos.y = groundY(pos.x, pos.z);
+  const X = CONTENT.rules.heroXp;
+  const H = {
+    key, def, mesh, pos, prev: pos.clone(), dest: null, yaw, level: Math.max(1, Math.min(5, level)), xp: level > 1 ? X[Math.min(5, level) - 2] : 0,
+    cd: [0, 0], cdMax: [1, 1], atkCd: 0.6, atkT: 0, atkDur: HERO_ATK_TIME[def.attack.style], atkN: 0, castT: 0,
+    walk: 0, moving: false, stunT: 0, zzT: 0, pending: [], target: null,
+    rallyT: 0, rallyMax: 0, rallyR: 0, rallyRate: 0, cloakT: 0, lvT: 0, spawnT: 0,
+    // Read by the damage code, which was written for towers
+    buff: noBuff(), dealt: 0, kills: 0, s: { air: def.attack.air }, id: -1,
+  };
+  mesh.position.copy(pos);
+  mesh.rotation.y = yaw;
+  mesh.scale.setScalar(0.01);
+  scene.add(mesh);
+  state.hero = H;
+  // Arrives in a column of light
+  const sky = pos.clone().setY(9), gnd = pos.clone().setY(pos.y + 0.05);
+  Fx.seg(sky, gnd, 0xffffff, 0.25, 0.45, 0.9);
+  Fx.seg(sky, gnd, def.color, 0.9, 0.6, 0.55);
+  Fx.ring(pos, 0.2, 1.1, def.color, 0.6, { thick: true });
+  Particles.burst(gnd.clone().setY(pos.y + 0.4), { count: 26, color: def.color, speed: 1.8, up: 2.4, lifeTime: 0.8, gravity: 1 });
+  Events.emit('heroSpawn', { hero: key });
+  heroSig = '';
+  updateHeroUi(true);
+  return H;
+}
+function removeHero() {
+  const H = state.hero;
+  if (!H) return;
+  heroFade(H, 0);
+  scene.remove(H.mesh);
+  for (const m of H.mesh.userData.ownMats || []) m.dispose();
+  H.mesh.userData.ring.traverse((o) => { if (o.material) o.material.dispose(); });
+  if (H.rallyRing) { scene.remove(H.rallyRing); H.rallyRing.material.dispose(); }
+  state.hero = null;
+  if (aiming && aiming.hero) cancelAim();
+  heroSig = '';
+}
+/* Nova's Cloak: her body fades to k (0 puts every material back as it was) */
+function heroFade(H, k) {
+  const u = H.mesh.userData;
+  if (!k && !u.faded) return;
+  if (!u.fadeMats) {
+    const set = new Set();
+    u.body.traverse((o) => { if (o.isMesh && o.material && o.material.isMeshStandardMaterial) set.add(o.material); });
+    u.fadeMats = [...set].map((m) => ({ m, t: m.transparent, o: m.opacity, d: m.depthWrite }));
+  }
+  for (const f of u.fadeMats) {
+    const on = k > 0 || f.t;
+    if (f.m.transparent !== on) { f.m.transparent = on; f.m.needsUpdate = true; }
+    f.m.depthWrite = k > 0 ? false : f.d;
+    f.m.opacity = k > 0 ? k * f.o : f.o;
+  }
+  u.faded = k > 0;
+}
+
+/* ---------- Moving ---------- */
+function heroMoveTo(p) {
+  const H = state.hero;
+  if (!H) return;
+  H.dest = heroSpot(p);
+  H.target = null;
+  const c = H.def.color;
+  Fx.ring(H.dest, 0.05, 0.42, c, 0.45, { thick: true });
+  Fx.ring(H.dest, 0.3, 0.12, 0xffffff, 0.3, { opacity: 0.7 });
+  Particles.burst(tmpV.copy(H.dest).setY(H.dest.y + 0.1), { count: 8, color: c, speed: 1, up: 1, lifeTime: 0.4, gravity: 2 });
+  if (H.stunT > 0) toast(`${H.def.short} is stunned for ${Math.ceil(H.stunT)} s, then walks there`, 'warn');
+  Events.emit('heroMove', { hero: H.key });
+}
+
+/* ---------- Attacks ---------- */
+const heroCanHit = (H, e) => e.alive && (H.def.attack.air || !e.def.flying);
+function heroTarget(H) {
+  const r = H.def.attack.range + 0.15, r2 = r * r;
+  if (H.target && heroCanHit(H, H.target) && flatDist2(H.target.pos, H.pos) <= r2) return H.target;
+  let best = null, bs = -Infinity;
+  for (const e of state.enemies) {
+    if (!heroCanHit(H, e) || flatDist2(e.pos, H.pos) > r2) continue;
+    const s = threat(e);
+    if (s > bs) { bs = s; best = e; }
+  }
+  H.target = best;
+  return best;
+}
+const heroMuzzleV = new THREE.Vector3();
+function heroMuzzle(H, out = heroMuzzleV) {
+  const u = H.mesh.userData;
+  if (u.muzzle) { H.mesh.updateMatrixWorld(true); return u.muzzle.getWorldPosition(out); }
+  return out.copy(H.pos).setY(H.pos.y + 0.7);
+}
+/* Close-range heroes hold the raider they hit, up to rules.heroHold seconds per raider (never a boss) */
+function heroHold(H, e) {
+  if (!e.alive || e.def.boss || !H.def.attack.hold) return;
+  const used = e.heroHold || 0, cap = CONTENT.rules.heroHold;
+  if (used >= cap) return;
+  hold(e, 'hero', Math.min(H.def.attack.interval + 0.15, cap - used + 0.05));
+}
+function heroAttack(H, e) {
+  const A = H.def.attack, m = heroMult(H), c = H.def.color;
+  H.yaw = Math.atan2(e.pos.x - H.pos.x, e.pos.z - H.pos.z);
+  H.atkT = 1; H.atkDur = HERO_ATK_TIME[A.style];
+  const inReach = () => e.alive && flatDist2(e.pos, H.pos) <= (A.range + 0.55) * (A.range + 0.55);
+  if (A.style === 'bolt') {
+    const from = heroMuzzle(H).clone();
+    addProjectile({ kind: 'heroBolt', hero: 'bolt', tower: H, target: e, color: c, damage: A.damage * m, type: A.type, speed: A.speed, splash: A.splash,
+      pos: from, aim: hitPoint(e, new THREE.Vector3()), mesh: getProjectileMesh('orb', c, 1.15) });
+    Fx.flash(from, c, 0.9, 0.15);
+  } else if (A.style === 'rail') {
+    const from = heroMuzzle(H).clone(), to = hitPoint(e, new THREE.Vector3());
+    damageEnemy(e, A.damage * m, A.type, H, { ignoreArmor: A.ignoreArmor });
+    Fx.seg(from, to, 0xffffff, 0.035, 0.12, 1);
+    Fx.seg(from, to, c, 0.13, 0.22, 0.75);
+    Fx.flash(from, c, 1.1, 0.14);
+    Particles.burst(to, { count: 8, color: c, speed: 2.6, up: 1, lifeTime: 0.25, gravity: 5 });
+    Particles.burst(from, { count: 3, color: 0xffffff, speed: 0.8, up: 0.3, lifeTime: 0.15, gravity: 0 });
+  } else if (A.style === 'hammer') {
+    H.pending.push({ t: A.hitDelay, fn: () => {
+      if (!inReach()) return;
+      const at = e.pos.clone(), r = A.cleave + 0.15;
+      for (const o of state.enemies) {
+        if (!o.alive || o.def.flying || flatDist2(o.pos, at) > r * r) continue;
+        damageEnemy(o, A.damage * m * (HERO_UNDEAD.has(o.key) ? 1 + A.undead : 1), A.type, H);
+      }
+      heroHold(H, e);
+      const g = at.setY(e.pos.y + 0.05);
+      Fx.ring(g, 0.1, A.cleave, c, 0.32, { thick: true });
+      Fx.flash(g.clone().setY(g.y + 0.25), c, 1.6, 0.2);
+      Particles.burst(g.clone().setY(g.y + 0.15), { count: 14, color: c, speed: 2.4, up: 1.6, lifeTime: 0.4, gravity: 6 });
+      Particles.burst(g.clone().setY(g.y + 0.1), { count: 8, color: 0xb9a27a, speed: 1.8, up: 1, lifeTime: 0.4, gravity: 5 });
+      if (Save.data.settings.shake) camShake = Math.min(1, camShake + 0.06);
+    } });
+  } else if (A.style === 'blades') {
+    H.atkN ^= 1;
+    for (let i = 0; i < (A.hits || 1); i++) H.pending.push({ t: A.hitDelay + i * 0.12, fn: () => {
+      if (!inReach()) return;
+      damageEnemy(e, A.damage * m, A.type, H);
+      heroHold(H, e);
+      const p = hitPoint(e, new THREE.Vector3()), s = i ? 1 : -1;
+      const a = p.clone().add(new THREE.Vector3(s * 0.2, 0.2, 0)), b = p.clone().add(new THREE.Vector3(-s * 0.2, -0.18, 0));
+      Fx.seg(a, b, 0xffffff, 0.03, 0.12, 1);
+      Fx.seg(a, b, c, 0.1, 0.18, 0.8);
+      Particles.burst(p, { count: 6, color: c, speed: 2.2, up: 1, lifeTime: 0.25, gravity: 5 });
+    } });
+  }
+  Events.emit('heroAttack', { hero: H.key });
+}
+/* Lyra's firebolts and Fireball land here (the shot loop calls back for hero shots) */
+function heroShotLanded(p) {
+  const H = p.tower;
+  if (p.hero === 'bolt') {
+    splashAt(p.pos, p.splash, p.damage, p.type, H);
+    Fx.flash(p.pos, p.color, 1.2, 0.22);
+    Fx.ring(p.pos, 0.05, p.splash, p.color, 0.28);
+    Particles.burst(p.pos, { count: 10, color: p.color, speed: 2.2, up: 1.6, lifeTime: 0.4, gravity: 4 });
+  } else if (p.hero === 'fireball') {
+    const ab = p.ab, m = p.mult, at = p.to;
+    splashAt(at, ab.radius, ab.damage * m, 'magic', H, { onHit: (e) => { addEffect(e, 'burn', ab.burn * m, ab.burnTime); e.burnSrc = H; } });
+    if (ab.patch) state.zones.push({ pos: new THREE.Vector3(at.x, 0, at.z), radius: ab.radius * 0.85, time: ab.patch, tower: H, burnDps: ab.burn * m, mesh: makeZoneMesh(ab.radius * 0.85, 0xff7a2e) });
+    Fx.flash(tmpV.copy(at).setY(at.y + 0.5), 0xffb347, 3.4, 0.4);
+    Fx.ring(at, 0.2, ab.radius, 0xff7a2e, 0.55, { thick: true });
+    Fx.ring(at, 0.2, ab.radius * 1.3, 0xffe0a0, 0.4, { opacity: 0.6 });
+    Fx.disc(at, ab.radius, 0xff7a2e, 0.5, 0.45);
+    Particles.burst(tmpV.copy(at).setY(at.y + 0.3), { count: 40, color: 0xff7a2e, speed: 4, up: 2.6, lifeTime: 0.7, gravity: 4, spread: 3 });
+    Particles.burst(tmpV.copy(at).setY(at.y + 0.3), { count: 18, color: 0xffd27a, speed: 2, up: 3.2, lifeTime: 0.6, gravity: 3 });
+    if (Save.data.settings.shake) camShake = Math.min(1, camShake + 0.35);
+    Events.emit('explosion', { at, big: true });
+  }
+}
+
+/* ---------- Abilities ---------- */
+const HERO_ABILITIES = {
+  /* Lyra: a big fireball lobbed onto a spot */
+  fireball: {
+    use(H, ab, at) {
+      const from = heroMuzzle(H).clone(), to = at.clone();
+      to.y = groundY(to.x, to.z) + 0.05;
+      addProjectile({ kind: 'shell', hero: 'fireball', tower: H, ab, mult: heroMult(H), color: 0xff7a2e, from: from.clone(), to, pos: from.clone(), aim: to.clone(),
+        flight: 0.6, arc: 1.5, mesh: getProjectileMesh('orb', 0xff7a2e, 2.4) });
+      Fx.flash(from, 0xffb347, 2, 0.25);
+    },
+  },
+  /* Lyra: embers rain on a circle, burning everything inside (flyers too) */
+  emberRain: {
+    use(H, ab, at) {
+      const m = heroMult(H), c = 0xff7a2e, y = groundY(at.x, at.z);
+      const disc = new THREE.Mesh(new THREE.CircleGeometry(ab.radius, 56), STYLE.holo(c, 0.3, rangeTex));
+      disc.rotation.x = -Math.PI / 2; disc.position.set(at.x, y + 0.03, at.z); disc.renderOrder = 4;
+      scene.add(disc);
+      Fx.ring(at, 0.3, ab.radius, c, 0.6, { thick: true });
+      Fx.ring(at, ab.radius * 0.9, ab.radius, 0xffd27a, ab.time, { opacity: 0.45 });
+      let time = ab.time;
+      addTimed({
+        update(dt) {
+          time -= dt;
+          const r2 = (ab.radius + 0.15) * (ab.radius + 0.15);
+          for (const e of state.enemies) { if (!e.alive || flatDist2(e.pos, at) > r2) continue; addEffect(e, 'burn', ab.burn * m, 0.7); e.burnSrc = H; }
+          return time > 0;
+        },
+        draw(dt, tt, vdt) {
+          disc.material.opacity = Math.min(1, time * 2, (ab.time - time) * 5) * (0.26 + Math.sin(tt * 9) * 0.06);
+          if (vdt <= 0) return;
+          const n = Math.floor(vdt * 90 * Q.fx + Math.random());
+          for (let i = 0; i < n; i++) {
+            const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * ab.radius;
+            Particles.burst(tmpV.set(at.x + Math.cos(a) * r, y + 2 + Math.random() * 0.8, at.z + Math.sin(a) * r), { count: 1, color: Math.random() < 0.55 ? 0xff7a2e : 0xffcf5a, speed: 0.15, up: -3.4, lifeTime: 0.6, gravity: 1.5 });
+            if (Math.random() < 0.35) Particles.burst(tmpV.set(at.x + Math.cos(a) * r, y + 0.08, at.z + Math.sin(a) * r), { count: 1, color: 0xffb347, speed: 0.4, up: 1.2, lifeTime: 0.4, gravity: 1 });
+          }
+        },
+        dispose() { scene.remove(disc); disc.geometry.dispose(); disc.material.dispose(); },
+      });
+    },
+  },
+  /* Aldric: a golden dome over the core; raiders wait outside it */
+  holyWard: {
+    use(H, ab) {
+      const c = 0xffd25a, cp = crystal.group.position.clone();
+      state.wardT = Math.max(state.wardT, ab.time);
+      state.wardMax = Math.max(state.wardT, ab.time);
+      if (state.wardFx) return;   // already up: just longer
+      const dome = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), STYLE.holo(c, 0.22, hexTex));
+      dome.position.set(cp.x, TILE_H, cp.z); dome.scale.setScalar(0.01); dome.renderOrder = 8;
+      const rim = new THREE.Mesh(new THREE.RingGeometry(0.94, 1, 64), STYLE.holo(c, 0.9));
+      rim.rotation.x = -Math.PI / 2; rim.position.set(cp.x, TILE_H + 0.03, cp.z); rim.renderOrder = 8;
+      scene.add(dome, rim);
+      const R = CONTENT.rules.wardRadius;
+      Fx.seg(heroMuzzle(H).clone(), cp.clone().setY(1.1), c, 0.14, 0.5, 0.8);
+      Fx.ring(cp, 0.2, R * 1.3, c, 0.6, { thick: true });
+      Particles.burst(cp.clone().setY(1), { count: 30, color: c, speed: 2.2, up: 2, lifeTime: 0.8, gravity: 0.5 });
+      let grow = 0;
+      state.wardFx = addTimed({
+        update(dt) { state.wardT -= dt; if (state.wardT > 0) return true; state.wardT = 0; return false; },
+        draw(dt, tt, vdt) {
+          grow = Math.min(1, grow + dt * 3);
+          const fade = Math.min(1, state.wardT * 1.5);
+          const s = R * (0.2 + 0.8 * easeOutBack(grow));
+          dome.scale.set(s, s * 0.85, s);
+          dome.rotation.y += dt * 0.25;
+          dome.material.opacity = (0.26 + Math.sin(tt * 4) * 0.05 + (state.wardT < 2 ? Math.max(0, Math.sin(tt * 18)) * 0.14 : 0)) * fade;
+          rim.scale.setScalar(s);
+          rim.material.opacity = (0.7 + Math.sin(tt * 6) * 0.2) * fade;
+          if (vdt > 0) for (const e of state.enemies) if (e.warded && Math.random() < vdt * 3) Particles.burst(tmpV.copy(e.pos).setY(e.pos.y + 0.4), { count: 2, color: c, speed: 1.2, up: 1, lifeTime: 0.3, gravity: 3 });
+        },
+        dispose() { scene.remove(dome, rim); dome.geometry.dispose(); dome.material.dispose(); rim.geometry.dispose(); rim.material.dispose(); state.wardFx = null; for (const e of state.enemies) e.warded = false; },
+      });
+    },
+  },
+  /* Aldric: a pillar of light on any raider (then jumps at level 4) */
+  smite: {
+    use(H, ab, at, target) {
+      const m = heroMult(H), c = 0xffd25a;
+      const hit = (e, dmg, from) => {
+        const p = hitPoint(e, new THREE.Vector3()), gnd = e.pos.clone().setY(e.pos.y + 0.05);
+        const sky = from || gnd.clone().setY(10);
+        const done = damageEnemy(e, dmg, 'magic', H);
+        if (from) Fx.lightning(from, p, c, 0.3, 0.12, 0.95);
+        else { Fx.seg(sky, gnd, 0xffffff, 0.4, 0.4, 1); Fx.seg(sky, gnd, c, 1.3, 0.55, 0.65); }
+        Fx.flash(p, 0xfff0b0, from ? 1.6 : 3, 0.32);
+        Fx.ring(gnd, 0.1, from ? 0.6 : 1, c, 0.4, { thick: true });
+        Particles.burst(p, { count: from ? 10 : 24, color: c, speed: 2.6, up: 2.2, lifeTime: 0.5, gravity: 3 });
+        Floaters.add(`SMITE ${Math.round(done || dmg)}`, tmpV.copy(p).setY(p.y + 0.55), 'ability', 0xffe7a8);
+        return p;
+      };
+      const p0 = hit(target, ab.damage * m);
+      if (Save.data.settings.shake) camShake = Math.min(1, camShake + 0.25);
+      // Level 4: the light jumps on to the nearest raiders
+      let from = p0, last = target;
+      const used = new Set([target]);
+      for (let i = 0; i < (ab.jumps || 0); i++) {
+        let best = null, bd = ab.jumpRange * ab.jumpRange;
+        for (const e of state.enemies) { if (!e.alive || used.has(e)) continue; const d = flatDist2(e.pos, last.pos); if (d < bd) { bd = d; best = e; } }
+        if (!best) break;
+        used.add(best);
+        from = hit(best, ab.jumpDamage * m, from);
+        last = best;
+      }
+    },
+  },
+  /* Vex: a strike from orbit after a warning (a second one at level 3) */
+  skyLance: {
+    use(H, ab, at) {
+      const m = heroMult(H), c = 0x5aa8ff, y = groundY(at.x, at.z);
+      const ring = new THREE.Mesh(new THREE.RingGeometry(0.9, 1, 64), STYLE.holo(c, 0.9));
+      ring.rotation.x = -Math.PI / 2; ring.position.set(at.x, y + 0.04, at.z); ring.renderOrder = 7;
+      const cross = new THREE.Mesh(new THREE.RingGeometry(0.05, 0.16, 4), STYLE.holo(0xffffff, 0.9));
+      cross.rotation.x = -Math.PI / 2; cross.position.set(at.x, y + 0.045, at.z); cross.renderOrder = 7;
+      const beam = Fx.makeSeg(c);
+      scene.add(ring, cross, beam);
+      const sky = new THREE.Vector3(at.x, 14, at.z), gnd = at.clone().setY(y);
+      Fx.seg(heroMuzzle(H).clone(), heroMuzzle(H).clone().setY(9), c, 0.06, 0.3, 0.9);
+      let time = ab.delay, beams = ab.beams || 1;
+      const strike = () => {
+        splashAt(at, ab.radius, ab.damage * m, 'blast', H);
+        Fx.seg(sky, gnd, 0xffffff, 0.45, 0.35, 1);
+        Fx.seg(sky, gnd, c, 1.4, 0.5, 0.6);
+        Fx.ring(at, 0.3, ab.radius, c, 0.6, { thick: true });
+        Fx.ring(at, 0.2, ab.radius * 1.3, 0xffffff, 0.45, { opacity: 0.7 });
+        Fx.disc(at, ab.radius, c, 0.7, 0.55);
+        Fx.flash(tmpV.copy(at).setY(y + 0.6), 0xffffff, 5, 0.45);
+        Particles.burst(tmpV.copy(at).setY(y + 0.3), { count: 44, color: c, speed: 4.5, up: 3, lifeTime: 0.8, gravity: 5, spread: 3 });
+        Particles.burst(tmpV.copy(at).setY(y + 0.3), { count: 18, color: 0xffffff, speed: 2, up: 4, lifeTime: 0.5, gravity: 3 });
+        if (Save.data.settings.shake) camShake = Math.min(1, camShake + 0.55);
+        Events.emit('explosion', { at, big: true });
+      };
+      addTimed({
+        update(dt) {
+          time -= dt;
+          if (time > 0) return true;
+          strike();
+          if (--beams > 0) { time = 1; return true; }
+          return false;
+        },
+        draw(dt, tt) {
+          const k = Math.max(0, time / ab.delay);
+          ring.scale.setScalar(ab.radius * (1 + Math.min(1, k) * 0.6));
+          ring.material.opacity = 0.55 + Math.sin(tt * 30) * 0.3;
+          cross.rotation.z += dt * 3;
+          beam.material.opacity = (1 - Math.min(1, k)) * 0.5 + Math.random() * 0.12;
+          Fx.place(beam, sky, gnd, 0.03 + (1 - Math.min(1, k)) * 0.14);
+        },
+        dispose() { scene.remove(ring, cross, beam); ring.geometry.dispose(); ring.material.dispose(); cross.geometry.dispose(); cross.material.dispose(); beam.material.dispose(); },
+      });
+    },
+  },
+  /* Vex: towers near him fire faster for a while */
+  rallyCall: {
+    check(H, ab) {
+      const r2 = ab.radius * ab.radius;
+      return state.towers.some((t) => t.def.attack !== 'support' && flatDist2(t.pos, H.pos) <= r2) ? '' : `No towers within ${ab.radius} tiles of ${H.def.short}`;
+    },
+    use(H, ab) {
+      H.rallyT = H.rallyMax = ab.time; H.rallyR = ab.radius; H.rallyRate = ab.rate;
+      const c = H.def.color, r2 = ab.radius * ab.radius;
+      Fx.ring(H.pos, 0.3, ab.radius, c, 0.6, { thick: true });
+      for (const t of state.towers) {
+        if (t.def.attack === 'support' || flatDist2(t.pos, H.pos) > r2) continue;
+        Fx.seg(heroMuzzle(H).clone(), muzzleOf(t).clone(), c, 0.05, 0.4, 0.8);
+        Particles.burst(muzzleOf(t).clone(), { count: 10, color: c, speed: 1.4, up: 1.6, lifeTime: 0.5, gravity: 1 });
+      }
+    },
+  },
+  /* Nova-7: raiders near her lose their way and walk back */
+  cloak: {
+    check(H, ab) {
+      const r2 = ab.radius * ab.radius;
+      return state.enemies.some((e) => e.alive && !e.def.boss && flatDist2(e.pos, H.pos) <= r2) ? '' : 'No raiders close enough';
+    },
+    use(H, ab) {
+      const r2 = ab.radius * ab.radius, c = H.def.color;
+      let n = 0;
+      for (const e of state.enemies) {
+        if (!e.alive || e.def.boss || flatDist2(e.pos, H.pos) > r2) continue;
+        e.lostT = Math.max(e.lostT || 0, ab.time);
+        if (n++ < 10) Floaters.add('?', tmpV.copy(e.pos).setY(e.pos.y + (e.mesh.userData.height || 0.6) + 0.3), 'combo', 0xd59bff);
+        Particles.burst(tmpV.copy(e.pos).setY(e.pos.y + 0.4), { count: 5, color: 0xd59bff, speed: 1, up: 1.2, lifeTime: 0.4, gravity: 1 });
+      }
+      H.cloakT = ab.time;
+      Fx.ring(H.pos, 0.2, ab.radius, c, 0.55, { thick: true });
+      Fx.disc(H.pos, ab.radius, c, 0.4, 0.25);
+      Particles.burst(heroMuzzle(H).clone(), { count: 26, color: c, speed: 2.4, up: 1.4, lifeTime: 0.6, gravity: 0 });
+    },
+  },
+  /* Nova-7: a stunning burst on a spot */
+  staticBurst: {
+    use(H, ab, at) {
+      const c = H.def.color, y = groundY(at.x, at.z), r2 = (ab.radius + 0.15) * (ab.radius + 0.15);
+      const center = at.clone().setY(y + 0.5);
+      for (const e of state.enemies) {
+        if (!e.alive || flatDist2(e.pos, at) > r2) continue;
+        hold(e, 'stun', e.def.boss ? ab.bossStun : ab.stun);
+        if (ab.expose) { expose(e); e.exposedT = Math.max(e.exposedT, ab.expose); }
+        Fx.lightning(center, hitPoint(e, new THREE.Vector3()), 0xffb3f0, 0.3, 0.1, 0.9);
+      }
+      Fx.ring(at, 0.2, ab.radius, c, 0.5, { thick: true });
+      Fx.ring(at, 0.1, ab.radius * 1.15, 0xffffff, 0.4, { opacity: 0.7 });
+      Fx.disc(at, ab.radius, c, 0.4, 0.4);
+      Fx.flash(center, 0xffb3f0, 3, 0.3);
+      for (let i = 0; i < 5; i++) { const a = Math.random() * Math.PI * 2; Fx.lightning(center, new THREE.Vector3(at.x + Math.cos(a) * ab.radius, y + 0.1, at.z + Math.sin(a) * ab.radius), c, 0.25, 0.08, 0.8); }
+      Particles.burst(center, { count: 26, color: c, speed: 3, up: 1.5, lifeTime: 0.45, gravity: 3 });
+      Fx.seg(heroMuzzle(H).clone(), center, c, 0.05, 0.25, 0.8);
+    },
+  },
+};
+
+function useHeroAbility(slot) {
+  const H = state.hero;
+  if (!H || isUiBlocked()) return false;
+  const ab = heroAb(H, slot);
+  if (aiming && aiming.hero && aiming.mode !== 'move' && aiming.slot === slot) { cancelAim(); return false; }
+  if (heroLocked(H, slot)) { toast(`${ab.name} unlocks at level 2`, 'warn'); return false; }
+  if (H.cd[slot] > 0) { toast(`${ab.name} is ready in ${Math.ceil(H.cd[slot])} s`, 'warn'); return false; }
+  if (H.stunT > 0) { toast(`${H.def.short} is stunned for ${Math.ceil(H.stunT)} s`, 'warn'); return false; }
+  if (ab.aim) { startHeroAim(ab.aim, slot); return true; }
+  return heroCast(slot);
+}
+function heroCast(slot, at = null, target = null) {
+  const H = state.hero;
+  if (!H || H.cd[slot] > 0 || heroLocked(H, slot)) return false;
+  if (H.stunT > 0) { toast(`${H.def.short} is stunned for ${Math.ceil(H.stunT)} s`, 'warn'); return false; }
+  const ab = heroAb(H, slot), A = HERO_ABILITIES[ab.kind];
+  if (A.check) { const why = A.check(H, ab); if (why) { toast(why, 'warn'); return false; } }
+  const look = at || (target && target.pos);
+  if (look) H.yaw = Math.atan2(look.x - H.pos.x, look.z - H.pos.z);
+  A.use(H, ab, at, target);
+  H.cd[slot] = H.cdMax[slot] = ab.cd;
+  H.castT = 1;
+  H.atkCd = Math.max(H.atkCd, 0.35);
+  Floaters.add(ab.name.toUpperCase(), tmpV.copy(H.pos).setY(H.pos.y + 1.45), 'ability', H.def.color);
+  Events.emit('heroAbility', { hero: H.key, kind: ab.kind });
+  updateHeroUi(true);
+  return true;
+}
+/* Calling a wave early takes the seconds left off the hero's cooldowns */
+function heroCutCooldowns(secs) {
+  const H = state.hero;
+  if (!H || secs <= 0) return;
+  let any = false;
+  for (let i = 0; i < 2; i++) if (H.cd[i] > 0) { H.cd[i] = Math.max(0, H.cd[i] - secs); any = true; }
+  if (any) Floaters.add(`−${secs} s cooldowns`, tmpV.copy(H.pos).setY(H.pos.y + 1.6), 'up');
+}
+function stunHero(time) {
+  const H = state.hero;
+  if (!H) return;
+  H.stunT = Math.max(H.stunT, time);
+  H.zzT = 0;
+  H.pending.length = 0;
+  Particles.burst(tmpV.copy(H.pos).setY(H.pos.y + 1), { count: 12, color: 0xffe36a, speed: 1.6, up: 1.2, lifeTime: 0.4, gravity: 3 });
+  Floaters.add('STUNNED', tmpV.copy(H.pos).setY(H.pos.y + 1.5), 'warn');
+  Events.emit('heroStunned', { time });
+}
+
+/* ---------- XP and levels ---------- */
+function heroGainXp(H, n) {
+  const X = CONTENT.rules.heroXp;
+  H.xp += n;
+  while (H.level < 5 && H.xp >= X[H.level - 1]) heroLevelUp(H);
+}
+function heroLevelNote(H) {
+  const d = H.def, L = H.level;
+  if (L === 2) return `${d.abilities[1].name} unlocked`;
+  if (L === 3) return capFirst(d.abilities[0].up.note);
+  if (L === 4) return capFirst(d.abilities[1].up.note);
+  return capFirst(d.passive.maxNote);
+}
+function heroLevelUp(H, quiet = false) {
+  H.level++;
+  if (H.level === 2) H.cd[1] = 0;
+  if (quiet) return;
+  H.lvT = 1;
+  const at = tmpV.copy(H.pos).setY(H.pos.y + 0.6).clone();
+  Particles.burst(at, { count: 28, color: 0xffcf5a, speed: 2.2, up: 2.6, lifeTime: 0.8, gravity: 1 });
+  Particles.burst(at, { count: 14, color: H.def.color, speed: 1.4, up: 3, lifeTime: 0.7, gravity: 0 });
+  Fx.ring(H.pos, 0.3, 1.4, 0xffcf5a, 0.6, { thick: true });
+  Fx.flash(at, 0xffcf5a, 2.2, 0.35);
+  Floaters.add('LEVEL ' + H.level, at.clone().setY(at.y + 1.0), 'ability', 0xffcf5a);
+  toast(`${H.def.short} reached level ${H.level}: ${heroLevelNote(H)} · +15% damage`, '', 2800);
+  const face = $('hb-face');
+  if (face) { face.classList.remove('lvup'); void face.offsetWidth; face.classList.add('lvup'); }
+  Events.emit('heroLevel', { hero: H.key, level: H.level });
+  updateHeroUi(true);
+}
+Events.on('enemyKilled', ({ enemy, src }) => {
+  const H = state.hero;
+  if (H && enemy.def.reward) heroGainXp(H, enemy.def.reward * (src === H ? 2 : 1));
+});
+
+/* ---------- Every simulation step ---------- */
+function updateHero(dt) {
+  const H = state.hero;
+  if (!H) return;
+  H.prev.copy(H.pos);
+  for (let i = 0; i < 2; i++) if (H.cd[i] > 0) H.cd[i] = Math.max(0, H.cd[i] - dt);
+  if (H.rallyT > 0) H.rallyT -= dt;
+  if (H.cloakT > 0) H.cloakT -= dt;
+  if (H.stunT > 0) H.stunT = Math.max(0, H.stunT - dt);
+  // Raiders held by the hero use up their hold time
+  for (const e of state.enemies) if (e.holdKind === 'hero' && e.holdT > 0) e.heroHold = (e.heroHold || 0) + dt;
+  // Swings that land a moment after they start
+  for (let i = H.pending.length - 1; i >= 0; i--) { const p = H.pending[i]; p.t -= dt; if (p.t <= 0) { H.pending.splice(i, 1); p.fn(); } }
+  if (H.stunT > 0) { H.moving = false; return; }
+  // Walking
+  if (H.dest) {
+    const dx = H.dest.x - H.pos.x, dz = H.dest.z - H.pos.z, d = Math.hypot(dx, dz), stepLen = H.def.speed * dt;
+    if (d <= stepLen) { H.pos.x = H.dest.x; H.pos.z = H.dest.z; H.dest = null; H.moving = false; }
+    else { H.pos.x += (dx / d) * stepLen; H.pos.z += (dz / d) * stepLen; H.moving = true; H.yaw = Math.atan2(dx, dz); }
+    H.pos.y += (groundY(H.pos.x, H.pos.z) - H.pos.y) * Math.min(1, dt * 14);
+    if (H.moving) return;
+  } else H.moving = false;
+  // Fighting
+  if (H.atkCd > 0) H.atkCd -= dt;
+  if (H.atkCd <= 0) {
+    const e = heroTarget(H);
+    if (e) { heroAttack(H, e); H.atkCd = H.def.attack.interval; }
+  }
+}
+
+/* ---------- Every frame ---------- */
+function drawHero(dt, vdt, alpha, t) {
+  const H = state.hero;
+  if (!H) return;
+  const m = H.mesh, u = m.userData;
+  m.position.lerpVectors(H.prev, H.pos, alpha);
+  m.rotation.y = lerpAngle(m.rotation.y, H.yaw, 1 - Math.exp(-12 * dt));
+  if (H.moving) H.walk += vdt * H.def.speed * 4.6;
+  H.atkT = Math.max(0, H.atkT - vdt / H.atkDur);
+  H.castT = Math.max(0, H.castT - vdt / 0.75);
+  H.spawnT = Math.min(1, H.spawnT + dt * 2);
+  H.lvT = Math.max(0, H.lvT - dt * 1.1);
+  m.scale.setScalar(0.2 + 0.8 * easeOutBack(H.spawnT) + Math.sin(H.lvT * Math.PI) * 0.12);
+  u.animate(m, t, vdt, { selected: !!(aiming && aiming.hero) || heroHover, moving: H.moving, walk: H.walk, atkT: H.atkT, atkN: H.atkN, castT: H.castT, stunT: H.stunT }, dt);
+  // Cloak: Nova-7 flickers, almost invisible
+  if (H.cloakT > 0) heroFade(H, 0.22 + Math.max(0, Math.sin(t * 23)) * 0.12 + (H.cloakT < 0.6 ? (0.6 - H.cloakT) * 1.2 : 0));
+  else if (u.faded) heroFade(H, 0);
+  // Stunned: "zz" over the head
+  if (H.stunT > 0 && vdt > 0 && (H.zzT -= vdt) <= 0) { H.zzT = 0.85; Floaters.add('zz', tmpV.copy(m.position).setY(m.position.y + 1.35), 'stun'); }
+  // Rally Call: a ring of the buffed area under Vex
+  if (H.rallyT > 0) {
+    if (!H.rallyRing) {
+      H.rallyRing = new THREE.Mesh(geo('RingGeometry', 0.93, 1, 72), STYLE.holo(H.def.color, 0.6, runeTex));
+      H.rallyRing.rotation.x = -Math.PI / 2; H.rallyRing.renderOrder = 4;
+      scene.add(H.rallyRing);
+    }
+    H.rallyRing.visible = true;
+    H.rallyRing.position.set(m.position.x, TILE_H + 0.02, m.position.z);
+    H.rallyRing.scale.setScalar(H.rallyR);
+    H.rallyRing.rotation.z -= dt * 1.2;
+    H.rallyRing.material.opacity = Math.min(1, H.rallyT * 2) * (0.55 + Math.sin(t * 8) * 0.2);
+  } else if (H.rallyRing) H.rallyRing.visible = false;
+  // Dust when walking fast
+  if (H.moving && vdt > 0 && Math.random() < vdt * 8 * Q.fx) Particles.burst(tmpV.copy(m.position).setY(m.position.y + 0.05), { count: 1, color: 0x9aa6b8, speed: 0.4, up: 0.5, lifeTime: 0.4, gravity: 1 });
+}
+
+/* ---------- Picking the hero and aiming its moves ---------- */
+let heroHover = false;
+function pickHero(ev, tight = 1) {
+  const H = state.hero;
+  if (!H) return false;
+  const rect = canvas.getBoundingClientRect();
+  const px = ev.clientX - rect.left, py = ev.clientY - rect.top, p = H.mesh.position;
+  toScreen(_pw.copy(p).setY(p.y + 0.08), _pa);
+  toScreen(_pw.copy(p).setY(p.y + 1.0), _pb);
+  toScreen(_pw.copy(p).setY(p.y + 0.55), _pc);
+  const edge = toScreen(_pw.set(p.x + 0.34, p.y + 0.55, p.z), {});
+  const r = Math.max(20, Math.abs(edge.x - _pc.x)) * tight;
+  return segDist(px, py, _pa, _pb) < r;
+}
+function startHeroAim(mode, slot = 0) {
+  const H = state.hero;
+  if (!H) return;
+  closeRing();
+  deselect();
+  closeRaiderCard();
+  if (aiming) cancelAim();
+  aiming = { hero: true, mode, slot, ab: mode === 'move' ? null : heroAb(H, slot) };
+  aimValid = false;
+  const c = hex(H.def.color);
+  $('aim-text').innerHTML = mode === 'move' ? `Tap the map to move <b style="color:${c}">${H.def.short}</b>`
+    : mode === 'raider' ? `Tap a raider to <b style="color:${c}">${aiming.ab.name}</b>` : `Tap the map to aim <b style="color:${c}">${aiming.ab.name}</b>`;
+  $('aim-hint').hidden = false;
+  document.body.classList.add('is-aiming');
+  updateAbilityUi(true);
+  updateHeroUi(true);
+}
+function toggleHeroMove() {
+  if (!state.hero || isUiBlocked()) return;
+  if (aiming && aiming.hero && aiming.mode === 'move') cancelAim();
+  else startHeroAim('move');
+}
+function heroAimAt(e) {
+  const H = state.hero, a = aiming;
+  if (!H) { cancelAim(); return; }
+  if (a.mode === 'move') {
+    if (pickHero(e, 0.8)) { cancelAim(); return; }
+    const p = new THREE.Vector3();
+    if (!groundPoint(e, p) || !onBoard(p)) { toast('Tap the board', 'warn'); return; }
+    cancelAim();
+    heroMoveTo(p);
+    return;
+  }
+  if (a.mode === 'raider') {
+    const en = pickEnemy(e);
+    if (!en) { toast('Tap a raider', 'warn'); return; }
+    cancelAim();
+    heroCast(a.slot, null, en);
+    return;
+  }
+  const p = new THREE.Vector3();
+  if (!groundPoint(e, p) || !onBoard(p)) { toast('Aim at the board', 'warn'); return; }
+  cancelAim();
+  heroCast(a.slot, p);
+}
+/* The circle under the pointer while aiming a hero move or ability */
+function heroReticle(tt) {
+  const H = state.hero, a = aiming, u = reticle.userData;
+  if (!H || a.mode === 'raider') return;
+  const c = H.def.color;
+  reticle.visible = true;
+  const p = a.mode === 'move' ? heroSpot(aimPoint) : aimPoint;
+  reticle.position.set(p.x, groundY(p.x, p.z) + 0.03, p.z);
+  const R = a.mode === 'move' ? 0.38 : a.ab.radius || 1;
+  reticle.scale.set(R, 1, R);
+  u.ring.material.color.set(c);
+  u.disc.material.color.set(c);
+  u.ring.material.opacity = 0.7 + Math.sin(tt * 8) * 0.2;
+  u.disc.rotation.z -= 0.015;
+}
+
+/* ---------- Hero button and ability buttons (bottom left) ---------- */
+const HERO_ICONS = {
+  fireball: '<circle cx="10" cy="14" r="6" fill="currentColor" stroke="none"/><path d="M14 8l7-6M12.5 5.5l4-4M16.5 11.5l6-3.5"/>',
+  emberRain: '<path d="M5 2.5l2.5 5M11 1.5l2.5 5M17 2.5l2.5 5M8 10l2.5 5M14 10l2.5 5"/><ellipse cx="12" cy="20" rx="9" ry="2.4"/>',
+  holyWard: '<path d="M3 19a9 9 0 0 1 18 0"/><path d="M2 19.5h20"/><path d="M12 6V3M7.5 7.5 6 5.5M16.5 7.5 18 5.5"/><path d="M10 16l2-3 2 3z" fill="currentColor"/>',
+  smite: '<path d="M12 1.5v12"/><path d="M8.5 5.5v6M15.5 5.5v6" opacity=".6"/><path d="M5 17.5 12 13l7 4.5-7 4z" fill="currentColor" stroke="none"/>',
+  skyLance: '<path d="M12 1.5v14"/><path d="M8 11.5l4 4 4-4"/><ellipse cx="12" cy="19.5" rx="8" ry="2.6"/><circle cx="12" cy="19.5" r="1.2" fill="currentColor"/>',
+  rallyCall: '<path d="M4 9v6h3l6 4.5v-15L7 9z" fill="currentColor" stroke="none" opacity=".85"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
+  cloak: '<path d="M3 12.5s3.6-6 9-6 9 6 9 6-3.6 6-9 6-9-6-9-6z" stroke-dasharray="2.5 2"/><path d="M4 20 20 4"/>',
+  staticBurst: '<circle cx="12" cy="12" r="9" stroke-dasharray="2.4 2"/><path d="M13 4.5 8.5 12.5h4l-1 7 4.5-8h-4z" fill="currentColor" stroke="none"/>',
+};
+const heroIcon = (kind) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${HERO_ICONS[kind] || ''}</svg>`;
+const HB_C = 2 * Math.PI * 28;
+let heroSig = '', heroBtns = [];
+function updateHeroUi(force) {
+  const bar = $('hero-bar'), H = state.hero;
+  const show = !!H && (state.phase === 'ready' || state.phase === 'wave');
+  if (bar.hidden === show) { bar.hidden = !show; document.body.classList.toggle('has-hero', show); force = true; heroLayout(); }
+  if (!show) return;
+  if (heroSig !== H.key) {
+    heroSig = H.key;
+    const c = hex(H.def.color);
+    bar.style.setProperty('--hc', c);
+    $('hb-img').src = HERO_FACES[H.key] || '';
+    $('hb-face').title = `${H.def.name} · tap, then tap the board to move (H)`;
+    $('hb-abs').innerHTML = H.def.abilities.map((a, i) => `<button class="ab-btn hab" style="--bc:${c}" aria-label="${a.name}"><svg class="ab-ring" viewBox="0 0 48 48"><circle class="ab-trk" cx="24" cy="24" r="21"/><circle class="ab-arc" cx="24" cy="24" r="21" stroke-dasharray="${AB_C.toFixed(1)}"/></svg><span class="ab-gl">${heroIcon(a.kind)}</span><span class="ab-sec"></span>${a.aim ? '<span class="ab-aim"></span>' : ''}<span class="hk">${i ? 'R' : 'E'}</span></button>`).join('');
+    heroBtns = [...$('hb-abs').children].map((el, i) => ({ el, i, arc: el.querySelector('.ab-arc'), sec: el.querySelector('.ab-sec'), last: '' }));
+    heroBtns.forEach((o) => {
+      o.el.onclick = () => useHeroAbility(o.i);
+      o.el.onpointerenter = (e) => { if (e.pointerType === 'mouse') heroHover = true; };
+      o.el.onpointerleave = () => { heroHover = false; };
+    });
+    force = true;
+    requestAnimationFrame(heroLayout);
+  }
+  // XP ring and level
+  const X = CONTENT.rules.heroXp, L = H.level;
+  const lo = L >= 2 ? X[L - 2] : 0, hi = L <= 4 ? X[L - 1] : 0;
+  const k = L >= 5 ? 1 : Math.max(0, Math.min(1, (H.xp - lo) / (hi - lo)));
+  const sel = !!(aiming && aiming.hero && aiming.mode === 'move');
+  const key = `${L}|${Math.round(k * 80)}|${sel}|${H.stunT > 0}`;
+  const face = $('hb-face');
+  if (force || face.dataset.k !== key) {
+    face.dataset.k = key;
+    $('hb-xp').style.strokeDashoffset = (HB_C * (1 - k)).toFixed(1);
+    $('hb-lv').textContent = L;
+    face.classList.toggle('sel', sel);
+    face.classList.toggle('stunned', H.stunT > 0);
+    face.classList.toggle('max', L >= 5);
+    face.setAttribute('aria-label', `${H.def.short}, level ${L}${L < 5 ? `, ${Math.floor(H.xp)} of ${hi} XP` : ''}. Tap, then tap the board to move.`);
+  }
+  for (const o of heroBtns) {
+    const ab = heroAb(H, o.i), locked = heroLocked(H, o.i), cd = H.cd[o.i], ready = !locked && cd <= 0, stun = H.stunT > 0;
+    const aimingThis = !!aiming && aiming.hero && aiming.mode !== 'move' && aiming.slot === o.i;
+    const kk = locked ? 0 : ready ? 1 : 1 - cd / (H.cdMax[o.i] || 1);
+    const secs = locked ? 'L2' : stun && ready ? 'zz' : ready ? '' : String(Math.ceil(cd));
+    const sig = `${ready}|${secs}|${aimingThis}|${stun}|${locked}|${Math.round(kk * 60)}`;
+    if (!force && sig === o.last) continue;
+    o.last = sig;
+    o.el.classList.toggle('ready', ready && !aimingThis && !stun);
+    o.el.classList.toggle('stunned', stun);
+    o.el.classList.toggle('cool', !ready && !locked);
+    o.el.classList.toggle('locked', locked);
+    o.el.classList.toggle('aiming', aimingThis);
+    o.el.title = `${ab.name}${ab.aim === 'spot' ? ' · tap a spot' : ab.aim === 'raider' ? ' · tap a raider' : ''}: ${ab.text}${locked ? ' (from level 2)' : ''}`;
+    o.sec.textContent = secs;
+    o.arc.style.strokeDashoffset = (AB_C * (1 - kk)).toFixed(1);
+  }
+}
+/* The tower ability bar starts after the hero's buttons */
+function heroLayout() {
+  const bar = $('hero-bar');
+  document.body.style.setProperty('--hero-w', bar.hidden ? '0px' : bar.offsetWidth + 10 + 'px');
+}
+
+/* ---------- Picker: before Play or Test ---------- */
+function heroCardHtml(k) {
+  const d = CONTENT.heroes[k];
+  const aim = (a) => (a.aim === 'spot' ? ' (tap a spot)' : a.aim === 'raider' ? ' (tap a raider)' : '');
+  return `<div class="pk-pic"><img src="${HERO_PICS[k] || ''}" alt=""></div>
+    <div class="pk-hd"><b class="pk-n">${d.name}</b><span class="pk-r">${d.side} · ${d.role}</span><p class="pk-fun">${d.fun}</p></div>
+    <ul class="pk-kit"><li><i>Attack</i> <span><b>${d.attack.name}:</b> ${d.attack.text}</span></li>
+    <li><i>Ability</i> <span><b>${d.abilities[0].name}${aim(d.abilities[0])}:</b> ${d.abilities[0].text}</span></li>
+    <li><i>Level 2</i> <span><b>${d.abilities[1].name}${aim(d.abilities[1])}:</b> ${d.abilities[1].text}</span></li>
+    <li><i>Passive</i> <span><b>${d.passive.name}:</b> ${d.passive.text}</span></li></ul>`;
+}
+function showPicker(mapKey) {
+  let pick = CONTENT.heroes[Save.data.settings.hero] ? Save.data.settings.hero : HERO_KEYS[0];
+  const mdef = CONTENT.maps[mapKey];
+  overlay.innerHTML = `
+    <div class="card glass picker">
+      <div class="eyebrow">${mdef.test ? 'Test mode' : `Play · ${mdef.name}`}</div>
+      <h2>Choose your hero</h2>
+      <div class="pk-row" role="radiogroup" aria-label="Heroes">${HERO_KEYS.map((k) => { const d = CONTENT.heroes[k]; return `<button class="pk-btn" role="radio" data-hero="${k}" style="--hc:${hex(d.color)}"><img src="${HERO_FACES[k] || ''}" alt=""><b>${d.short}</b><span>${d.role.split(' · ')[0]}</span></button>`; }).join('')}</div>
+      <div class="pk-card" id="pk-card"></div>
+      <div class="actions"><button class="btn" id="pk-back">Back</button><button class="btn primary" id="pk-go"></button></div>
+      <div class="foot">Heroes start every map at level 1. Kills give XP; level 2 unlocks the second ability. Keys: 1–4 pick, Enter start.</div>
+    </div>`;
+  overlay.hidden = false;
+  const paint = () => {
+    const d = CONTENT.heroes[pick];
+    overlay.querySelectorAll('.pk-btn').forEach((b) => { const on = b.dataset.hero === pick; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); });
+    const card = $('pk-card');
+    card.style.setProperty('--hc', hex(d.color));
+    card.innerHTML = heroCardHtml(pick);
+    $('pk-go').textContent = `Start with ${d.short}`;
+  };
+  const go = () => { document.removeEventListener('keydown', keys, true); Save.data.settings.hero = pick; Save.write(); startRun(mapKey); };
+  const keys = (e) => {
+    if (overlay.hidden || !$('pk-card')) { document.removeEventListener('keydown', keys, true); return; }
+    const i = ['1', '2', '3', '4'].indexOf(e.key);
+    if (i >= 0 && HERO_KEYS[i]) { pick = HERO_KEYS[i]; paint(); e.stopPropagation(); }
+    else if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); go(); }
+    else if (e.key === 'Escape') { e.stopPropagation(); document.removeEventListener('keydown', keys, true); showTitle(); }
+  };
+  document.addEventListener('keydown', keys, true);
+  overlay.querySelectorAll('.pk-btn').forEach((b) => (b.onclick = () => { pick = b.dataset.hero; paint(); }));
+  $('pk-back').onclick = () => { document.removeEventListener('keydown', keys, true); showTitle(); };
+  $('pk-go').onclick = go;
+  paint();
+}
+
+/* ---------- Test tools: switch hero, set its level, refill cooldowns ---------- */
+function heroTestRow() {
+  const H = state.hero;
+  if (!H) return '';
+  return `<div class="ti-label sp-label">Hero</div>
+    <div class="hr-row">${HERO_KEYS.map((k) => `<button class="hr-btn${H.key === k ? ' on' : ''}" data-hswap="${k}" style="--hc:${hex(CONTENT.heroes[k].color)}" title="${CONTENT.heroes[k].name}"><img src="${HERO_FACES[k] || ''}" alt=""><span>${CONTENT.heroes[k].short}</span></button>`).join('')}</div>
+    <div class="hr-row hr-lv"><span>Level</span>${[1, 2, 3, 4, 5].map((n) => `<button class="hr-l${H.level === n ? ' on' : ''}" data-hlv="${n}">${n}</button>`).join('')}<button class="hr-fill" id="hr-fill">Refill</button></div>`;
+}
+function bindHeroTestRow(redraw) {
+  overlay.querySelectorAll('[data-hswap]').forEach((b) => (b.onclick = () => {
+    const H = state.hero, key = b.dataset.hswap;
+    if (!H || H.key === key) return;
+    const at = H.pos.clone(); at.yaw = H.yaw;
+    spawnHero(key, at, H.level);
+    Save.data.settings.hero = key; Save.write();
+    redraw();
+  }));
+  overlay.querySelectorAll('[data-hlv]').forEach((b) => (b.onclick = () => {
+    const H = state.hero;
+    if (!H) return;
+    const n = +b.dataset.hlv, X = CONTENT.rules.heroXp;
+    H.level = n;
+    H.xp = n > 1 ? X[n - 2] : 0;
+    if (n >= 2 && H.cd[1] > H.cdMax[1]) H.cd[1] = 0;
+    updateHeroUi(true);
+    redraw();
+  }));
+  const fill = $('hr-fill');
+  if (fill) fill.onclick = () => { const H = state.hero; if (H) { H.cd = [0, 0]; updateHeroUi(true); fill.textContent = 'Refilled'; } };
+}
+
+/* The hero button: tap to select the hero (then tap the board to move it) */
+{
+  const face = document.getElementById('hb-face');
+  face.addEventListener('click', () => toggleHeroMove());
+  face.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') heroHover = true; });
+  face.addEventListener('pointerleave', () => { heroHover = false; });
+}
+
+/* ---------- Passives that hook into the core ---------- */
+/* Aldric's Restoration: after a cleared wave the core regrows lost shards */
+function heroRestore() {
+  const H = state.hero;
+  if (!H || H.def.passive.kind !== 'restoration' || state.shardsLost <= 0) return;
+  const k = Math.min(heroPassive(H), state.shardsLost);
+  state.shardsLost -= k;
+  state.shards += k;
+  state.stats.restored = (state.stats.restored || 0) + k;
+  crystal.heal = 1;
+  const at = crystal.group.position.clone().setY(0.9);
+  Fx.seg(heroMuzzle(H).clone(), at, H.def.color, 0.12, 0.6, 0.85);
+  Fx.ring(crystal.group.position, 0.2, 1, H.def.color, 0.5, { thick: true });
+  Particles.burst(at, { count: 18, color: 0xffd25a, speed: 1.6, up: 2, lifeTime: 0.7, gravity: 1 });
+  Floaters.add(`+${k} shard${k > 1 ? 's' : ''} restored`, at.clone().setY(1.5), 'shard');
+  bumpPill('shard-pill');
+  updateHud();
+  Events.emit('shardRestored', { count: k });
+}
+/* Shard guard: a dropped shard near the hero glows in the hero's colour */
+let guardMat = null;
+function shardGuardFx(s, t) {
+  if (!s.guarded && !s.guardFx) return;
+  if (!s.guardFx) {
+    guardMat ||= new THREE.SpriteMaterial({ map: dotTex, color: 0xffffff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
+    s.guardFx = new THREE.Sprite(guardMat);
+    s.guardFx.scale.setScalar(1.15);
+    s.mesh.add(s.guardFx);
+  }
+  s.guardFx.visible = s.guarded;
+  if (s.guarded && state.hero) { guardMat.color.set(state.hero.def.color); guardMat.opacity = 0.55 + Math.sin(t * 6) * 0.2; }
+}
+
 /* =====================================================================
    SIMULATION STEP (fixed timestep)
    ===================================================================== */
@@ -5884,14 +7471,21 @@ function step(dt) {
     if (e.interruptCd > 0) e.interruptCd -= dt;
     if (e.pulledT > 0) e.pulledT -= dt;
     if (e.exposedT > 0) e.exposedT -= dt;
+    if (e.lostT > 0) e.lostT -= dt;
     if (e.def.boss) updateBoss(e, dt);
     if (e.maxShield) { if (e.shieldWas > 0 && e.shield <= 0) shieldBroken(e); e.shieldWas = e.shield; }
     const spd = enemySpeed(e);
     if (e.holdT > 0) { e.holdT -= dt; if (e.holdT <= 0) e.holdKind = ''; }
     e.curSpeed = spd;
-    let move = spd * dt * e.dir;
+    let move = spd * dt * e.dir * (e.lostT > 0 ? -1 : 1);   // Cloak: lost raiders walk the wrong way
     if (e.shove) { const k = Math.sign(e.shove) * Math.min(Math.abs(e.shove), 5 * dt); move += k; e.shove -= k; if (Math.abs(e.shove) < 1e-3) e.shove = 0; }
     e.dist = Math.min(map.total, Math.max(0, e.dist + move));
+    if (e.lostT > 0 && e.dir < 0) e.dist = Math.min(e.dist, coreDist() - 0.4);   // a lost carrier never walks back into the core
+    e.warded = false;
+    if (state.wardT > 0 && e.dir > 0) {   // Holy Ward: raiders wait at the dome's edge
+      const edge = coreDist() - CONTENT.rules.wardRadius;
+      if (e.dist > edge) { e.dist = edge; e.curSpeed = 0; e.warded = true; }
+    }
     placeOnRoad(e, dt);
     if (e.dir > 0 && e.dist >= coreDist()) reachCore(e);
     else if (e.dir < 0 && e.dist <= 0) escapeGate(e);
@@ -5918,6 +7512,9 @@ function step(dt) {
   // Towers
   updateBuffs();
   for (const t of state.towers) updateTower(t, dt);
+
+  // The hero
+  updateHero(dt);
 
   // Projectiles
   for (const p of state.projectiles) {
@@ -6062,9 +7659,11 @@ canvas.addEventListener('pointermove', (e) => {
   let pointer = !!hoverPad;
   if (!pointer && state.towers.length && !blocked) pointer = !!pickTower(e);
   if (!pointer && !blocked && state.enemies.length) pointer = !!pickEnemy(e);
+  heroHover = !blocked && !!state.hero && pickHero(e, 0.85);
+  pointer = pointer || heroHover;
   canvas.style.cursor = pointer ? 'pointer' : 'default';
 });
-canvas.addEventListener('pointerleave', () => { hoverPad = null; aimValid = false; });
+canvas.addEventListener('pointerleave', () => { hoverPad = null; aimValid = false; heroHover = false; });
 canvas.addEventListener('pointerup', (e) => {
   if (!down) return;
   const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
@@ -6081,6 +7680,7 @@ function isUiBlocked() { return state.phase === 'title' || state.phase === 'won'
 
 function handleTap(e) {
   if (aiming) { aimAt(e); return; }
+  if (state.hero && pickHero(e, 0.85)) { closeRing(); startHeroAim('move'); return; }
   const t = pickTower(e);
   if (t) { closeRing(); selectTower(t); return; }
   const en = pickEnemy(e);
@@ -6115,7 +7715,7 @@ function openRing(pad) {
     const def = CONTENT.towers[key];
     const a = -Math.PI / 2 + (i / n) * Math.PI * 2;
     const x = Math.round(Math.cos(a) * ringR), y = Math.round(Math.sin(a) * ringR);
-    html += `<button class="ring-btn" data-key="${key}" aria-label="${def.name}, ${def.cost} coins" style="--sz:${ringSz}px;--x:${x}px;--y:${y}px;--d:${i * 16}ms;--tc:${hex(def.color)}">${towerIcons[key] || ''}<span class="rc">${def.cost}</span><span class="hk">${def.hotkey}</span></button>`;
+    html += `<button class="ring-btn" data-key="${key}" aria-label="${def.name}, ${buildCost(def)} coins" style="--sz:${ringSz}px;--x:${x}px;--y:${y}px;--d:${i * 16}ms;--tc:${hex(def.color)}">${towerIcons[key] || ''}<span class="rc">${buildCost(def)}</span><span class="hk">${def.hotkey}</span></button>`;
   });
   html += '<div class="ring-label" id="ring-label" hidden></div>';
   ringEl.innerHTML = html;
@@ -6154,7 +7754,7 @@ function positionRing() {
 }
 function renderRing() {
   if (!ringPad) return;
-  ringEl.querySelectorAll('.ring-btn').forEach((b) => b.classList.toggle('poor', state.coins < CONTENT.towers[b.dataset.key].cost));
+  ringEl.querySelectorAll('.ring-btn').forEach((b) => b.classList.toggle('poor', state.coins < buildCost(CONTENT.towers[b.dataset.key])));
   if (ringHover) ringPreview(ringHover);
 }
 /* Hover (mouse) or press (touch): ghost tower, range and name */
@@ -6166,7 +7766,7 @@ function ringPreview(key) {
   if (!lab) return;
   if (!key) { lab.hidden = true; return; }
   const def = CONTENT.towers[key];
-  const need = def.cost - state.coins;
+  const need = buildCost(def) - state.coins;
   lab.innerHTML = `<b>${def.name}</b><small>${def.role}</small>${need > 0 ? `<small class="need">Need ${need} more coins</small>` : ''}`;
   lab.hidden = false;
   // Outside the ring: below, else above, else beside it
@@ -6207,8 +7807,10 @@ function cancelAim() {
   document.body.classList.remove('is-aiming');
   reticle.visible = false;
   updateAbilityUi(true);
+  updateHeroUi(true);
 }
 function aimAt(e) {
+  if (aiming && aiming.hero) { heroAimAt(e); return; }
   const p = new THREE.Vector3();
   if (!groundPoint(e, p) || !onBoard(p)) { toast('Aim at the board', 'warn'); return; }
   const t = aiming.tower;
@@ -6242,6 +7844,9 @@ window.addEventListener('keydown', (e) => {
   if (isUiBlocked()) return;
   if (k === 'escape') { if (aiming) cancelAim(); else if (ringPad) closeRing(); else if (cardKey) closeRaiderCard(); else deselect(); }
   else if (k === 'f') toggleSpeed();
+  else if (k === 'h') toggleHeroMove();
+  else if (k === 'e') useHeroAbility(0);
+  else if (k === 'r') useHeroAbility(1);
   else if (k === 'enter' || k === 'c') startWave();
   else if (k === 'q' && selected) useAbility(selected);
   else if (k === 's' && selected) sellTower(selected);
@@ -6357,6 +7962,7 @@ function updateReticle(tt) {
   reticle.visible = false;
   for (const m of u.marks) m.visible = false;
   if (!aiming || !aimValid || isUiBlocked()) return;
+  if (aiming.hero) { heroReticle(tt); return; }
   const { tower, ab } = aiming;
   const c = branchColor(tower);
   if (ab.kind === 'carpet') {      // five landing circles along the road
@@ -6408,11 +8014,13 @@ function updateHelpers(dt, t) {
       ghost.position.set(ringPad.pos.x, TILE_H, ringPad.pos.z);
       if (ghost.userData.head) ghost.userData.head.rotation.y = t * 0.8;
     }
-    showRange(ringPad.pos, def.stats.range, state.coins >= def.cost ? (def.attack === 'support' ? 0xb07cff : 0x58e6ff) : 0xff5f74);
+    showRange(ringPad.pos, def.stats.range, state.coins >= buildCost(def) ? (def.attack === 'support' ? 0xb07cff : 0x58e6ff) : 0xff5f74);
     return;
   }
   if (ghost) ghost.visible = false;
   if (rangeFlash && ((rangeFlash.time -= dt) <= 0 || !state.towers.includes(rangeFlash.t))) rangeFlash = null;
+  const Hh = state.hero;
+  if (Hh && !blocked && ((aiming && aiming.hero && aiming.mode === 'move') || (heroHover && !aiming))) { showRange(Hh.mesh.position, Hh.def.attack.range, Hh.def.color); return; }
   const hov = abHover && state.towers.includes(abHover) ? abHover : null;
   const show = selected || hov || (aiming ? null : rangeFlash && rangeFlash.t);
   if (show) showRange(show.pos, tRange(show), rangeColor(show));
@@ -6723,7 +8331,7 @@ function renderCardLive() {
   const e = cardEnemy;
   if (!e) { box.innerHTML = '<div class="rc-doing">Coming in the next wave</div>'; return; }
   const k = Math.max(0, e.hp / e.maxHp) * 100;
-  const doing = e.cast ? `Winding up ${e.def.move.name}…` : e.dir > 0 ? 'Heading for the core' : e.carry ? `Running for the gate with ${e.carry} shard${e.carry > 1 ? 's' : ''}` : 'Leaving empty-handed';
+  const doing = e.cast ? `Winding up ${e.def.move.name}…` : e.lostT > 0 ? 'Lost: walking the wrong way' : e.warded ? 'Waiting at the Holy Ward' : e.dir > 0 ? 'Heading for the core' : e.carry ? `Running for the gate with ${e.carry} shard${e.carry > 1 ? 's' : ''}` : 'Leaving empty-handed';
   const chips = [];
   if (e.holdT > 0) chips.push(`<i class="st ${e.holdKind}">${{ freeze: 'Frozen', stun: 'Stunned', root: 'Rooted' }[e.holdKind] || 'Held'}</i>`);
   if (e.slowT > 0) chips.push(`<i class="st slow">Slowed ${Math.round(e.slowAmt * 100)}%</i>`);
@@ -6735,6 +8343,7 @@ function renderCardLive() {
   if (e.enraged) chips.push('<i class="st enr">Enraged</i>');
   if (e.interrupted) chips.push('<i class="st dis">Disrupted</i>');
   if (e.healT > 0) chips.push('<i class="st heal">Healing</i>');
+  if (e.lostT > 0) chips.push('<i class="st lost">Lost</i>');
   box.innerHTML = `<div class="rc-hp"><div class="rc-bar"><i style="width:${k.toFixed(1)}%;background:hsl(${Math.round(k * 1.2)},85%,55%)"></i>${e.maxShield ? `<s style="width:${(Math.max(0, e.shield / e.maxShield) * 100).toFixed(1)}%"></s>` : ''}</div><span>${fmtN(Math.max(0, Math.ceil(e.hp)))} / ${fmtN(e.maxHp)}${e.shield > 0 ? ` · shield ${fmtN(Math.ceil(e.shield))}` : ''}</span></div>
     <div class="rc-doing">${doing}${e.carry && e.dir > 0 ? ` · holding ${e.carry}` : ''}</div>${chips.length ? `<div class="rc-chips">${chips.join('')}</div>` : ''}`;
 }
@@ -7170,17 +8779,20 @@ function startRun(key) {
   setMode(key);
   resetGame();
   state.phase = 'ready';
+  const H = spawnHero(CONTENT.heroes[Save.data.settings.hero] ? Save.data.settings.hero : HERO_KEYS[0]);
   if (!map.def.test) { Save.data.stats.runs++; Save.write(); }
   updateHud(true);
   updateAbilityUi(true);
+  updateHeroUi(true);
   fitCamera();
-  toast(map.def.test ? 'Test range: every tower and raider, 50 shards, 3000 coins' : 'Tap a glowing pad to build a tower', '', 2600);
+  toast(map.def.test ? `Test range: every tower and raider, 50 shards, 3000 coins · ${H.def.short} is on the road` : `Build on a glowing pad · tap ${H.def.short}, then the board, to move`, '', 3000);
 }
 function toTitle() {
   resetGame();
   state.phase = 'title';
   updateHud(true);
   updateAbilityUi(true);
+  updateHeroUi(true);
   showTitle();
 }
 
@@ -7188,13 +8800,14 @@ function showTitle() {
   const s = Save.data.stats;
   overlay.innerHTML = `
     <div class="card glass">
-      <div class="eyebrow">Phase 4 · Raiders, bosses and core shards</div>
+      <div class="eyebrow">Phase 5 · Heroes</div>
       <h1>Arcane &amp; Starlight Defense</h1>
       <p class="intro">Raiders pour out of the rift gate to steal shards from the energy core. Stop them before they carry the shards back out.</p>
       <ul>
         <li><b>Build:</b> tap a glowing pad, then pick a tower from the ring. Tap a tower to upgrade it; tier 3 unlocks an ability.</li>
         <li><b>Shards:</b> a raider at the core grabs shards and runs for the gate. Kill it and the shards float home. Lose every shard and the core falls.</li>
         <li><b>Waves:</b> Start sends wave 1, then a 20 s countdown runs between waves. <b>Call</b> sends the next one early for bonus coins.</li>
+        <li><b>Heroes:</b> pick one before each map. Tap your hero, then the board, to move it. It levels up from kills; its abilities sit bottom left.</li>
         <li><b>Raiders:</b> tap any raider, or a chip in the next-wave strip, to see its health, armor and resistances.</li>
       </ul>
       <div class="actions">
@@ -7203,12 +8816,12 @@ function showTitle() {
         <button class="btn primary" id="play-btn">Play</button>
       </div>
       <div class="foot"><b>Play</b>: World 1, 6 waves, the Troll King at the end. <b>Test mode</b>: all 12 towers, 50 shards, 3000 coins, and 12 waves with every raider and boss.<br>
-      <span class="keys">${s.runs ? `Runs ${s.runs} · Wins ${s.wins} · ` : ''}Keys: 1–9, 0, −, = build on the pad · Q ability · T target · U upgrade · Enter start/call · Space pause · F speed</span></div>
+      <span class="keys">${s.runs ? `Runs ${s.runs} · Wins ${s.wins} · ` : ''}Keys: 1–9, 0, −, = build on the pad · Q tower ability · H hero · E, R hero abilities · T target · U upgrade · Enter start/call · Space pause · F speed</span></div>
     </div>`;
   overlay.hidden = false;
   $('title-settings').onclick = () => showSettings('title');
-  $('play-btn').onclick = () => startRun('trainingGrove');
-  $('test-btn').onclick = () => startRun('testRange');
+  $('play-btn').onclick = () => showPicker('trainingGrove');
+  $('test-btn').onclick = () => showPicker('testRange');
 }
 
 function showPause() {
@@ -7230,7 +8843,7 @@ function showPause() {
       </div>
       <div class="foot pause-hint">While paused you can still build, upgrade, sell, change targeting and aim abilities.</div>
       </div>
-      ${test ? `<div class="test-tools"><div class="ti-label sp-label">Test tools</div><div class="actions"><button class="btn" id="coins-btn">+1000 coins</button><button class="btn" id="skip-btn">Skip wave</button></div>${spawnRow()}</div>` : ''}
+      ${test ? `<div class="test-tools"><div class="ti-label sp-label">Test tools</div><div class="actions"><button class="btn" id="coins-btn">+1000 coins</button><button class="btn" id="skip-btn">Skip wave</button></div>${spawnRow()}${heroTestRow()}</div>` : ''}
     </div>`;
   overlay.hidden = false;
   $('resume-btn').onclick = () => { closeMenu(); state.paused = false; updatePauseUi(); };
@@ -7247,6 +8860,7 @@ function showPause() {
       b.classList.remove('sent'); void b.offsetWidth; b.classList.add('sent');
       $('sp-sent').textContent = spawnSentText();
     }));
+    bindHeroTestRow(showPause);
   }
 }
 /* Test range: send any raider or boss from the gate (they come out when you resume) */
@@ -7278,7 +8892,8 @@ function showEnd(won) {
   const text = won
     ? `You cleared ${map.def.waves.length > 1 ? 'every wave' : 'the wave'} with ${left} of ${max} shards safe.${s.lost === 0 ? ' Not one shard left the board.' : ''}`
     : 'Every shard was carried out through the gate. Kill carriers on their way back: the shards they drop float home.';
-  const story = [s.stolen ? `${s.stolen} stolen` : '', s.recovered ? `${s.recovered} recovered` : '', s.lost ? `${s.lost} lost` : ''].filter(Boolean).join(' · ') || 'No raider ever reached the core';
+  const story = [s.stolen ? `${s.stolen} stolen` : '', s.recovered ? `${s.recovered} recovered` : '', s.restored ? `${s.restored} restored` : '', s.lost ? `${s.lost} lost` : ''].filter(Boolean).join(' · ') || 'No raider ever reached the core';
+  const Hx = state.hero;
   overlay.innerHTML = `
     <div class="card glass ${won ? 'win' : 'lose'}">
       <div class="eyebrow">${won ? 'Victory' : 'Defeat'}${test ? ' · Test range' : ''}</div>
@@ -7290,6 +8905,7 @@ function showEnd(won) {
         <div class="stat"><b>${s.earned}</b><span>Coins won</span></div>
       </div>
       <p>Shards: ${story}${s.combos ? ` · ${s.combos} combo${s.combos > 1 ? 's' : ''}` : ''}${s.interest ? ` · ${s.interest} coins of interest` : ''}</p>
+      ${Hx ? `<p>${Hx.def.short}: level ${Hx.level} · ${fmtN(Math.round(Hx.dealt))} damage · ${Hx.kills} kill${Hx.kills === 1 ? '' : 's'}</p>` : ''}
       <div class="actions"><button class="btn" id="menu-btn">Menu</button><button class="btn primary" id="again-btn">Play again</button></div>
       <div class="foot">${test ? 'Test runs are not counted in your stats.' : `Best: ${Save.data.stats.bestShards || 0} shards · Wins ${Save.data.stats.wins} of ${Save.data.stats.runs} runs`}</div>
     </div>`;
@@ -7393,6 +9009,7 @@ function frame(now) {
   updateHelpers(dt, realTime);
   updateHud();
   updateAbilityUi();
+  updateHeroUi();
   updateRaiderUi(dt);
   if (selected && (infoRefresh -= dt) <= 0) { infoRefresh = 0.4; const k = selected.kills; if (k !== selected._shownKills) { selected._shownKills = k; renderInfo(); } }
 
@@ -7415,6 +9032,7 @@ function frame(now) {
 
 function drawWorld(dt, vdt, alpha) {
   const t = realTime;
+  drawHero(dt, vdt, alpha, t);
   // Raiders: smooth movement, their own animation, status tints and effects
   for (const e of state.enemies) {
     const u = e.mesh.userData;
@@ -7436,6 +9054,7 @@ function drawWorld(dt, vdt, alpha) {
     else if (e.slowT > 0) { r += 0.05; g += 0.18; b += 0.45 * e.slowAmt * 2; }
     if (e.burnT > 0) { const k = 0.25 + Math.sin(t * 18 + e.id) * 0.12; r += k * 1.4; g += k * 0.5; }
     if (e.vulnT > 0) { r += 0.1; b += 0.15; }
+    if (e.lostT > 0) { const k = 0.2 + Math.sin(t * 7 + e.id) * 0.08; r += k; b += k * 1.8; }
     if (e.exposedT > 0) g += 0.14 + Math.sin(t * 10 + e.id) * 0.06;
     if (e.interrupted) { const k = Math.sin(t * 16) > 0 ? 0.22 : 0.05; g += k; b += k * 0.9; }
     if (e.healT > 0) g += 0.25 + Math.sin(t * 9) * 0.1;
@@ -7568,7 +9187,7 @@ function drawWorld(dt, vdt, alpha) {
       tw.buffRing.rotation.z -= dt * 0.7;
       tw.buffRing.material.opacity = 0.45 + Math.sin(t * 2.5 + tw.id) * 0.15;
       // Battle Hymn turns the ring gold, Starsight cyan
-      tw.buffRing.material.color.set(tw.buff.boost === 'hymn' ? 0xffcf5a : tw.buff.boost === 'sight' ? 0x58e6ff : 0xffffff);
+      tw.buffRing.material.color.set(tw.buff.boost === 'hymn' ? 0xffcf5a : tw.buff.boost === 'sight' ? 0x58e6ff : tw.buff.boost === 'rally' ? 0x5aa8ff : tw.buff.boost === 'kindle' ? 0xff8a3a : 0xffffff);
       if (tw.buff.boost) { tw.buffRing.rotation.z -= dt * 2.5; tw.buffRing.material.opacity += 0.3; }
     } else if (tw.buffRing) tw.buffRing.visible = false;
     // Laser beams
@@ -7651,6 +9270,7 @@ function drawWorld(dt, vdt, alpha) {
     p.y = s.pop < 1 ? THREE.MathUtils.lerp(s.from, hover, s.pop) + Math.sin(s.pop * Math.PI) * 0.45 : hover;
     s.mesh.rotation.y += dt * 3;
     if (vdt > 0 && Math.random() < vdt * 14 * Q.fx) Particles.trail(p, 0x7ff0ff, 0.3);
+    shardGuardFx(s, t);
   }
   // Sold towers scan out top-down
   for (let i = fx.vanishing.length - 1; i >= 0; i--) {
@@ -7777,6 +9397,38 @@ window.ASD = {
   worldToScreen(v) { const p = v.clone().project(camera); return { x: (p.x * 0.5 + 0.5) * innerWidth, y: (-p.y * 0.5 + 0.5) * innerHeight }; },
   tileToScreen(c, r) { const v = map.toWorld(c, r, TILE_H).project(camera); return { x: (v.x * 0.5 + 0.5) * innerWidth, y: (-v.y * 0.5 + 0.5) * innerHeight }; },
 };
+window.ASD.heroPreview = (key, x, y, z, yaw = 0) => {
+  const h = HERO_MODELS[key]();
+  h.position.set(x, y, z); h.rotation.y = yaw; scene.add(h);
+  const a = { mode: {}, update: (dt, t) => { if (!h.parent) return false; h.userData.animate(h, t, dt, a.mode); return true; } };
+  FxAnims.add(a); h.userData.anim = a;
+  return h;
+};
+window.ASD.toWorld = (c, r, y) => map.toWorld(c, r, y);
+window.ASD.H = { TILE_H, PATH_H };
+window.ASD.scene = scene;
+window.ASD.hero = () => state.hero;
+window.ASD.spawnHero = spawnHero;
+window.ASD.removeHero = () => { removeHero(); updateHeroUi(true); };
+window.ASD.heroMoveTo = (x, z) => heroMoveTo(new THREE.Vector3(x, 0, z));
+window.ASD.heroCast = heroCast;
+window.ASD.useHeroAbility = useHeroAbility;
+window.ASD.heroSpot = heroSpot;
+window.ASD.heroGainXp = (n) => state.hero && heroGainXp(state.hero, n);
+window.ASD.toggleHeroMove = toggleHeroMove;
+window.ASD.showPicker = showPicker;
+window.ASD.buildCost = buildCost;
+window.ASD.upgradeCost = upgradeCost;
+window.ASD.stunHero = stunHero;
+window.ASD.pickHero = pickHero;
+window.ASD.samplePath = (d, out) => samplePath(map, d, out);
+window.ASD.groundY = groundY;
+window.ASD.waveCleared = waveCleared;
+window.ASD.towerAt = towerAt;
+window.ASD.THREE = THREE;
+window.ASD.screenOf = (x, y, z) => toScreen(new THREE.Vector3(x, y, z), {});
+window.ASD.aiming = () => aiming;
+
 </script>
 <script>
   // If the 3D engine can't load (no internet, blocked CDN), say so instead of showing a blank page.

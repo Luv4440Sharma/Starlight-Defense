@@ -4,7 +4,35 @@ A fantasy-and-sci-fi tower defense game that runs in a single web page. Built ph
 
 **Play:** https://luv4440sharma.github.io/Starlight-Defense/
 
-## Current build: Phase 4 (raiders, bosses and core shards)
+## Current build: Phase 5 (heroes)
+
+### Heroes
+Pick one hero before each map (the picker comes after Play or Test; your last pick is remembered). The hero walks where you send it, attacks raiders in range on its own, and has two abilities plus a passive. Raiders are thieves and never fight back, so heroes have no health; the Troll King's Stomp still stuns a hero within 2.5 tiles for 3 s.
+
+| Hero | Attack | Ability 1 | Ability 2 (from level 2) | Passive |
+| --- | --- | --- | --- | --- |
+| **Lyra Emberhand** (fire mage, ranged) | Firebolt: 22 Magic every 1 s, range 3, small splash, hits flying | **Fireball** (tap a spot): 140 Magic in a 1.2-tile blast, then a 3 s burn · 20 s | **Ember Rain** (tap a spot): burns everything in a 2.2-tile circle for 5 s · 40 s | **Kindling:** towers within 2 tiles fire 10% faster |
+| **Brother Aldric** (holy warrior, close range) | Hammer: 40 Magic every 1.3 s around his target, +50% on undead, holds raiders | **Holy Ward:** a dome over the core for 10 s; raiders can't take shards and wait outside · 60 s | **Smite** (tap any raider): 300 Magic anywhere on the map · 35 s | **Restoration:** after each cleared wave the core regrows 1 lost shard |
+| **Commander Vex** (tactician, long range) | Rail rifle: 34 Pierce every 1.2 s, range 4, ignores armor, hits flying | **Sky Lance** (tap a spot): after 1.5 s, 220 Blast in a 1.5-tile circle · 35 s | **Rally Call:** towers within 2.5 tiles fire 50% faster for 8 s · 45 s | **Requisition:** towers and upgrades cost 10% less |
+| **Nova-7** (android, close range, fastest) | Twin blades: two 12 Energy hits every 0.6 s, holds raiders | **Cloak:** raiders within 2.5 tiles walk back the way they came for 4 s (bosses ignore it) · 30 s | **Static Burst** (tap a spot): stuns a 1.8-tile circle for 2 s (bosses 1 s) · 25 s | **Scavenger:** 1 extra coin per kill |
+
+- **Moving:** tap the hero (or its button), then tap the board. It walks at 2.2 tiles a second (Nova-7 at 3), on the road or any open tile; a tap on a pad sends it to the road beside it. It doesn't attack while walking.
+- **Holding:** Aldric and Nova-7 hold the raider they're hitting in place, up to 2 s per raider. Bosses can't be held.
+- **Levels (fresh every map):** each kill gives XP equal to its coins, double when the hero lands it. Levels 2 to 5 need 40, 120, 240 and 400 XP. Every level adds 15% to attack and ability damage; level 2 unlocks the second ability, levels 3 and 4 upgrade one ability each, and level 5 doubles the passive.
+
+| Hero | Level 3 | Level 4 | Level 5 |
+| --- | --- | --- | --- |
+| Lyra | Fireball 1.6 tiles, leaves burning ground | Ember Rain lasts 8 s | Kindling 20% |
+| Aldric | Holy Ward lasts 15 s | Smite jumps to 2 more raiders | Restores 2 shards a wave |
+| Vex | A second Sky Lance lands 1 s later | Rally Call lasts 12 s | 15% off |
+| Nova-7 | Cloak lasts 6 s over 3 tiles | Stunned raiders are also Exposed for 4 s | 2 extra coins per kill |
+
+- **Calling a wave early** also takes the seconds left off the hero's cooldowns.
+- **Shard guard:** shards a raider drops can't be grabbed while the hero stands within 1.5 tiles, and they float home twice as fast (they glow in the hero's colour).
+- **On screen:** bottom left, the hero's face in a ring that fills with XP, its level, and its two ability buttons (the second shows "L2" until it unlocks). Tower abilities sit to the right of them. Levelling up shows a golden burst and what got better.
+- **Test tools:** the Test menu has a Hero row to switch hero on the spot, set its level from 1 to 5, and refill its cooldowns.
+
+## Phase 4 (raiders, bosses and core shards)
 
 ### Core shards (replace lives)
 - The energy core holds **20 shards** in Play and **50** in Test mode. They orbit the crystal, and the crystal dims as they go.
@@ -44,7 +72,7 @@ Every boss carries 3 shards and has three **marks** at 75%, 50% and 25% health. 
 - On short phone screens the card gets a close button in its corner, and the next-wave strip slides left so a side panel never covers it.
 
 ### Modes
-- **Play:** Training Grove, 6 waves of Goblins and Skeletons with the **Troll King** at the end. World 1 towers only (Arcane Archer, Fire Brazier, Frost Obelisk).
+- **Play:** Training Grove, 6 waves of Goblins and Skeletons with the **Troll King** at the end. World 1 towers only (Arcane Archer, Fire Brazier, Frost Obelisk). All four heroes can be picked until world unlocks arrive in Phase 6.
 - **Test mode:** all 12 towers on 20 pads, 3000 coins, 50 shards, and 12 waves that tour every raider and all four bosses. Ordinary raiders get 10% more health each wave. The menu has **Test tools**: +1000 coins, Skip wave, and **Send from the gate**, which sends any raider or boss (they come out when you resume).
 
 ### From earlier phases
@@ -77,12 +105,13 @@ Towers stunned by the Troll King's stomp show "zz", and their abilities wait unt
 
 - `index.html` is the whole game. Three.js (and its glow add-ons) loads from the jsDelivr CDN, and fonts from Google Fonts, so it needs internet.
 - Towers, abilities, combos, rules, raiders, bosses, maps, pads and waves live in the `CONTENT` block at the top of the script. New content is added there without changing the engine.
-- Every raider and boss is modelled in code (no image or model files): each has its own walk or hover animation, boss wind-ups, and its own death (bones scatter, wraiths fade to wisps, drones spark and drop, mechs explode, swarmlings splat).
+- Every hero, raider and boss is modelled in code (no model files): each has its own walk or hover animation and its own attacks, casts or death. The hero pictures in the picker are renders of those same models, stored in the page.
+- Heroes, their abilities and their level-ups are data in `CONTENT.heroes`.
 - The simulation runs at a fixed 60 steps per second, separate from drawing, so it plays the same at any frame rate.
 - Add `?fps` to the link to show a frame counter.
 
 ## Controls
 
-**Touch or mouse:** tap a pad to build, tap a tower for its panel, tap a raider or a next-wave chip for its card, tap empty ground to close.
+**Touch or mouse:** tap a pad to build, tap a tower for its panel, tap a raider or a next-wave chip for its card, tap your hero then the board to move it, tap empty ground to close.
 
-**Keyboard:** `1`-`9`, `0`, `-`, `=` build on the open (or hovered) pad · `Q` use the selected tower's ability · `T` change target · `U` upgrade to tier 3 · `Enter` or `C` start or call the wave · `Space` pause · `F` speed · `S` sell selected · `Esc` cancel or close the card · right-click cancels too
+**Keyboard:** `1`-`9`, `0`, `-`, `=` build on the open (or hovered) pad · `Q` use the selected tower's ability · `H` select the hero · `E`, `R` hero abilities · `T` change target · `U` upgrade to tier 3 · `Enter` or `C` start or call the wave · `Space` pause · `F` speed · `S` sell selected · `Esc` cancel or close the card · right-click cancels too · in the hero picker `1`-`4` pick and `Enter` starts
