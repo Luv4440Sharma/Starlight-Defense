@@ -878,6 +878,7 @@
   .rm-row > span { width: 70px; flex: none; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; }
   .rm-row .seg { display: flex; gap: 5px; flex-wrap: wrap; }
   .rm-row .seg .btn { height: 32px; padding: 0 10px; min-width: 0; flex: none; }
+  .rm-row .seg .btn:disabled { opacity: 0.3; cursor: default; }
   .rm-row .seg .btn.sel { border-color: var(--cyan); color: #fff; background: rgba(88, 230, 255, 0.16); }
   .rm-muts { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 5px; flex: 1; }
   .mut { text-align: left; padding: 6px 8px; border: 1px solid rgba(255, 140, 90, 0.25); background: rgba(255, 120, 80, 0.05); color: var(--text); font: inherit; cursor: pointer; }
@@ -11908,7 +11909,7 @@ function showRandom() {
         <div class="scr-head"><div style="flex:1;min-width:0"><span class="eyebrow">Random map</span><h2>${def.name}</h2></div><button class="btn" id="rm-back">Back</button></div>
         <div class="rm-body">
           <div class="rm-opts">
-            <div class="rm-row"><span>World</span>${seg('theme', o.theme, CONTENT.worlds.map((w) => [w.n, w.name.split(' ').pop(), !open.includes(w.n)]))}</div>
+            <div class="rm-row"><span>World</span>${seg('theme', o.theme, CONTENT.worlds.map((w) => [w.n, ['Forest', 'Citadel', 'Starport', 'Hive'][w.n - 1], !open.includes(w.n)]))}</div>
             <div class="rm-row"><span>Size</span>${seg('size', o.size, Object.entries(CONTENT.random.sizes).map(([k, z]) => [k, z.name]))}</div>
             <div class="rm-row"><span>Gates</span>${seg('gates', o.gates, [[1, '1'], [2, '2'], [3, '3']])}</div>
             <div class="rm-row"><span>Mode</span>${seg('mode', o.mode, [['random', `${CONTENT.random.waves} waves`], ['endless', 'Endless']])}</div>
@@ -11917,10 +11918,10 @@ function showRandom() {
           <div class="rm-side">
             ${randomSvg(def)}
             <div class="rm-facts"><span>Seed <b>${o.seed}</b></span><span>Pads <b>${def.pads.length}</b></span><span>Coins <b>${Math.round((def.startCoins + perkVOut('coins')) * mut.coins)}</b></span><span>Shards <b>${Math.max(1, def.startShards + perkVOut('shards') + mut.shards)}</b></span><span>Threat <b class="${mut.threat > 0 ? 'hot' : ''}">${mut.threat > 0 ? '+' : ''}${mut.threat}</b></span></div>
-            <div class="rm-rec">${def.paths.length > 1 ? 'Orange gates open on the wave shown. ' : ''}${rec.best ? `Endless best: <b>${rec.best} waves</b>${rec.bestThreat ? ` (threat ${rec.bestThreat > 0 ? '+' : ''}${rec.bestThreat})` : ''}. ` : ''}${rec.played ? `Random maps won: <b>${rec.wins}</b> of ${rec.played}.` : 'Every seed makes a different map.'}</div>
+            <div class="rm-rec">${def.paths.length > 1 ? 'Orange gates open on the wave shown. ' : ''}${rec.best ? `Endless best: <b>${rec.best} waves</b>${rec.bestThreat ? ` (threat ${rec.bestThreat > 0 ? '+' : ''}${rec.bestThreat})` : ''}. ` : ''}${rec.played ? `Random maps won: <b>${rec.wins}</b> of ${rec.played}.` : 'Every seed makes a different map.'} ${o.mode === 'endless' ? `Waves keep coming and keep getting tougher, with a boss every ${CONTENT.random.endlessBossEvery}.` : `The World ${o.theme} boss comes on wave ${CONTENT.random.waves}.`}</div>
           </div>
         </div>
-        <div class="scr-foot"><button class="btn" id="rm-roll">New map</button><span class="hint">${o.mode === 'endless' ? `Waves keep coming and keep getting tougher, with a boss every ${CONTENT.random.endlessBossEvery}. How long can you hold?` : `The World ${o.theme} boss comes on wave ${CONTENT.random.waves}.`}</span><button class="btn primary" id="rm-go">Prepare</button></div>
+        <div class="scr-foot"><button class="btn" id="rm-roll">New map</button><button class="btn primary" id="rm-go">Prepare</button></div>
       </div>`;
     overlay.hidden = false;
     overlay.querySelectorAll('[data-o]').forEach((b) => (b.onclick = () => {
@@ -12073,6 +12074,10 @@ window.ASD.run = run;
 window.ASD.Prog = Prog;
 window.ASD.Sound = Sound;
 window.ASD.Music = Music;
+window.ASD.genRandomMap = genRandomMap;
+window.ASD.mergeMut = mergeMut;
+window.ASD.Tutorial = Tutorial;
+window.ASD.HitStop = HitStop;
 
 </script>
 <script>
