@@ -832,6 +832,83 @@
   .lo-btn.proto small { color: #ff9ee5; }
   .lo-btn.locked { opacity: 0.4; filter: grayscale(1); cursor: default; }
   .lo-note { font-size: 12.5px; color: var(--muted); margin-top: 6px; flex: none; }
+  /* Codex */
+  .codex .cx-tabs { display: flex; gap: 6px; margin: 10px 0 8px; flex: none; }
+  .codex .cx-tabs .btn { height: 32px; padding: 0 12px; flex: none; }
+  .codex .cx-tabs .btn small { opacity: 0.6; margin-left: 4px; font-size: 11px; }
+  .codex .cx-tabs .btn.sel { border-color: var(--cyan); color: #fff; background: rgba(88, 230, 255, 0.14); }
+  .cx-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 12px; }
+  .cx-grid { overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 7px; align-content: start; padding-right: 4px; }
+  .cx-tile { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px 7px; border: 1px solid color-mix(in srgb, var(--tc) 30%, transparent); background: linear-gradient(180deg, color-mix(in srgb, var(--tc) 10%, transparent), rgba(6, 12, 22, 0.6)); color: var(--text); font: inherit; cursor: pointer; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
+  .cx-tile b { font-size: 12.5px; line-height: 1.1; text-align: center; }
+  .cx-tile .cx-ti { width: 44px; height: 44px; display: grid; place-items: center; }
+  .cx-tile .cx-ti svg, .cx-tile .cx-ti img { width: 44px; height: 44px; object-fit: cover; border-radius: 6px; }
+  .cx-tile.on { border-color: var(--tc); box-shadow: 0 0 12px color-mix(in srgb, var(--tc) 45%, transparent), inset 0 0 14px color-mix(in srgb, var(--tc) 20%, transparent); }
+  .cx-tile.locked { filter: grayscale(1); opacity: 0.55; }
+  .cx-q { font: 800 26px var(--font-display); color: #5f7590; }
+  .cx-detail { overflow-y: auto; border: 1px solid var(--line-soft); background: rgba(6, 12, 22, 0.55); padding: 12px 14px; }
+  .cx-head { display: flex; gap: 12px; align-items: center; margin-bottom: 8px; }
+  .cx-head h3 { margin: 0; font-family: var(--font-display); font-size: 17px; color: var(--ec, #fff); }
+  .cx-ic { width: 52px; height: 52px; flex: none; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--ec, #58e6ff) 40%, transparent); background: color-mix(in srgb, var(--ec, #58e6ff) 10%, transparent); }
+  .cx-ic svg { width: 40px; height: 40px; }
+  .cx-detail .ti-stats { margin: 8px 0; }
+  .cx-brs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .cx-br { border-left: 3px solid var(--bc); padding: 6px 8px; background: color-mix(in srgb, var(--bc) 7%, transparent); font-size: 13px; }
+  .cx-br b { color: var(--bc); font-size: 13.5px; }
+  .cx-br ol { list-style: none; margin: 4px 0; padding: 0; }
+  .cx-br li { margin: 2px 0; color: #c9dbea; }
+  .cx-br i { font-style: normal; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; margin-right: 4px; }
+  .cx-br p { margin: 4px 0 0; color: #e6f6ff; }
+  .cx-br em { color: var(--muted); font-style: normal; font-size: 11.5px; }
+  .cx-locked { height: 100%; display: grid; place-content: center; text-align: center; gap: 6px; color: var(--muted); }
+  .cx-locked .cx-q { font-size: 54px; }
+  .cx-locked b { color: var(--text); font-size: 16px; }
+  .cx-hero.pk-card { margin: 0; }
+  @media (max-height: 460px) {
+    .codex .cx-tabs { margin: 6px 0 6px; }
+    .cx-grid { grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 5px; }
+    .cx-tile { padding: 5px 3px; } .cx-tile .cx-ti, .cx-tile .cx-ti svg, .cx-tile .cx-ti img { width: 34px; height: 34px; }
+    .cx-brs { grid-template-columns: 1fr; }
+  }
+  /* Random map screen */
+  .rm-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 14px; margin-top: 10px; }
+  .rm-opts { overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 4px; }
+  .rm-row { display: flex; align-items: center; gap: 10px; }
+  .rm-row.top { align-items: flex-start; }
+  .rm-row > span { width: 70px; flex: none; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; }
+  .rm-row .seg { display: flex; gap: 5px; flex-wrap: wrap; }
+  .rm-row .seg .btn { height: 32px; padding: 0 10px; min-width: 0; flex: none; }
+  .rm-row .seg .btn.sel { border-color: var(--cyan); color: #fff; background: rgba(88, 230, 255, 0.16); }
+  .rm-muts { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 5px; flex: 1; }
+  .mut { text-align: left; padding: 6px 8px; border: 1px solid rgba(255, 140, 90, 0.25); background: rgba(255, 120, 80, 0.05); color: var(--text); font: inherit; cursor: pointer; }
+  .mut b { display: block; font-size: 13px; color: #ffb38a; }
+  .mut small { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.2; }
+  .mut.easy { border-color: rgba(93, 255, 176, 0.25); background: rgba(93, 255, 176, 0.04); } .mut.easy b { color: #8dffc4; }
+  .mut.on { border-color: #ff9a6a; background: rgba(255, 120, 80, 0.18); box-shadow: inset 0 0 12px rgba(255, 120, 80, 0.25); }
+  .mut.easy.on { border-color: var(--green); background: rgba(93, 255, 176, 0.15); }
+  .rm-side { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+  .rm-svg { width: 100%; flex: 1; min-height: 0; max-height: 300px; }
+  .rm-facts { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); }
+  .rm-facts b { color: var(--text); font-family: var(--font-display); font-size: 13px; } .rm-facts b.hot { color: #ff9a6a; }
+  .rm-rec { font-size: 12.5px; color: var(--muted); } .rm-rec b { color: var(--gold); }
+  @media (max-height: 460px) {
+    .rm-body { margin-top: 6px; gap: 10px; } .rm-opts { gap: 5px; }
+    .rm-row .seg .btn { height: 28px; padding: 0 8px; font-size: 12.5px; }
+    .mut { padding: 4px 6px; } .mut small { display: none; }
+    .rm-muts { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+  }
+  /* Tutorial coach */
+  #coach { position: fixed; z-index: 60; left: 50%; top: calc(56px + var(--safe-t)); transform: translateX(-50%); width: min(440px, calc(100vw - 24px)); padding: 10px 14px 10px; border: 1px solid rgba(255, 207, 90, 0.45); box-shadow: 0 0 22px rgba(255, 207, 90, 0.2); pointer-events: auto; }
+  #coach.in { animation: slimIn 0.3s ease-out; }
+  #coach p { margin: 4px 0 0; font-size: 15px; line-height: 1.3; }
+  #coach p b { color: var(--gold); }
+  #coach .co-top { display: flex; align-items: center; justify-content: space-between; }
+  #coach .co-n { font: 700 10.5px var(--font-display); letter-spacing: 1.5px; color: var(--gold); text-transform: uppercase; }
+  #coach .co-skip { background: none; border: 0; color: var(--muted); font: inherit; font-size: 12.5px; cursor: pointer; padding: 2px 0 2px 10px; text-decoration: underline; }
+  #coach .co-act { display: flex; justify-content: flex-end; margin-top: 6px; } #coach .co-act .btn { height: 32px; padding: 0 16px; }
+  #coach-ring { position: fixed; left: 0; top: 0; z-index: 55; pointer-events: none; border: 3px solid var(--gold); border-radius: 50%; box-shadow: 0 0 18px rgba(255, 207, 90, 0.8), inset 0 0 12px rgba(255, 207, 90, 0.45); animation: coachPulse 1.1s ease-in-out infinite; transition: transform 0.15s linear; }
+  @keyframes coachPulse { 50% { border-color: #fff4c8; box-shadow: 0 0 28px rgba(255, 207, 90, 1), inset 0 0 18px rgba(255, 207, 90, 0.6); } }
+  @media (max-height: 460px) { #coach { top: calc(48px + var(--safe-t)); padding: 7px 12px; width: min(400px, calc(100vw - 24px)); } #coach p { font-size: 13.5px; } }
   .scr-foot { flex: none; display: flex; gap: 10px; margin-top: 10px; align-items: center; }
   .scr-foot .btn { height: 42px; flex: none; padding: 0 18px; }
   .scr-foot .btn.primary { flex: 1; max-width: 340px; margin-left: auto; }
@@ -1983,7 +2060,7 @@ const Save = {
     settings: { speed: 1, quality: 'high', shake: true, numbers: true, music: 0.6, sfx: 0.8, muted: false },
     stats: { runs: 0, wins: 0, bestShards: 0 },
     /* Campaign progress. maps[key] = { stars, won, best, plays, wins, overclock, purist, time } */
-    progress: { maps: {}, perks: {}, loadout: null, seen: {} },
+    progress: { maps: {}, perks: {}, loadout: null, seen: {}, random: null, tutorial: false },
   },
   load() {
     try {
@@ -1993,7 +2070,7 @@ const Save = {
       this.data.settings = { ...this.data.settings, ...(d.settings || {}) };
       this.data.stats = { ...this.data.stats, ...(d.stats || {}) };
       const p = d.progress || {};
-      this.data.progress = { maps: p.maps || {}, perks: p.perks || {}, loadout: Array.isArray(p.loadout) ? p.loadout : null, seen: p.seen || {} };
+      this.data.progress = { maps: p.maps || {}, perks: p.perks || {}, loadout: Array.isArray(p.loadout) ? p.loadout : null, seen: p.seen || {}, random: p.random || null, tutorial: !!p.tutorial };
     } catch (e) { /* storage unavailable: play on without saving */ }
   },
   write() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(this.data)); } catch (e) { /* ignore */ } },
@@ -5778,6 +5855,7 @@ function spawnEnemy(key, hpMult = 1, wave = 0, o = {}) {
   mesh.position.copy(e.pos);
   mesh.rotation.y = e.yaw;
   state.enemies.push(e);
+  if (!map.def.test && !Save.data.progress.seen[key]) { Save.data.progress.seen[key] = 1; Save.write(); }
   if (o.rise) {
     const c = o.riseColor || 0xc77dff;
     Particles.burst(tmpV.copy(e.pos).setY(0.15), { count: 12, color: c, speed: 1.2, up: 1.6, lifeTime: 0.6, gravity: 2 });
@@ -9417,7 +9495,7 @@ function hudPop(id, text) {
 
 function updateHud(force) {
   const waves = map.def.waves.length;
-  const h = { shards: state.shards, out: shardsOut(), coins: state.coins, wave: `${state.waveIndex}/${waves}`, speed: state.speed };
+  const h = { shards: state.shards, out: shardsOut(), coins: state.coins, wave: run.mode === 'endless' ? `${state.waveIndex}` : `${state.waveIndex}/${waves}`, speed: state.speed };
   if (force || h.shards !== lastHud.shards) $('shards').textContent = h.shards;
   if (force || h.out !== lastHud.out) { const o = $('shards-out'); o.hidden = h.out <= 0; o.textContent = `· ${h.out} out`; }
   if (force || h.coins !== lastHud.coins) { $('coins').textContent = h.coins; renderRing(); }
@@ -10024,6 +10102,7 @@ function showSettings(from) {
       <div class="setting"><div><b>Sound</b><small>Also the speaker button, or M.</small></div>${seg('muted', false, [[false, 'On'], [true, 'Off']])}</div>
       <div class="setting"><div><b>Music</b><small>One tune for each world.</small></div><div class="vol"><input type="range" min="0" max="100" step="5" value="${Math.round((st.music ?? 0.6) * 100)}" data-vol="music" aria-label="Music volume"><output>${Math.round((st.music ?? 0.6) * 100)}</output></div></div>
       <div class="setting"><div><b>Effects</b><small>Towers, raiders, the core.</small></div><div class="vol"><input type="range" min="0" max="100" step="5" value="${Math.round((st.sfx ?? 0.8) * 100)}" data-vol="sfx" aria-label="Effects volume"><output>${Math.round((st.sfx ?? 0.8) * 100)}</output></div></div>
+      <div class="setting"><div><b>Tutorial</b><small>Plays the next time you start Training Grove.</small></div><div class="seg"><button class="btn${Save.data.progress.tutorial ? '' : ' sel'}" id="tut-replay">${Save.data.progress.tutorial ? 'Replay' : 'Queued'}</button></div></div>
       <div class="actions"><button class="btn primary" id="settings-back">Done</button></div>
     </div>`;
   overlay.hidden = false;
@@ -10038,6 +10117,7 @@ function showSettings(from) {
       showSettings(settingsFrom);
     };
   });
+  $('tut-replay').onclick = () => { Tutorial.replay(); showSettings(settingsFrom); };
   overlay.querySelectorAll('[data-vol]').forEach((r) => {
     r.oninput = () => {
       Save.data.settings[r.dataset.vol] = r.value / 100;
@@ -10131,7 +10211,7 @@ function setMode(key) {
   const def = CONTENT.maps[key];
   CURRENT_MAP = key;
   if (map.def !== def) {
-    const same = JSON.stringify(def.paths || def.path) === JSON.stringify(map.def.paths || map.def.path) && def.cols === map.cols && def.rows === map.rows && (def.theme || 1) === (map.def.theme || 1);
+    const same = JSON.stringify(def.paths || def.path) === JSON.stringify(map.def.paths || map.def.path) && def.cols === map.cols && def.rows === map.rows && (def.theme || 1) === (map.def.theme || 1) && (def.seed || 3) === (map.def.seed || 3);
     if (same) map.def = def;   // same board, only the rules change
     else { map = buildMapModel(def); buildBoard(); }
   }
@@ -10165,7 +10245,7 @@ function startRun(key, opts = {}) {
   if (run.mode === 'test') toast(`Test range: every tower and raider, 50 shards, 3000 coins${H ? ` · ${H.def.short} is on the road` : ''}`, '', 3000);
   else if (c) toast(`${c.name}: ${c.text}`, '', 3400);
   else toast(H ? `Build on a glowing pad · tap ${H.def.short}, then the board, to move` : 'Build on a glowing pad', '', 3000);
-  if (typeof Tutorial !== 'undefined') Tutorial.onRunStart();
+  Tutorial.onRunStart();
 }
 const restartRun = () => startRun(run.key, run.opts || {});
 function toTitle() {
@@ -10225,8 +10305,8 @@ function showTitle() {
   $('camp-btn').onclick = () => showCampaign(next);
   $('perks-btn').onclick = () => showPerks('title');
   $('test-btn').onclick = () => showPrepare('testRange', { mode: 'test' });
-  $('random-btn').onclick = () => (typeof showRandom === 'function' ? showRandom() : toast('Random maps arrive in Phase 9', 'warn'));
-  $('codex-btn').onclick = () => (typeof showCodex === 'function' ? showCodex('title') : toast('The codex arrives in Phase 9', 'warn'));
+  $('random-btn').onclick = () => showRandom();
+  $('codex-btn').onclick = () => showCodex('title');
 }
 
 /* ---------- Campaign: worlds, maps, modes ---------- */
@@ -10347,6 +10427,89 @@ const perkVOut = (k) => Prog.perk(k);
 const fmtTime = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 /* ---------- Perks: spend stars, take them back any time ---------- */
+/* ---------- Codex: every tower, raider, boss and hero ----------
+   Towers and heroes open with their world; raiders and bosses once you've met them. */
+let codexTab = 'towers', codexSel = null;
+function raiderRows(d) {
+  const rows = [];
+  rows.push(['Health', fmtN(d.health) + (d.shield ? ` + ${fmtN(d.shield)} shield` : '')]);
+  rows.push(['Speed', `${d.speed} tiles/s`]);
+  rows.push(['Armor', d.armor ? `${d.armor} off each hit` : 'None']);
+  const takes = ['pierce', 'magic', 'energy', 'blast'].filter((k) => d.resist && d.resist[k] != null && d.resist[k] !== 1)
+    .map((k) => `${DAMAGE_TYPES[k]} ${d.resist[k] < 1 ? '−' : '+'}${Math.round(Math.abs(1 - d.resist[k]) * 100)}%`);
+  rows.push(['Takes', takes.length ? takes.join(', ') : 'Full damage']);
+  if (d.dodge) rows.push(['Dodges', `1 in ${Math.round(1 / d.dodge)} non-Magic hits`]);
+  if (d.flying) rows.push(['Flies', 'Air towers only']);
+  rows.push(['Carries', `${d.carry} shard${d.carry > 1 ? 's' : ''}`]);
+  rows.push(['Reward', `${d.reward} coins`]);
+  return rows;
+}
+const codexRowsHtml = (rows) => `<div class="ti-stats">${rows.map(([a, b]) => `<div class="stat-row"><span>${a}</span><span>${b}</span></div>`).join('')}</div>`;
+function codexEntries(tab) {
+  const seen = Save.data.progress.seen || {};
+  const W = Math.max(1, ...Prog.openWorlds().map((w) => w.n));
+  if (tab === 'towers') {
+    const own = new Set([...Prog.towers(), ...Prog.protoTowers()]);
+    return Object.keys(CONTENT.towers).map((k) => ({ k, d: CONTENT.towers[k], open: own.has(k), icon: towerIcons[k] || '', color: CONTENT.towers[k].color,
+      lock: `Opens in World ${Prog.towerWorld(k)}` }));
+  }
+  if (tab === 'heroes') {
+    const own = new Set(Prog.heroes());
+    return HERO_KEYS.map((k) => ({ k, d: CONTENT.heroes[k], open: own.has(k), icon: `<img src="${HERO_FACES[k] || ''}" alt="">`, color: CONTENT.heroes[k].color,
+      lock: `Joins in World ${Prog.heroWorld(k)}` }));
+  }
+  const boss = tab === 'bosses';
+  return Object.keys(CONTENT.enemies).filter((k) => !!CONTENT.enemies[k].boss === boss)
+    .map((k) => { const d = CONTENT.enemies[k]; return { k, d, open: !!seen[k], icon: ENEMY_ICONS[k] || '', color: d.color, lock: d.world <= W ? 'Not met yet' : `Waits in World ${d.world}` }; });
+}
+function codexDetail(tab, e) {
+  const d = e.d;
+  if (!e.open) return `<div class="cx-locked"><span class="cx-q">?</span><b>${tab === 'towers' || tab === 'heroes' ? d.name : '???'}</b><p>${e.lock}</p></div>`;
+  if (tab === 'heroes') return `<div class="pk-card cx-hero" style="--hc:${hex(d.color)}">${heroCardHtml(e.k)}</div>`;
+  if (tab === 'towers') {
+    const t = { def: d, s: towerStats(d, 1, null), buff: noBuff(), tier: 1, key: e.k };
+    const br = Object.entries(d.branches).map(([bk, b]) => `
+      <div class="cx-br" style="--bc:${hex(b.color)}"><b>${bk.toUpperCase()} · ${b.name}</b>
+        <ol><li><i>Tier 2</i> ${b.tiers[0].desc}</li><li><i>Tier 3</i> ${b.tiers[1].desc}</li></ol>
+        ${b.ability ? `<p><i>Ability · ${b.ability.name}</i> ${b.ability.desc}${b.ability.cd ? ` <em>${b.ability.cd} s cooldown</em>` : ''}</p>` : ''}</div>`).join('');
+    return `<div class="cx-head" style="--ec:${hex(d.color)}"><span class="cx-ic">${e.icon}</span><div><h3>${d.name}</h3>
+        <div class="rc-sub">${d.side === 'scifi' ? 'Sci-fi' : 'Fantasy'} · ${d.role} · ${buildCost(d)} coins · key ${d.hotkey}</div></div></div>
+      ${codexRowsHtml(statRows(t))}
+      <div class="cx-brs">${br}</div>`;
+  }
+  const mv = d.move ? `<div class="rc-note boss"><b>${d.move.name}.</b> ${d.blurb}</div>` : `<div class="rc-note">${d.blurb}</div>`;
+  return `<div class="cx-head" style="--ec:${accentOf(d)}"><span class="cx-ic">${e.icon}</span><div><h3>${d.name}</h3>
+      <div class="rc-sub">${d.side === 'scifi' ? 'Sci-fi' : 'Fantasy'} · World ${d.world}${d.boss ? ` · <b class="rc-boss">Boss</b>${d.title ? ` · ${d.title}` : ''}` : ''}</div></div></div>
+    <div class="rc-bds">${raiderBadges(d)}</div>
+    ${codexRowsHtml(raiderRows(d))}${mv}`;
+}
+function showCodex(from) {
+  const tabs = [['towers', 'Towers'], ['raiders', 'Raiders'], ['bosses', 'Bosses'], ['heroes', 'Heroes']];
+  const list = codexEntries(codexTab);
+  if (!codexSel || !list.some((e) => e.k === codexSel)) codexSel = (list.find((e) => e.open) || list[0]).k;
+  const cur = list.find((e) => e.k === codexSel);
+  const all = tabs.reduce((a, [k]) => { const l = codexEntries(k); return [a[0] + l.filter((e) => e.open).length, a[1] + l.length]; }, [0, 0]);
+  overlay.innerHTML = `
+    <div class="card glass screen codex">
+      <div class="scr-head"><div style="flex:1;min-width:0"><span class="eyebrow">Codex · ${all[0]} of ${all[1]} found</span><h2>Field guide</h2></div><button class="btn" id="cx-back">Back</button></div>
+      <div class="cx-tabs" role="tablist">${tabs.map(([k, n]) => { const l = codexEntries(k); return `<button class="btn${k === codexTab ? ' sel' : ''}" role="tab" data-tab="${k}">${n} <small>${l.filter((e) => e.open).length}/${l.length}</small></button>`; }).join('')}</div>
+      <div class="cx-body">
+        <div class="cx-grid">${list.map((e) => `<button class="cx-tile${e.open ? '' : ' locked'}${e.k === codexSel ? ' on' : ''}" data-k="${e.k}" style="--tc:${hex(e.color)}" aria-label="${e.open || codexTab === 'towers' || codexTab === 'heroes' ? e.d.name : 'Unknown'}">
+          <span class="cx-ti">${e.open ? e.icon : '<span class="cx-q">?</span>'}</span><b>${e.open || codexTab === 'towers' || codexTab === 'heroes' ? (e.d.short || e.d.name) : '???'}</b></button>`).join('')}</div>
+        <div class="cx-detail" id="cx-detail">${codexDetail(codexTab, cur)}</div>
+      </div>
+    </div>`;
+  overlay.hidden = false;
+  overlay.querySelectorAll('[data-tab]').forEach((b) => (b.onclick = () => { codexTab = b.dataset.tab; codexSel = null; showCodex(from); }));
+  overlay.querySelectorAll('[data-k]').forEach((b) => (b.onclick = () => {
+    codexSel = b.dataset.k;
+    overlay.querySelectorAll('.cx-tile').forEach((x) => x.classList.toggle('on', x === b));
+    $('cx-detail').innerHTML = codexDetail(codexTab, list.find((e) => e.k === codexSel));
+    $('cx-detail').scrollTop = 0;
+  }));
+  $('cx-back').onclick = () => (from === 'pause' ? showPause() : showTitle());
+}
+
 function showPerks(from) {
   const P = Save.data.progress.perks;
   overlay.innerHTML = `
@@ -10386,11 +10549,12 @@ function showPause() {
       <div class="pause-main">
       <div class="eyebrow">Menu${test ? ' · Test range' : ''}</div>
       <h2>Defense on hold</h2>
-      <p>${map.def.test ? '' : `${map.def.name}${run.challenge ? ` · ${CONTENT.challenges[run.challenge].name}` : ''} · `}Wave ${state.waveIndex}/${map.def.waves.length} · ${state.shards} shard${state.shards === 1 ? '' : 's'} at the core${shardsOut() > 0 ? ` (${shardsOut()} out)` : ''} · ${state.coins} coins</p>
+      <p>${map.def.test ? '' : `${map.def.name}${run.challenge ? ` · ${CONTENT.challenges[run.challenge].name}` : ''} · `}Wave ${state.waveIndex}${run.mode === 'endless' ? '' : `/${map.def.waves.length}`} · ${state.shards} shard${state.shards === 1 ? '' : 's'} at the core${shardsOut() > 0 ? ` (${shardsOut()} out)` : ''} · ${state.coins} coins</p>
       <div class="actions">
         <button class="btn" id="quit-btn">Quit to title</button>
         <button class="btn" id="restart-btn">Restart</button>
         <button class="btn" id="pause-settings">Settings</button>
+        <button class="btn" id="pause-codex">Codex</button>
       </div>
       <div class="actions">
         <button class="btn" id="stay-btn">Stay paused</button>
@@ -10404,6 +10568,7 @@ function showPause() {
   $('resume-btn').onclick = () => { closeMenu(); state.paused = false; updatePauseUi(); };
   $('stay-btn').onclick = () => closeMenu();
   $('pause-settings').onclick = () => showSettings('pause');
+  $('pause-codex').onclick = () => showCodex('pause');
   $('restart-btn').onclick = restartRun;
   $('quit-btn').onclick = toTitle;
   if (test) {
@@ -10459,7 +10624,7 @@ function showEnd(won) {
   const prevRec = camp ? { ...Prog.rec(run.key) } : {};
   const res = camp ? Prog.record(run.key, { won, stars, left, time, challenge: run.challenge }) : null;
   const rec = camp ? Prog.rec(run.key) : {};
-  if (typeof onRunEnd === 'function') onRunEnd(won);
+  onRunEnd(won);
   const c = chal();
   const title = won ? (s.lost === 0 ? 'Flawless defense!' : stars === 3 ? 'Superb defense!' : left <= max * 0.25 ? 'Held by a thread!' : 'The core holds!') : 'The core has fallen';
   const text = won
@@ -10509,7 +10674,7 @@ function showEnd(won) {
   overlay.hidden = false;
   Events.emit('report', { won, stars });
   $('again-btn').onclick = restartRun;
-  $('menu-btn').onclick = () => { const k = run.key; toTitle(); if (camp) showCampaign(won && canNext ? nextKey : k); else if (run.mode === 'random' || run.mode === 'endless') { if (typeof showRandom === 'function') showRandom(); } };
+  $('menu-btn').onclick = () => { const k = run.key; toTitle(); if (camp) showCampaign(won && canNext ? nextKey : k); else if (run.mode === 'random' || run.mode === 'endless') showRandom(); };
   if (canNext) $('next-btn').onclick = () => { toTitle(); campSel.mode = 'normal'; showPrepare(nextKey, { mode: 'campaign' }); };
 }
 
@@ -11499,6 +11664,365 @@ function updateMuteUi() {
 $('mute-btn').addEventListener('click', () => { Sound.unlock(); Sound.toggleMute(); });
 window.addEventListener('keydown', (e) => { if (!e.repeat && e.key.toLowerCase() === 'm' && !(e.target && /input|textarea/i.test(e.target.tagName))) Sound.toggleMute(); });
 updateMuteUi();
+
+/* =====================================================================
+   RANDOM MAPS, ENDLESS AND MUTATORS
+   A random map is made from a seed: a winding road from the left edge to
+   the core, side roads that tear open mid-map, pads placed where they
+   cover the most road, and waves built from a health budget.
+   ===================================================================== */
+CONTENT.mutators = [
+  { key: 'thick', name: 'Thick Hides', text: 'Raiders have 40% more health.', mut: { hp: 1.4 }, threat: 2 },
+  { key: 'haste', name: 'Haste', text: 'Raiders move 20% faster.', mut: { speed: 1.2 }, threat: 2 },
+  { key: 'brittle', name: 'Brittle Core', text: '10 fewer shards at the core.', mut: { shards: -10 }, threat: 2 },
+  { key: 'lean', name: 'Lean Purse', text: 'Start with 40% fewer coins.', mut: { coins: 0.6 }, threat: 1 },
+  { key: 'miser', name: 'No Interest', text: 'No interest between waves.', mut: { interest: 0 }, threat: 1 },
+  { key: 'bounty', name: 'Bounty', text: 'Start with 50% more coins.', mut: { coins: 1.5 }, threat: -1 },
+  { key: 'bulwark', name: 'Bulwark', text: '10 extra shards at the core.', mut: { shards: 10 }, threat: -1 },
+];
+CONTENT.random = {
+  sizes: { s: { name: 'Small', cols: 14, rows: 9, pads: 12, bends: 2 }, m: { name: 'Medium', cols: 16, rows: 10, pads: 15, bends: 3 }, l: { name: 'Large', cols: 18, rows: 11, pads: 18, bends: 4 } },
+  waves: 15,              // standard mode; endless keeps going
+  budget: 650,            // raider health in wave 1, World 1
+  budgetWorld: 100,       // more per world
+  growth: [0.6, 0.025],   // wave n budget = budget × (1 + a·n + b·n²)
+  hpPerWave: 0.03,        // raiders get a little tougher every wave
+  coins: 150, coinsWorld: 40, shards: 20,
+  endlessBossEvery: 10,
+};
+function mergeMut(keys) {
+  const m = { hp: 1, speed: 1, coins: 1, shards: 0, interest: 1 };
+  let threat = 0;
+  for (const k of keys) {
+    const x = CONTENT.mutators.find((q) => q.key === k);
+    if (!x) continue;
+    threat += x.threat;
+    if (x.mut.hp) m.hp *= x.mut.hp;
+    if (x.mut.speed) m.speed *= x.mut.speed;
+    if (x.mut.coins) m.coins *= x.mut.coins;
+    if (x.mut.shards) m.shards += x.mut.shards;
+    if (x.mut.interest != null) m.interest = Math.min(m.interest, x.mut.interest);
+  }
+  return { ...m, keys: keys.slice(), threat };
+}
+const rngOf = (seed) => { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+
+/* The roads: a serpentine from the left edge, then side roads that join it at a bend */
+function genRoads(cfg, rnd) {
+  const { cols: C, rows: R } = cfg;
+  const rr = (a, b) => a + rnd() * (b - a);
+  const top = () => rr(1.3, 2.4), bot = () => rr(R - 3.4, R - 2.3);
+  let z = rnd() < 0.5 ? top() : bot();
+  const wps = [[-1, +z.toFixed(1)]];
+  const n = cfg.bends;
+  const span = (C - 5.5) / n;
+  for (let i = 0; i < n; i++) {
+    const x = +(2.2 + span * i + rr(0, span * 0.35)).toFixed(1);
+    wps.push([x, +(z + rr(-0.4, 0.4)).toFixed(1)]);
+    z = z < R / 2 ? bot() : top();
+    // now and then a shorter climb, so not every bend spans the board
+    if (rnd() < 0.3) z = z < R / 2 ? rr(R / 2 - 1.8, R / 2 - 1) : rr(R / 2 + 0.6, R / 2 + 1.4);
+    wps.push([+(x + rr(-0.3, 0.5)).toFixed(1), +z.toFixed(1)]);
+  }
+  const core = [C - 2, +(z + rr(-0.3, 0.3)).toFixed(1)];
+  wps.push(core);
+  const paths = [wps];
+  // Side gates join the main road at one of its bends, from the nearer edge
+  const bends = wps.map((p, i) => ({ p, i })).filter(({ i }) => i >= 2 && i <= wps.length - 3);
+  for (let g = 1; g < cfg.gates && bends.length; g++) {
+    const pick = bends.splice(Math.floor(rnd() * bends.length), 1)[0];
+    const [bx, bz] = pick.p;
+    const up = bz < R / 2;
+    const ex = +(bx + rr(-1.2, 1.2)).toFixed(1);
+    const side = [[ex, up ? -1 : R], [+(ex * 0.6 + bx * 0.4).toFixed(1), +(up ? bz * 0.45 : R - (R - bz) * 0.45).toFixed(1)], [bx, bz]];
+    paths.push(side);
+  }
+  return paths;
+}
+// Every stretch of road must keep its distance from every other stretch (no accidental overlaps)
+function roadsOk(paths, seed, C, R) {
+  const all = paths.map((p) => shapeRoad(p, { seed }));
+  const main = all[0];
+  for (let i = 0; i < main.length; i++) for (let j = i + 25; j < main.length; j++) {
+    if (Math.hypot(main[i].x - main[j].x, main[i].z - main[j].z) < 1.9) return false;
+  }
+  for (let r = 1; r < all.length; r++) {
+    const side = all[r];
+    for (let i = 0; i < side.length - 10; i++) for (const q of main) if (Math.hypot(side[i].x - q.x, side[i].z - q.z) < 1.9) return false;
+    for (let r2 = 1; r2 < r; r2++) for (const p of side) for (const q of all[r2]) if (Math.hypot(p.x - q.x, p.z - q.z) < 2.2) return false;
+  }
+  for (const pts of all) for (const p of pts) if (p.x > C - 0.6 || p.z < -1.01 || p.z > R + 0.01) return false;
+  return true;
+}
+// Pads where they cover the most road, never on it and not crowded together
+function autoPadsFor(paths, seed, C, R, n) {
+  const samples = paths.flatMap((p) => shapeRoad(p, { seed }).filter((_, i) => i % 2 === 0));
+  const core = paths[0][paths[0].length - 1];
+  const cands = [];
+  for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+    let d = 99;
+    for (const p of samples) d = Math.min(d, Math.hypot(p.x - c, p.z - r));
+    if (d < 0.98 || d > 2.3) continue;
+    if (Math.hypot(c - core[0], r - core[1]) < 1.4) continue;
+    const cover = samples.filter((p) => Math.hypot(p.x - c, p.z - r) < 2.6).length;
+    cands.push({ c, r, s: cover + (d < 1.3 ? 3 : 0) });
+  }
+  cands.sort((a, b) => b.s - a.s);
+  const out = [];
+  for (const k of cands) {
+    if (out.length >= n) break;
+    if (out.some((p) => Math.hypot(p[0] - k.c, p[1] - k.r) < 1.9)) continue;
+    out.push([k.c, k.r]);
+  }
+  return out;
+}
+/* Waves: a health budget per wave, spent on raiders from this world and the ones before */
+const WAVE_GAP = (d) => THREE.MathUtils.clamp(0.12 + d.health / 230, 0.15, 2.4);
+function genWave(i, tier, rnd, opts) {
+  const RC = CONTENT.random;
+  const pool = Object.keys(CONTENT.enemies).filter((k) => !CONTENT.enemies[k].boss && CONTENT.enemies[k].world <= tier);
+  const weight = (k) => (CONTENT.enemies[k].world === tier ? 2.2 : 1) * (CONTENT.enemies[k].health > 400 && i < 4 ? 0.2 : 1);
+  const pickOne = () => { const tot = pool.reduce((a, k) => a + weight(k), 0); let x = rnd() * tot; for (const k of pool) { x -= weight(k); if (x <= 0) return k; } return pool[0]; };
+  const hp = +(1 + RC.hpPerWave * i).toFixed(2);
+  let budget = (RC.budget + RC.budgetWorld * (tier - 1)) * (1 + RC.growth[0] * i + RC.growth[1] * i * i);
+  const groups = [];
+  const boss = opts.boss;
+  if (boss) {
+    groups.push({ enemy: boss, count: 1, interval: 1, delay: 4 + rnd() * 2, path: 0 });
+    budget *= 0.45;
+  }
+  const n = i < 2 ? 1 : 1 + Math.floor(rnd() * Math.min(3, 1 + i / 4));
+  let delay = 0;
+  for (let g = 0; g < n; g++) {
+    const k = pickOne(), d = CONTENT.enemies[k];
+    const share = budget / n;
+    // Too many bodies slow phones down: past the cap, the raiders get tougher instead
+    const cap = d.health < 40 ? 70 : 40;
+    let count = Math.max(1, Math.round(share / (d.health * hp))), ghp = hp;
+    if (count > cap) { ghp = +(hp * (count / cap)).toFixed(2); count = cap; }
+    const gap = WAVE_GAP(d) * (count > 20 ? 0.7 : 1);
+    const grp = { enemy: k, count, interval: +gap.toFixed(2), delay: +delay.toFixed(1), hp: ghp };
+    if (opts.roads > 1) grp.path = rnd() < 0.5 ? 'a' : Math.floor(rnd() * opts.roads);
+    groups.push(grp);
+    delay += Math.min(count * gap * 0.5, 6) + rnd() * 2;
+  }
+  return { minionHp: hp, groups };
+}
+function genRandomMap(o) {
+  const RC = CONTENT.random, size = RC.sizes[o.size] || RC.sizes.m;
+  const cfg = { cols: size.cols, rows: size.rows, bends: size.bends, gates: o.gates };
+  let seed = o.seed >>> 0, paths = null, pads = null;
+  for (let tries = 0; tries < 80; tries++) {
+    const rnd = rngOf(seed * 7919 + tries * 104729);
+    const p = genRoads(cfg, rnd);
+    if (p.length < o.gates || !roadsOk(p, seed % 97 + 1, cfg.cols, cfg.rows)) continue;
+    const pd = autoPadsFor(p, seed % 97 + 1, cfg.cols, cfg.rows, size.pads);
+    if (pd.length < size.pads * 0.8) continue;
+    paths = p; pads = pd;
+    break;
+  }
+  if (!paths) { paths = [CONTENT.maps.trainingGrove.paths[0]]; pads = CONTENT.maps.trainingGrove.pads; cfg.cols = 16; cfg.rows = 10; }
+  const total = o.mode === 'endless' ? 40 : RC.waves;
+  const opens = paths.map((_, i) => (i === 0 ? 0 : i === 1 ? (paths.length > 2 ? 4 : 5) : 9));
+  const W = CONTENT.worlds[o.theme - 1];
+  const rnd = rngOf(seed ^ 0x9e3779b9);
+  const waves = [];
+  for (let i = 0; i < total; i++) waves.push(randomWave(i, o, rnd, W, opens));
+  const names = { 1: ['Glade', 'Hollow', 'Thicket', 'Mossgate'], 2: ['Bastion', 'Cloister', 'Ramparts', 'Crypt Walk'], 3: ['Dock', 'Hangar', 'Freight Yard', 'Relay'], 4: ['Burrow', 'Nest', 'Membrane', 'Spawning Pit'] }[o.theme];
+  return {
+    name: `${names[seed % names.length]} ${(seed % 900) + 100}`, world: o.theme, theme: o.theme, random: true, endless: o.mode === 'endless',
+    cols: cfg.cols, rows: cfg.rows, seed: (seed % 97) + 1,
+    paths: paths.map((p, i) => (opens[i] ? { pts: p, opens: opens[i] } : p)),
+    pads, startCoins: RC.coins + RC.coinsWorld * (o.theme - 1), startShards: RC.shards,
+    towers: Prog.towers().slice(-6), waves, gen: { ...o, opens },
+  };
+}
+function randomWave(i, o, rnd, W, opens) {
+  const RC = CONTENT.random;
+  const n = i + 1;
+  const roads = opens.filter((x) => !x || x <= n).length;
+  let boss = null;
+  if (o.mode === 'endless') {
+    if (n % RC.endlessBossEvery === 0) {
+      const bosses = CONTENT.worlds.filter((w) => w.n <= o.theme).map((w) => w.boss);
+      boss = bosses[(n / RC.endlessBossEvery - 1) % bosses.length];
+    }
+  } else if (n === RC.waves) boss = W.boss;
+  const wave = genWave(i, o.theme, rnd, { boss, roads });
+  // Endless keeps climbing past the usual curve
+  if (o.mode === 'endless' && i >= RC.waves) {
+    const k = 1.06 ** (i - RC.waves + 1);
+    wave.minionHp = +(wave.minionHp * k).toFixed(2);
+    wave.groups.forEach((g) => { if (!CONTENT.enemies[g.enemy].boss) g.hp = +(g.hp * k).toFixed(2); else g.hp = +(1 + (i - RC.waves) * 0.08).toFixed(2); });
+  }
+  return wave;
+}
+// Endless: add waves before the list runs out
+Events.on('waveStart', ({ index }) => {
+  if (run.mode !== 'endless' || !map.def.endless) return;
+  const def = map.def;
+  if (index < def.waves.length - 4) return;
+  const W = CONTENT.worlds[def.gen.theme - 1];
+  const rnd = rngOf((def.gen.seed ^ 0x51ed27) + def.waves.length);
+  for (let k = 0; k < 20; k++) def.waves.push(randomWave(def.waves.length, def.gen, rnd, W, def.gen.opens));
+});
+
+/* Records */
+function randomRec() { return (Save.data.progress.random ||= { played: 0, wins: 0, best: 0, bestThreat: 0, last: null }); }
+function onRunEnd(won) {
+  if (run.mode === 'random' || run.mode === 'endless') {
+    const r = randomRec();
+    r.played++;
+    if (won) r.wins++;
+    if (run.mode === 'endless') {
+      const held = Math.max(0, state.waveIndex - 1);
+      if (held > r.best) { r.best = held; r.bestThreat = run.mut ? run.mut.threat : 0; }
+    }
+    Save.write();
+  }
+  if (typeof Tutorial !== 'undefined') Tutorial.onRunEnd(won);
+}
+
+/* The Random map screen */
+function randomSvg(def) {
+  const C = def.cols, R = def.rows, sc = 18;
+  const col = '#' + CONTENT.worlds[def.theme - 1].color.toString(16).padStart(6, '0');
+  const line = (pts, dim) => `<polyline points="${pts.map((p) => `${((p.x + 0.5) * sc).toFixed(1)},${((p.z + 0.5) * sc).toFixed(1)}`).join(' ')}" fill="none" stroke="${dim ? '#8fa6bd' : col}" stroke-width="${sc * 0.62}" stroke-linecap="round" stroke-linejoin="round" opacity="${dim ? 0.35 : 0.5}"/>`;
+  const roads = (def.paths).map((p, i) => line(shapeRoad(Array.isArray(p) ? p : p.pts, { seed: def.seed }), i > 0)).join('');
+  const pads = def.pads.map(([c, r]) => `<rect x="${(c + 0.18) * sc}" y="${(r + 0.18) * sc}" width="${sc * 0.64}" height="${sc * 0.64}" fill="none" stroke="#58e6ff" stroke-width="1.5" opacity="0.8" transform="rotate(45 ${(c + 0.5) * sc} ${(r + 0.5) * sc})"/>`).join('');
+  const core = def.paths[0][def.paths[0].length - 1];
+  const gates = def.paths.map((p, i) => { const q = (Array.isArray(p) ? p : p.pts)[0]; return `<circle cx="${(THREE.MathUtils.clamp(q[0], -0.3, C - 0.7) + 0.5) * sc}" cy="${(THREE.MathUtils.clamp(q[1], -0.3, R - 0.7) + 0.5) * sc}" r="${sc * 0.42}" fill="${i ? '#ffb347' : '#c77dff'}"/>${i ? `<text x="${(THREE.MathUtils.clamp(q[0], -0.3, C - 0.7) + 0.5) * sc}" y="${(THREE.MathUtils.clamp(q[1], -0.3, R - 0.7) + 0.5) * sc + 4}" text-anchor="middle" font-size="10" font-weight="800" fill="#1a0f00">${def.gen.opens[i]}</text>` : ''}`; }).join('');
+  return `<svg viewBox="0 0 ${C * sc} ${R * sc}" class="rm-svg"><rect width="100%" height="100%" fill="rgba(6,12,22,0.7)" stroke="${col}" stroke-opacity="0.35"/>${roads}${pads}${gates}<circle cx="${(core[0] + 0.5) * sc}" cy="${(core[1] + 0.5) * sc}" r="${sc * 0.5}" fill="#7ff0ff"/></svg>`;
+}
+function showRandom() {
+  const rec = randomRec();
+  const open = Prog.openWorlds().map((w) => w.n);
+  const o = rec.last && open.includes(rec.last.theme) ? { ...rec.last } : { theme: open[open.length - 1], size: 'm', gates: 2, mode: 'random', muts: [], seed: (Math.random() * 1e6) | 0 };
+  const draw = () => {
+    const def = genRandomMap(o);
+    CONTENT.maps.random = def;
+    const mut = mergeMut(o.muts);
+    const seg = (name, cur, opts) => `<div class="seg">${opts.map(([v, label, dis]) => `<button class="btn${cur === v ? ' sel' : ''}" data-o="${name}" data-v="${v}" ${dis ? 'disabled' : ''}>${label}</button>`).join('')}</div>`;
+    overlay.innerHTML = `
+      <div class="card glass screen random">
+        <div class="scr-head"><div style="flex:1;min-width:0"><span class="eyebrow">Random map</span><h2>${def.name}</h2></div><button class="btn" id="rm-back">Back</button></div>
+        <div class="rm-body">
+          <div class="rm-opts">
+            <div class="rm-row"><span>World</span>${seg('theme', o.theme, CONTENT.worlds.map((w) => [w.n, w.name.split(' ').pop(), !open.includes(w.n)]))}</div>
+            <div class="rm-row"><span>Size</span>${seg('size', o.size, Object.entries(CONTENT.random.sizes).map(([k, z]) => [k, z.name]))}</div>
+            <div class="rm-row"><span>Gates</span>${seg('gates', o.gates, [[1, '1'], [2, '2'], [3, '3']])}</div>
+            <div class="rm-row"><span>Mode</span>${seg('mode', o.mode, [['random', `${CONTENT.random.waves} waves`], ['endless', 'Endless']])}</div>
+            <div class="rm-row top"><span>Mutators</span><div class="rm-muts">${CONTENT.mutators.map((m) => `<button class="mut${o.muts.includes(m.key) ? ' on' : ''}${m.threat < 0 ? ' easy' : ''}" data-mut="${m.key}" title="${m.text}"><b>${m.name}</b><small>${m.text}</small></button>`).join('')}</div></div>
+          </div>
+          <div class="rm-side">
+            ${randomSvg(def)}
+            <div class="rm-facts"><span>Seed <b>${o.seed}</b></span><span>Pads <b>${def.pads.length}</b></span><span>Coins <b>${Math.round((def.startCoins + perkVOut('coins')) * mut.coins)}</b></span><span>Shards <b>${Math.max(1, def.startShards + perkVOut('shards') + mut.shards)}</b></span><span>Threat <b class="${mut.threat > 0 ? 'hot' : ''}">${mut.threat > 0 ? '+' : ''}${mut.threat}</b></span></div>
+            <div class="rm-rec">${def.paths.length > 1 ? 'Orange gates open on the wave shown. ' : ''}${rec.best ? `Endless best: <b>${rec.best} waves</b>${rec.bestThreat ? ` (threat ${rec.bestThreat > 0 ? '+' : ''}${rec.bestThreat})` : ''}. ` : ''}${rec.played ? `Random maps won: <b>${rec.wins}</b> of ${rec.played}.` : 'Every seed makes a different map.'}</div>
+          </div>
+        </div>
+        <div class="scr-foot"><button class="btn" id="rm-roll">New map</button><span class="hint">${o.mode === 'endless' ? `Waves keep coming and keep getting tougher, with a boss every ${CONTENT.random.endlessBossEvery}. How long can you hold?` : `The World ${o.theme} boss comes on wave ${CONTENT.random.waves}.`}</span><button class="btn primary" id="rm-go">Prepare</button></div>
+      </div>`;
+    overlay.hidden = false;
+    overlay.querySelectorAll('[data-o]').forEach((b) => (b.onclick = () => {
+      const k = b.dataset.o;
+      o[k] = k === 'theme' || k === 'gates' ? +b.dataset.v : b.dataset.v;
+      draw();
+    }));
+    overlay.querySelectorAll('[data-mut]').forEach((b) => (b.onclick = () => {
+      const k = b.dataset.mut;
+      o.muts = o.muts.includes(k) ? o.muts.filter((x) => x !== k) : [...o.muts, k];
+      if (k === 'bounty' && o.muts.includes('lean')) o.muts = o.muts.filter((x) => x !== 'lean');
+      if (k === 'lean' && o.muts.includes('bounty')) o.muts = o.muts.filter((x) => x !== 'bounty');
+      if (k === 'bulwark' && o.muts.includes('brittle')) o.muts = o.muts.filter((x) => x !== 'brittle');
+      if (k === 'brittle' && o.muts.includes('bulwark')) o.muts = o.muts.filter((x) => x !== 'bulwark');
+      draw();
+    }));
+    $('rm-roll').onclick = () => { o.seed = (Math.random() * 1e6) | 0; draw(); };
+    $('rm-back').onclick = () => showTitle();
+    $('rm-go').onclick = () => {
+      rec.last = { ...o };
+      Save.write();
+      showPrepare('random', { mode: o.mode, mut: o.muts.length ? mergeMut(o.muts) : null });
+    };
+  };
+  draw();
+}
+
+/* ---------- Tutorial: a coach that walks you through Training Grove ----------
+   Plays the first time you start Training Grove; Settings can replay it. Each step
+   points at something and waits for you to do it (or for a few seconds to pass). */
+const TUTORIAL = [
+  { text: 'Raiders come out of the rift and follow the road to your <b>core</b>. Each one that gets there grabs shards. Lose every shard and the map is lost.', point: 'core', button: 'Got it' },
+  { text: 'Tap a <b>glowing pad</b> beside the road, then pick a tower from the ring.', point: 'pad', until: 'towerBuilt' },
+  { text: 'Nice. Build one more if you like, then press <b>Start</b> to call the first wave.', point: '#wave-ctl', until: 'waveStart' },
+  { text: 'Towers fire on their own. A raider carrying a shard turns back: kill it before it leaves and the shard floats home.', until: 'waveClear', wait: 14 },
+  { text: 'Tap a <b>tower</b> to see what it does. Upgrade it, and at tier 2 pick one of two branches.', point: 'tower', until: 'towerUpgraded', wait: 30 },
+  { text: 'Between waves a countdown runs. <b>Call the next wave early</b> for bonus coins.', point: '#wave-ctl', until: 'waveStart', wait: 30 },
+  { text: 'Your <b>hero</b> fights too. Tap them, then the board, to move them. Their powers sit at the bottom left.', point: 'hero', until: 'heroMove', wait: 16 },
+  { text: 'That\'s the basics. Win maps for stars, spend stars on perks, and check the Codex when a new raider shows up. Good luck!', wait: 8, last: true },
+];
+const Tutorial = (() => {
+  let step = -1, timer = 0, iv = 0;
+  const el = document.createElement('div');
+  el.id = 'coach'; el.className = 'glass'; el.hidden = true;
+  const ring = document.createElement('div');
+  ring.id = 'coach-ring'; ring.hidden = true;
+  document.body.append(el, ring);
+  const v = new THREE.Vector3();
+  const screenOf = (p) => { v.copy(p).project(camera); return { x: (v.x * 0.5 + 0.5) * innerWidth, y: (-v.y * 0.5 + 0.5) * innerHeight }; };
+  function target(s) {
+    if (!s.point) return null;
+    if (s.point[0] === '#') { const d = document.querySelector(s.point); if (!d || d.hidden) return null; const r = d.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, r: Math.max(r.width, r.height) / 2 + 10 }; }
+    if (s.point === 'core') return { ...screenOf(map.corePos), r: 34 };
+    if (s.point === 'pad') { const p = pads.find((q) => !towerAt(q.c, q.r)); return p ? { ...screenOf(map.toWorld(p.c, p.r, TILE_H)), r: 30 } : null; }
+    if (s.point === 'tower') { const t = state.towers[0]; return t ? { ...screenOf(t.pos), r: 34 } : null; }
+    if (s.point === 'hero') { const h = state.hero; return h ? { ...screenOf(h.pos), r: 30 } : null; }
+    return null;
+  }
+  function place() {
+    if (step < 0) return;
+    const s = TUTORIAL[step], t = state.menuOpen ? null : target(s);
+    ring.hidden = !t;
+    if (t) { ring.style.transform = `translate(${t.x - t.r}px, ${t.y - t.r}px)`; ring.style.width = ring.style.height = t.r * 2 + 'px'; }
+    if (s.wait && !state.paused && state.phase === 'wave') { timer += 0.1; if (timer >= s.wait) next(); }
+  }
+  function show() {
+    const s = TUTORIAL[step];
+    timer = 0;
+    el.innerHTML = `<div class="co-top"><span class="co-n">Tutorial ${step + 1}/${TUTORIAL.length}</span><button class="co-skip" id="co-skip">${s.last ? 'Close' : 'Skip tutorial'}</button></div>
+      <p>${s.text}</p>${s.button ? `<div class="co-act"><button class="btn primary" id="co-next">${s.button}</button></div>` : ''}`;
+    el.hidden = false;
+    el.classList.remove('in'); void el.offsetWidth; el.classList.add('in');
+    $('co-skip').onclick = () => finish();
+    if (s.button) $('co-next').onclick = () => next();
+    place();
+  }
+  function next() {
+    if (step < 0) return;
+    if (TUTORIAL[step].last || step >= TUTORIAL.length - 1) { finish(); return; }
+    step++;
+    show();
+  }
+  function stop() { step = -1; el.hidden = true; ring.hidden = true; clearInterval(iv); iv = 0; }
+  function finish() { Save.data.progress.tutorial = true; Save.write(); stop(); }
+  // Steps that wait for something you do
+  for (const ev of new Set(TUTORIAL.map((s) => s.until).filter(Boolean))) {
+    Events.on(ev, () => { if (step >= 0 && TUTORIAL[step].until === ev) setTimeout(next, ev === 'towerBuilt' ? 500 : 900); });
+  }
+  Events.on('title', stop);
+  return {
+    get on() { return step >= 0; },
+    onRunStart() {
+      stop();
+      if (run.mode !== 'campaign' || run.key !== 'trainingGrove' || Save.data.progress.tutorial) return;
+      step = 0;
+      show();
+      iv = setInterval(place, 100);
+    },
+    onRunEnd() { if (step >= 0) finish(); },
+    replay() { Save.data.progress.tutorial = false; Save.write(); },
+  };
+})();
 
 window.ASD = {
   state, CONTENT, startWave, launchWave, skipWave, buildTower, buildOnPad, upgradeTower, sellTower, sellValue, setTargeting, setMode, startRun, step, map: () => map,
