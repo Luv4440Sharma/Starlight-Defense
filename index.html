@@ -461,6 +461,8 @@
   #shard-pill span.out[hidden] { display: none; }
   .floater.shard { color: #7ff0ff; font-size: 14px; letter-spacing: 1px; }
   .floater.warn { color: #ffb347; font-size: 13px; letter-spacing: 1px; }
+  .floater.crit { color: #ffe27a; font-size: 21px; font-style: italic; letter-spacing: 0.5px; text-shadow: 0 0 10px rgba(255, 190, 60, 0.85), 0 2px 3px rgba(0, 0, 0, 0.9); }
+  .floater.hit { color: #ffffff; font-size: 15px; text-shadow: 0 0 6px rgba(255, 255, 255, 0.4), 0 2px 3px rgba(0, 0, 0, 0.9); }
   .floater.muted { color: #9fb1c6; font-size: 12px; letter-spacing: 1.5px; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9); }
   .floater.stun { color: #ffe36a; font-size: 13px; font-style: italic; letter-spacing: 2px; }
 
@@ -1978,7 +1980,7 @@ let CURRENT_MAP = 'trainingGrove';
 const SAVE_KEY = 'arcaneStarlight.v1';
 const Save = {
   data: {
-    settings: { speed: 1, quality: 'high', shake: true, music: 0.6, sfx: 0.8, muted: false },
+    settings: { speed: 1, quality: 'high', shake: true, numbers: true, music: 0.6, sfx: 0.8, muted: false },
     stats: { runs: 0, wins: 0, bestShards: 0 },
     /* Campaign progress. maps[key] = { stars, won, best, plays, wins, overclock, purist, time } */
     progress: { maps: {}, perks: {}, loadout: null, seen: {} },
@@ -5478,7 +5480,8 @@ const Floaters = (() => {
       if (color != null) el.style.color = typeof color === 'number' ? '#' + color.toString(16).padStart(6, '0') : color;
       layer.appendChild(el);
       const big = cls === 'combo' || cls === 'ability';
-      list.push({ el, pos: at.clone(), t: 0, life: big ? 1.25 : 0.95, big });
+      const punch = cls === 'crit' || cls === 'hit';
+      list.push({ el, pos: at.clone(), t: 0, life: big ? 1.25 : punch ? 0.8 : 0.95, big, punch });
     },
     update(dt) {
       for (let i = list.length - 1; i >= 0; i--) {
@@ -5489,7 +5492,7 @@ const Floaters = (() => {
         if (k >= 1) { f.el.remove(); list.splice(i, 1); continue; }
         v.copy(f.pos).project(camera);
         const x = (v.x * 0.5 + 0.5) * innerWidth, y = (-v.y * 0.5 + 0.5) * innerHeight;
-        const sc = f.big ? (k < 0.1 ? 1.6 - k * 6 : 1) : k < 0.15 ? 0.7 + k * 2 : 1;
+        const sc = f.big ? (k < 0.1 ? 1.6 - k * 6 : 1) : f.punch ? (k < 0.12 ? 1.9 - k * 7.5 : 1) : k < 0.15 ? 0.7 + k * 2 : 1;
         f.el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) scale(${sc})`;
         f.el.style.opacity = String(k > 0.6 ? 1 - (k - 0.6) / 0.4 : 1);
       }
@@ -5845,11 +5848,14 @@ function makeHealthBar() {
   fillGeo.translate(0.24, 0, 0);
   const fillMat = new THREE.MeshBasicMaterial({ color: 0x6dff9e, depthTest: false, transparent: true });
   const fill = new THREE.Mesh(fillGeo, fillMat);
-  fill.position.set(-0.24, 0, 0.001);
-  bg.renderOrder = 20; fill.renderOrder = 21;
-  group.add(bg, fill);
+  fill.position.set(-0.24, 0, 0.002);
+  // The lag strip: a pale piece of the bar that drains a moment after a hit
+  const lag = new THREE.Mesh(fillGeo, new THREE.MeshBasicMaterial({ color: 0xfff1c4, depthTest: false, transparent: true, opacity: 0.85 }));
+  lag.position.set(-0.24, 0, 0.001);
+  bg.renderOrder = 20; lag.renderOrder = 21; fill.renderOrder = 22;
+  group.add(bg, lag, fill);
   group.visible = false;
-  return { group, fill, fillMat };
+  return { group, fill, fillMat, lag, lagK: 1, shown: 1, hold: 0 };
 }
 
 /* =====================================================================
@@ -6040,6 +6046,31 @@ function predictPos(e, time, out) {
 
 /* ---------- Damage ---------- */
 /* o.cont: continuous damage (beams, burns, auras) — skips flat armor and the 1-damage floor */
+/* Hit impact: a short freeze on heavy blows, and numbers for big hits */
+const HitStop = {
+  t: 0, until: 0,
+  // A freeze of `time` seconds (real time), at most one every 0.25 s
+  hit(time) {
+    if (!Save.data.settings.shake || state.phase !== 'wave') return;
+    const now = performance.now() / 1000;
+    if (now < this.until) return;
+    this.t = Math.max(this.t, time);
+    this.until = now + time + 0.25;
+  },
+};
+const IMPACT = {
+  bigHit: 0.12,        // a hit worth this share of a raider's health shows its number
+  bigHitMin: 40,       // ...and at least this much damage
+  bossFreeze: 0.08,    // one hit taking this share of a boss's health freezes the game
+  numberGap: 0.25,     // seconds between numbers over the same raider
+};
+function hitNumber(e, dmg, kind) {
+  if (Save.data.settings.numbers === false) return;
+  if (kind !== 'crit' && (e.numCd || 0) > state.time) return;
+  e.numCd = state.time + IMPACT.numberGap;
+  const top = e.pos.y + (e.mesh.userData.height || 0.6) + 0.25;
+  Floaters.add(Math.round(dmg) + (kind === 'crit' ? '!' : ''), tmpV.set(e.pos.x + (Math.random() - 0.5) * 0.25, top, e.pos.z), kind === 'crit' ? 'crit' : 'hit');
+}
 function damageEnemy(e, amount, type, src, o = {}) {
   if (!e.alive || amount <= 0) return 0;
   // Wraiths: non-Magic hits miss now and then (towers boosted by a tier-3 Far Rune never miss)
@@ -6084,6 +6115,8 @@ function damageEnemy(e, amount, type, src, o = {}) {
   e.hp -= dmg;
   if (o.cont) e.flash = Math.max(e.flash, 0.3); else e.flash = 1;
   if (src) src.dealt += dmg;
+  if (!o.cont && !o.crit && dmg >= IMPACT.bigHitMin && dmg >= e.maxHp * IMPACT.bigHit) hitNumber(e, dmg, 'hit');
+  if (!o.cont && e.def.boss && dmg >= e.maxHp * IMPACT.bossFreeze) HitStop.hit(0.06);
   Events.emit('enemyHit', { enemy: e, damage: dmg, type });
   if (e.hp <= 0) killEnemy(e, src);
   return dmg;
@@ -6143,6 +6176,7 @@ function killEnemy(e, src) {
   state.stats.earned += reward;
   if (src) src.kills++;
   const big = e.def.boss ? 2.5 : 1;
+  if (e.def.boss) HitStop.hit(0.2); else if (e.maxHp >= 400) HitStop.hit(0.045);
   const at = new THREE.Vector3(e.pos.x, e.pos.y + (e.mesh.userData.bodyY || 0.35), e.pos.z);
   Particles.burst(at, { count: Math.round(10 * big), color: e.def.color, speed: 1.8 * big, up: 1.6, lifeTime: 0.5 });
   Particles.burst(at, { count: Math.round(8 * big), color: STYLE.palette.holo, speed: 0.6, up: 2.4, lifeTime: 0.8, gravity: -0.5 });
@@ -6925,14 +6959,15 @@ function shotLanded(p) {
     Particles.burst(p.pos, { count: 10, color: p.color, speed: 2.2, up: 1.4, lifeTime: 0.4, gravity: 4 });
   } else {
     if (p.target.alive) {
-      damageEnemy(p.target, p.damage, p.type, t, { boss: s.bossBonus });
+      const dealt = damageEnemy(p.target, p.damage, p.type, t, { boss: s.bossBonus, crit: p.crit });
       if (p.headshot) {
+        HitStop.hit(0.07);
         Floaters.add('HEADSHOT ' + Math.round(p.damage), tmpV.copy(p.pos).setY(p.pos.y + 0.5), 'ability', 0xffe7a8);
         Fx.flash(p.pos, 0xfff0b0, 2.4, 0.32);
         Fx.ring(p.target.pos, 0.1, 0.9, 0xffcf5a, 0.35, { thick: true });
         Particles.burst(p.pos, { count: 16, color: 0xffe7a8, speed: 3, up: 1.6, lifeTime: 0.4, gravity: 5 });
         if (Save.data.settings.shake) camShake = Math.min(1, camShake + 0.15);
-      } else if (p.crit) { Floaters.add(Math.round(p.damage) + '!', tmpV.copy(p.pos).setY(p.pos.y + 0.4), 'gold'); Fx.flash(p.pos, 0xffcf5a, 1.2, 0.25); }
+      } else if (p.crit) { if (dealt > 0) hitNumber(p.target, dealt, 'crit'); Fx.flash(p.pos, 0xffcf5a, 1.2, 0.25); }
     }
     Particles.burst(p.pos, { count: 8, color: p.color, speed: 2.8, up: 1.1, lifeTime: 0.26, gravity: 6 });
     Particles.burst(p.pos, { count: 3, color: 0xffffff, speed: 0.6, up: 0.4, lifeTime: 0.14, gravity: 0 });
@@ -9984,7 +10019,8 @@ function showSettings(from) {
       <div class="eyebrow">Settings</div>
       <h2>Systems</h2>
       <div class="setting"><div><b>Graphics quality</b><small>High adds glow and sharper shadows. Use Low if it stutters.</small></div>${seg('quality', 'high', [['high', 'High'], ['low', 'Low']])}</div>
-      <div class="setting"><div><b>Screen shake</b><small>A small jolt when the core takes a hit.</small></div>${seg('shake', true, [[true, 'On'], [false, 'Off']])}</div>
+      <div class="setting"><div><b>Shake and hit freeze</b><small>A jolt when the core is hit, a blink of stillness on heavy blows.</small></div>${seg('shake', true, [[true, 'On'], [false, 'Off']])}</div>
+      <div class="setting"><div><b>Damage numbers</b><small>Crits and big hits pop up over raiders.</small></div>${seg('numbers', true, [[true, 'On'], [false, 'Off']])}</div>
       <div class="setting"><div><b>Sound</b><small>Also the speaker button, or M.</small></div>${seg('muted', false, [[false, 'On'], [true, 'Off']])}</div>
       <div class="setting"><div><b>Music</b><small>One tune for each world.</small></div><div class="vol"><input type="range" min="0" max="100" step="5" value="${Math.round((st.music ?? 0.6) * 100)}" data-vol="music" aria-label="Music volume"><output>${Math.round((st.music ?? 0.6) * 100)}</output></div></div>
       <div class="setting"><div><b>Effects</b><small>Towers, raiders, the core.</small></div><div class="vol"><input type="range" min="0" max="100" step="5" value="${Math.round((st.sfx ?? 0.8) * 100)}" data-vol="sfx" aria-label="Effects volume"><output>${Math.round((st.sfx ?? 0.8) * 100)}</output></div></div>
@@ -9994,7 +10030,7 @@ function showSettings(from) {
   overlay.querySelectorAll('[data-set]').forEach((b) => {
     b.onclick = () => {
       const name = b.dataset.set;
-      const val = name === 'shake' || name === 'muted' ? b.dataset.val === 'true' : b.dataset.val;
+      const val = name === 'shake' || name === 'muted' || name === 'numbers' ? b.dataset.val === 'true' : b.dataset.val;
       Save.data.settings[name] = val;
       Save.write();
       if (name === 'quality') applyQuality();
@@ -10550,10 +10586,13 @@ function frame(now) {
   realTime += dt;
 
   const running = (state.phase === 'ready' || state.phase === 'wave' || state.phase === 'won' || state.phase === 'lost') && !state.paused;
-  const vdt = running ? dt * state.speed : 0;   // visual time follows the game clock
+  // Hit freeze: the whole game holds still for a blink on a heavy blow
+  const slow = HitStop.t > 0 ? 0.05 : 1;
+  HitStop.t = Math.max(0, HitStop.t - dt);
+  const vdt = running ? dt * state.speed * slow : 0;   // visual time follows the game clock
 
   if (running) {
-    acc += dt * state.speed;
+    acc += dt * state.speed * slow;
     let steps = 0;
     while (acc >= SIM_DT && steps < 12) { step(SIM_DT); acc -= SIM_DT; steps++; }
     if (steps === 12) acc = 0;
@@ -10653,7 +10692,15 @@ function drawWorld(dt, vdt, alpha) {
       const hpK = Math.max(0, e.hp / e.maxHp);
       e.hb.group.visible = hpK < 1;
       if (hpK < 1) {
-        e.hb.fill.scale.x = Math.max(0.001, hpK);
+        // The fill slides down quickly; the pale lag strip waits, then drains after it
+        const hb = e.hb;
+        if (hpK < hb.shown) { if (hb.lagK - hpK > 0.01 && hb.hold <= 0) hb.hold = 0.28; }
+        hb.shown = hpK < hb.shown ? Math.max(hpK, hb.shown - dt * 3.5) : hpK;
+        if (hb.hold > 0) hb.hold -= dt; else hb.lagK = Math.max(hb.shown, hb.lagK - dt * 0.9);
+        if (hb.lagK < hb.shown) hb.lagK = hb.shown;
+        hb.fill.scale.x = Math.max(0.001, hb.shown);
+        hb.lag.scale.x = Math.max(0.001, hb.lagK);
+        hb.lag.visible = hb.lagK - hb.shown > 0.004;
         e.hb.fillMat.color.setHSL(0.33 * hpK, 0.9, 0.55);
         e.hb.group.quaternion.copy(camera.quaternion).premultiply(tmpQ.copy(e.mesh.quaternion).invert());
       }
