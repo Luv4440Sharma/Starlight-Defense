@@ -977,6 +977,35 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
    Later phases add entries here; the engine reads whatever is listed.
    Distances are in tiles, times in seconds.
    ===================================================================== */
+/* Wave scripts. One wave per line; each word is a group of raiders.
+   Letters: g goblin, s skeleton, w wraith, d drone, m mech, x swarmling,
+   T Troll King, L Lich Warlord, M Mech Titan, Q Hive Queen.
+   g12/.8 = 12 goblins, one every 0.8 s. @4 = the group starts 4 s into the wave.
+   >1 = walks road 1 (roads count from 0), >a = takes turns on every open road.
+   *1.2 on its own = the wave's ordinary raiders (and anything a boss calls up)
+   have 20% more health. Bosses keep their own health. */
+const WAVE_LETTERS = { g: 'goblin', s: 'skeleton', w: 'wraith', d: 'drone', m: 'mech', x: 'swarmling',
+  T: 'trollKing', L: 'lichWarlord', M: 'mechTitan', Q: 'hiveQueen' };
+function W(text) {
+  return text.trim().split('\n').map((line) => line.trim()).filter(Boolean).map((line) => {
+    let hp = 1;
+    const groups = [];
+    for (const tok of line.split(/\s+/)) {
+      if (tok[0] === '*') { hp = parseFloat(tok.slice(1)); continue; }
+      const m = /^([a-zA-Z])(\d+)\/([\d.]+)((?:[@>][\w.]+)*)$/.exec(tok);
+      if (!m || !WAVE_LETTERS[m[1]]) throw new Error(`Bad wave group "${tok}" in "${line}"`);
+      const g = { enemy: WAVE_LETTERS[m[1]], count: +m[2], interval: parseFloat(m[3]) };
+      for (const [, k, v] of m[4].matchAll(/([@>])([\w.]+)/g)) {
+        if (k === '@') g.delay = parseFloat(v);
+        else g.path = v === 'a' ? 'a' : +v;
+      }
+      groups.push(g);
+    }
+    if (hp !== 1) for (const g of groups) if (!['trollKing', 'lichWarlord', 'mechTitan', 'hiveQueen'].includes(g.enemy)) g.hp = hp;
+    return hp !== 1 ? { minionHp: hp, groups } : { groups };
+  });
+}
+
 const CONTENT = {
   /* Wave and economy rules. Times are game seconds, so they pass faster at 2× and 3×. */
   rules: {
@@ -1374,26 +1403,466 @@ const CONTENT = {
   },
   maps: {
     trainingGrove: {
-      name: 'Training Grove',
-      cols: 16,
-      rows: 10,
-      // Waypoints in tile coordinates [column, row]. The first one sits just
-      // off the board (the spawn portal); the last one is the crystal tile.
-      path: [[-1, 2], [3, 2], [3, 7], [7, 7], [7, 2], [11, 2], [11, 6], [14, 6]],
-      // Build pads [column, row]: towers can only be built on these
-      pads: [[4, 4], [6, 4], [5, 6], [2, 5], [4, 1], [6, 1], [8, 4], [8, 8], [10, 3], [12, 4], [10, 7], [13, 7]],
-      startCoins: 120,
-      startShards: 20,      // shards in the core: lose every one and the map is lost
-      towers: ['arcaneArcher', 'fireBrazier', 'frostObelisk'],
-      // Each group: `count` raiders, one every `interval` s, starting `delay` s into the wave
-      waves: [
-        { groups: [{ enemy: 'goblin', count: 12, interval: 0.8 }] },
-        { groups: [{ enemy: 'goblin', count: 16, interval: 0.7 }] },
-        { groups: [{ enemy: 'goblin', count: 10, interval: 0.7 }, { enemy: 'skeleton', count: 4, interval: 1.4, delay: 4 }] },
-        { groups: [{ enemy: 'skeleton', count: 8, interval: 1.1 }, { enemy: 'goblin', count: 8, interval: 0.7, delay: 3 }] },
-        { groups: [{ enemy: 'goblin', count: 18, interval: 0.55 }, { enemy: 'skeleton', count: 8, interval: 1.0, delay: 5 }] },
-        { groups: [{ enemy: 'goblin', count: 8, interval: 0.8 }, { enemy: 'trollKing', count: 1, interval: 1, delay: 5 }] },
+      name: "Training Grove", world: 1, index: 1, theme: 1, cols: 16, rows: 10, seed: 3,
+      paths: [
+        [[-1, 2], [2.6, 2.2], [3.2, 7], [7, 7.4], [7.4, 2.4], [11, 2], [11.4, 6.2], [14, 6.2]],
       ],
+      pads: [[5, 6], [9, 4], [1, 4], [13, 5], [4, 4], [1, 1], [2, 6], [9, 1], [8, 7], [12, 2], [11, 7], [3, 8], [6, 4], [5, 9]],
+      startCoins: 120, startShards: 20,
+      towers: ['arcaneArcher', 'fireBrazier', 'frostObelisk'],
+      waves: W(`g10/.9
+        g14/.75
+        g10/.7 s4/1.4@4
+        s8/1.1 g8/.7@3
+        g18/.55 s8/1@5 *1.1
+        s12/.9 g12/.6@4 *1.15
+        g10/.8 T1/1@5`),
+    },
+    w1m2: {
+      name: "Mossway Bend", world: 1, index: 2, theme: 1, cols: 16, rows: 10, seed: 11,
+      paths: [
+        [[-1, 7.5], [3, 7], [5, 3], [8, 2], [10.5, 4.5], [10, 8], [13, 8.2], [14.5, 5], [13.5, 2.5]],
+      ],
+      pads: [[12, 6], [6, 4], [2, 6], [8, 4], [9, 6], [5, 2], [12, 4], [5, 6], [3, 8], [7, 1], [10, 9], [15, 3], [15, 7], [10, 2]],
+      startCoins: 130, startShards: 20,
+      towers: ['arcaneArcher', 'fireBrazier', 'frostObelisk'],
+      waves: W(`g12/.8
+        g16/.7
+        s6/1.2 g8/.7@4
+        g20/.5 *1.1
+        s10/1 *1.1
+        g14/.55 s8/1@3 *1.2
+        g24/.4 *1.3
+        s14/.8 g12/.5@4 *1.3`),
+    },
+    w1m3: {
+      name: "Twin Hollows", world: 1, index: 3, theme: 1, cols: 16, rows: 10, seed: 17,
+      note: "Two gates. Raiders from both meet in the middle.",
+      paths: [
+        [[-1, 1.5], [3, 1.8], [6, 4.5], [9, 4.6], [11, 2.5], [14, 3]],
+        [[-1, 8], [3, 7.6], [6, 4.5]],
+      ],
+      pads: [[4, 5], [6, 3], [6, 6], [11, 4], [2, 3], [9, 3], [4, 8], [1, 9], [4, 1], [13, 4], [2, 6], [8, 6], [1, 0], [12, 1]],
+      startCoins: 150, startShards: 20,
+      towers: ['arcaneArcher', 'fireBrazier', 'frostObelisk'],
+      waves: W(`g8/.8 g8/.8
+        g12/.7 g12/.7@2
+        s5/1.2 s5/1.2
+        g14/.6 s6/1.1@3 *1.1
+        g20/.5>a *1.15
+        s10/1>0 s10/1>1 *1.2
+        g16/.5 g16/.5@2 *1.25
+        s12/.8>a g20/.4>a@4 *1.3
+        g20/.45 s10/.9@3 g20/.45@6 *1.4`),
+    },
+    w1m4: {
+      name: "Thornloop", world: 1, index: 4, theme: 1, cols: 16, rows: 10, seed: 23,
+      note: "The road loops back over itself. Towers inside the loop hit it twice.",
+      paths: [
+        [[-1, 5], [3, 5], [6, 2], [9.5, 2], [10.5, 5.5], [8, 8], [5.5, 7.2], [5.5, 3.2], [9, 1.2], [12, 3], [13.5, 7]],
+      ],
+      pads: [[9, 4], [7, 4], [7, 1], [11, 1], [7, 6], [12, 6], [4, 6], [2, 4], [9, 0], [4, 2], [14, 5], [1, 6], [8, 9], [5, 8]],
+      startCoins: 160, startShards: 20,
+      towers: ['arcaneArcher', 'fireBrazier', 'frostObelisk'],
+      waves: W(`g14/.7
+        s8/1
+        g20/.5 *1.1
+        s10/.9 g10/.6@4 *1.15
+        g26/.4 *1.2
+        s14/.8 *1.25
+        g20/.45 s10/.9@4 *1.3
+        g30/.35 *1.4
+        s18/.7 *1.45
+        g24/.4 s14/.7@3 *1.55`),
+    },
+    w1m5: {
+      name: "Troll King's Crossing", world: 1, index: 5, theme: 1, cols: 17, rows: 10, seed: 31,
+      note: "The road splits round the grove. A third gate tears open on wave 6.",
+      paths: [
+        [[-1, 4.5], [3, 4.5], [5.5, 1.5], [10.5, 1.5], [13, 4.5], [15, 4.5]],
+        [[-1, 4.5], [3, 4.5], [5.5, 7.5], [10.5, 7.5], [13, 4.5], [15, 4.5]],
+        { pts: [[8, 10], [8, 7.5], [10.5, 7.5], [13, 4.5], [15, 4.5]], opens: 6 },
+      ],
+      pads: [[13, 6], [11, 5], [13, 3], [9, 9], [3, 3], [3, 6], [9, 6], [5, 4], [1, 6], [1, 3], [7, 9], [12, 8], [7, 6], [15, 6]],
+      startCoins: 180, startShards: 20,
+      towers: ['arcaneArcher', 'fireBrazier', 'frostObelisk'],
+      waves: W(`g12/.7>a
+        g16/.6>a
+        s8/1>a *1.1
+        g20/.5>a s6/1>a@4 *1.15
+        s12/.8>a *1.2
+        g18/.5>a g12/.6>2@2 *1.25
+        s12/.8>a s8/1>2@3 *1.3
+        g30/.35>a *1.4
+        s16/.7>a g14/.5>2@3 *1.5
+        g16/.5>a s10/.8>2@2 T1/1>0@6 *1.5`),
+    },
+    w2m1: {
+      name: "Broken Gate", world: 2, index: 1, theme: 2, cols: 17, rows: 10, seed: 41,
+      paths: [
+        [[2, -1], [2.5, 3.5], [6.5, 1.8], [10, 4], [6, 7.8], [10.5, 8.6], [14, 6], [12.5, 2.2], [15, 1.4]],
+      ],
+      pads: [[9, 7], [7, 4], [4, 1], [14, 3], [12, 6], [12, 4], [1, 1], [7, 1], [9, 2], [4, 4], [13, 8], [15, 5], [6, 7], [7, 9]],
+      startCoins: 180, startShards: 20,
+      towers: ['arcaneArcher', 'fireBrazier', 'frostObelisk', 'ballista', 'thornwall', 'runeShrine'],
+      waves: W(`g14/.6
+        s10/.9
+        w6/1.2 g8/.6@3
+        s12/.8 *1.1
+        w10/1 *1.1
+        g24/.4 s8/.9@4 *1.2
+        w12/.8 s8/.9@3 *1.25
+        g30/.35 *1.35
+        s16/.7 w8/.9@4 *1.4
+        w16/.7 g20/.4@3 *1.5`),
+    },
+    w2m2: {
+      name: "Courtyard Spiral", world: 2, index: 2, theme: 2, cols: 17, rows: 10, seed: 43,
+      note: "A long spiral into the courtyard.",
+      paths: [
+        [[-1, 0.8], [15.2, 0.8], [15.2, 8.8], [1.2, 8.8], [1.2, 3.8], [12.2, 3.8], [12.2, 6], [5.5, 6]],
+      ],
+      pads: [[10, 2], [8, 7], [10, 7], [4, 2], [6, 2], [8, 2], [7, 5], [12, 7], [14, 7], [2, 2], [13, 2], [14, 4], [3, 5], [3, 7], [0, 2]],
+      startCoins: 170, startShards: 20,
+      towers: ['arcaneArcher', 'fireBrazier', 'frostObelisk', 'ballista', 'thornwall', 'runeShrine'],
+      waves: W(`g18/.5
+        s12/.8
+        w10/.9
+        g30/.35 *1.1
+        s16/.7 *1.15
+        w14/.7 *1.2
+        g24/.4 s12/.7@4 *1.3
+        w16/.6 s10/.8@3 *1.35
+        g40/.3 *1.45
+        s20/.6 w12/.7@4 *1.5
+        w20/.55 s16/.6@3 *1.6`),
+    },
+    w2m3: {
+      name: "Two Towers", world: 2, index: 3, theme: 2, cols: 18, rows: 10, seed: 47,
+      note: "Two gates, two roads, one core.",
+      paths: [
+        [[-1, 1.5], [3.5, 1.2], [6, 3.4], [9.5, 1.5], [12.5, 4.8], [16.2, 4.8]],
+        [[-1, 8.5], [3.5, 8.8], [6, 6.4], [9.5, 8.4], [12.5, 4.8], [16.2, 4.8]],
+      ],
+      pads: [[14, 6], [11, 5], [14, 3], [12, 7], [9, 7], [6, 2], [9, 3], [6, 8], [4, 3], [8, 1], [7, 4], [5, 6], [3, 7], [2, 0], [10, 1], [8, 9]],
+      startCoins: 200, startShards: 20,
+      towers: ['arcaneArcher', 'fireBrazier', 'frostObelisk', 'ballista', 'thornwall', 'runeShrine'],
+      waves: W(`g10/.7 g10/.7
+        s8/1 s8/1
+        w6/1.1 w6/1.1
+        g16/.5 s8/.9 *1.1
+        w10/.8>a *1.15
+        s12/.8 w8/.9 *1.2
+        g24/.4>a s12/.8>a@4 *1.25
+        w14/.7 w14/.7@2 *1.3
+        s16/.7 g20/.4 *1.4
+        w16/.6>a s16/.6>a@3 *1.45
+        g30/.35 g30/.35@2 *1.5
+        w18/.6 s18/.6 *1.6`),
+    },
+    w2m4: {
+      name: "Catacomb Fork", world: 2, index: 4, theme: 2, cols: 18, rows: 10, seed: 53,
+      note: "The road forks. A second gate opens on wave 6.",
+      paths: [
+        [[2.5, -1], [2.5, 4.5], [6, 4.8], [8.5, 1.5], [12.5, 1.8], [14, 5], [16.2, 6.5]],
+        [[2.5, -1], [2.5, 4.5], [6, 4.8], [8.5, 8.3], [12, 8.4], [14, 5], [16.2, 6.5]],
+        { pts: [[10.5, 10], [10.8, 8.4], [12, 8.4], [14, 5], [16.2, 6.5]], opens: 6 },
+      ],
+      pads: [[14, 7], [12, 6], [4, 3], [15, 4], [5, 6], [6, 3], [10, 7], [13, 9], [2, 5], [1, 1], [4, 1], [12, 4], [8, 4], [1, 3], [17, 5], [10, 3]],
+      startCoins: 200, startShards: 20,
+      towers: ['arcaneArcher', 'fireBrazier', 'frostObelisk', 'ballista', 'thornwall', 'runeShrine'],
+      waves: W(`g16/.6>a
+        s10/.9>a
+        w8/1>a
+        g24/.45>a *1.1
+        s14/.75>a *1.15
+        w10/.8>a g10/.6>2@2 *1.2
+        s14/.7>a s8/.9>2@3 *1.25
+        g30/.35>a w10/.8>2@3 *1.3
+        w16/.6>a *1.4
+        s20/.6>a g16/.5>2@2 *1.45
+        w18/.6>a s10/.8>2@3 *1.5
+        g30/.3>a w16/.6>a@4 s12/.7>2@2 *1.6`),
+    },
+    w2m5: {
+      name: "Lich's Throne", world: 2, index: 5, theme: 2, cols: 18, rows: 10, seed: 59,
+      note: "The road crosses itself. A second gate opens on wave 7.",
+      paths: [
+        [[-1, 2], [4, 2], [8.5, 7.6], [13.5, 7.8], [14.5, 3], [11, 1.4], [7.5, 2.6], [4.5, 7.6], [1.8, 6]],
+        { pts: [[18, 5], [15.8, 5.4], [13.5, 7.8], [14.5, 3], [11, 1.4], [7.5, 2.6], [4.5, 7.6], [1.8, 6]], opens: 7 },
+      ],
+      pads: [[4, 5], [8, 4], [13, 5], [6, 7], [12, 3], [10, 3], [9, 1], [6, 2], [16, 4], [13, 1], [16, 7], [3, 8], [15, 2], [11, 0], [2, 1], [1, 3], [9, 6]],
+      startCoins: 220, startShards: 20,
+      towers: ['arcaneArcher', 'fireBrazier', 'frostObelisk', 'ballista', 'thornwall', 'runeShrine'],
+      waves: W(`g18/.55
+        s12/.8
+        w10/.9
+        g26/.4 s8/.9@4 *1.1
+        w14/.7 *1.15
+        s18/.6 *1.2
+        g20/.45 w10/.8>1@2 *1.25
+        s16/.65 s10/.8>1@3 *1.3
+        w18/.6>a *1.35
+        g36/.3 *1.45
+        s20/.6>a w12/.7>a@4 *1.5
+        w20/.55 s14/.7>1@3 *1.6
+        s16/.7 w10/.8>1@2 L1/1>0@6 *1.6`),
+    },
+    w3m1: {
+      name: "Landing Strip", world: 3, index: 1, theme: 3, cols: 18, rows: 10, seed: 61,
+      paths: [
+        [[-1, 8.5], [6, 8.6], [9.5, 4.6], [5.5, 1.4], [13, 1.2], [15.5, 6.6]],
+      ],
+      pads: [[9, 3], [7, 4], [6, 7], [12, 3], [15, 3], [11, 0], [9, 7], [7, 9], [6, 1], [10, 5], [13, 0], [16, 5], [14, 6], [8, 0], [1, 7]],
+      startCoins: 220, startShards: 20,
+      towers: ['arcaneArcher', 'fireBrazier', 'frostObelisk', 'ballista', 'teslaCoil', 'laserTurret'],
+      waves: W(`g16/.5
+        d8/.8
+        s14/.7
+        d12/.6 g10/.5@3 *1.1
+        m2/3 s10/.8@2 *1.1
+        w12/.7 d8/.7@3 *1.2
+        m3/2.5 g20/.4@2 *1.25
+        d18/.5 *1.3
+        s20/.55 m3/2.5@4 *1.35
+        w16/.6 d14/.5@3 *1.45
+        m5/2.2 *1.5
+        d20/.45 m4/2.4@3 s16/.6@5 *1.6`),
+    },
+    w3m2: {
+      name: "Cargo Maze", world: 3, index: 2, theme: 3, cols: 18, rows: 10, seed: 67,
+      paths: [
+        [[3, -1], [3.4, 3], [7.6, 2.6], [6.6, 7.6], [11, 7.9], [11.6, 2.4], [15.6, 2.8], [15.4, 7.4]],
+      ],
+      pads: [[9, 6], [5, 4], [14, 4], [5, 1], [2, 1], [13, 6], [9, 9], [11, 2], [16, 2], [9, 4], [12, 8], [6, 8], [17, 4], [13, 1], [17, 6], [8, 2]],
+      startCoins: 230, startShards: 20,
+      towers: ['arcaneArcher', 'fireBrazier', 'frostObelisk', 'ballista', 'teslaCoil', 'laserTurret'],
+      waves: W(`s12/.7
+        d10/.7
+        m2/3 g16/.45@2
+        w14/.7 *1.1
+        d14/.55 s8/.8@3 *1.15
+        m3/2.5 w8/.8@3 *1.2
+        g36/.3 *1.25
+        d20/.45 *1.3
+        m4/2.3 s12/.7@3 *1.35
+        w18/.55 d10/.6@3 *1.45
+        m5/2 d12/.5@4 *1.5
+        g30/.3 w16/.55@3 m3/2.5@6 *1.6
+        d24/.4 m6/2@3 *1.7`),
+    },
+    w3m3: {
+      name: "Dust Devils", world: 3, index: 3, theme: 3, cols: 18, rows: 10, seed: 71,
+      note: "Two gates feed one long road.",
+      paths: [
+        [[3, -1], [3.5, 3.5], [8.5, 5], [5.5, 7.8], [11.5, 8.2], [15.5, 6.5]],
+        [[13, -1], [12.5, 3], [8.5, 5], [5.5, 7.8], [11.5, 8.2], [15.5, 6.5]],
+      ],
+      pads: [[9, 7], [6, 6], [11, 7], [8, 9], [8, 4], [13, 6], [13, 9], [15, 8], [5, 2], [10, 3], [6, 9], [11, 5], [2, 1], [11, 1], [14, 0], [13, 4]],
+      startCoins: 240, startShards: 20,
+      towers: ['arcaneArcher', 'fireBrazier', 'frostObelisk', 'ballista', 'teslaCoil', 'laserTurret'],
+      waves: W(`g12/.6 g12/.6
+        d8/.8 s8/.9
+        w8/.9 w8/.9
+        m2/3 d10/.6 *1.1
+        s14/.7 g20/.4 *1.15
+        d14/.5>a *1.2
+        m3/2.5 w10/.8 *1.25
+        g24/.4 g24/.4@2 *1.3
+        d16/.5 s14/.6 *1.35
+        m4/2.2>a w14/.6>a@3 *1.4
+        d20/.45 d20/.45@2 *1.5
+        s20/.55 m3/2.4 *1.55
+        w20/.5>a d16/.5>a@3 *1.65
+        m4/2 m4/2@1 g24/.35>a@4 *1.7`),
+    },
+    w3m4: {
+      name: "Refinery Loop", world: 3, index: 4, theme: 3, cols: 18, rows: 10, seed: 73,
+      note: "A ring road round the core. More gates open on waves 5 and 10.",
+      paths: [
+        [[-1, 5], [2.5, 5], [4, 1.5], [13.5, 1.5], [14.5, 8.5], [4.5, 8.5], [6, 5], [9, 5]],
+        { pts: [[18, 5], [14, 5], [14.5, 8.5], [4.5, 8.5], [6, 5], [9, 5]], opens: 5 },
+        { pts: [[9.5, 10], [9.5, 8.5], [4.5, 8.5], [6, 5], [9, 5]], opens: 10 },
+      ],
+      pads: [[7, 7], [9, 7], [13, 7], [5, 4], [4, 6], [7, 3], [4, 8], [15, 4], [16, 7], [9, 3], [13, 5], [11, 7], [15, 9], [2, 3], [12, 3], [1, 6], [0, 4]],
+      startCoins: 240, startShards: 20,
+      towers: ['arcaneArcher', 'fireBrazier', 'frostObelisk', 'ballista', 'teslaCoil', 'laserTurret'],
+      waves: W(`g18/.5
+        d10/.7
+        s14/.7
+        m2/3 w10/.8@2 *1.1
+        d14/.55 g14/.5>1@2 *1.15
+        s16/.65 m2/3>1@3 *1.2
+        w16/.6>a *1.25
+        m4/2.4>a *1.3
+        d20/.45>a *1.35
+        g30/.3 s12/.7>2@2 *1.45
+        m4/2.2 d14/.5>2@3 *1.5
+        w20/.5>a m3/2.4>2@3 *1.55
+        d24/.4>a s16/.6>2@3 *1.65
+        m6/1.8>a w16/.5>2@3 *1.7`),
+    },
+    w3m5: {
+      name: "Titan's Approach", world: 3, index: 5, theme: 3, cols: 18, rows: 10, seed: 79,
+      note: "Three gates: two more open on waves 5 and 10.",
+      paths: [
+        [[-1, 2.2], [4.5, 2], [6, 6.8], [10.5, 7.6], [12, 3], [15.5, 5]],
+        { pts: [[8.5, -1], [8.6, 3], [11.2, 5.5], [12, 3], [15.5, 5]], opens: 5 },
+        { pts: [[-1, 8.5], [4, 8.8], [10.5, 7.6], [12, 3], [15.5, 5]], opens: 10 },
+      ],
+      pads: [[13, 5], [10, 6], [11, 3], [14, 3], [12, 7], [8, 6], [5, 7], [9, 9], [4, 4], [7, 3], [16, 3], [1, 1], [3, 1], [11, 9], [10, 1], [7, 1], [3, 7], [1, 7]],
+      startCoins: 260, startShards: 20,
+      towers: ['arcaneArcher', 'fireBrazier', 'frostObelisk', 'ballista', 'teslaCoil', 'laserTurret'],
+      waves: W(`g20/.45
+        d12/.6
+        m3/2.6
+        s16/.65 w10/.8@3 *1.1
+        d14/.5>1 g16/.45>0@2 *1.15
+        m3/2.4>a *1.2
+        w18/.55>a *1.25
+        d20/.45 s14/.6>1@3 *1.3
+        m5/2.1>a *1.35
+        g30/.3>a d14/.5>2@2 *1.45
+        w20/.5>a m3/2.4>2@3 *1.5
+        d24/.4>a *1.55
+        m6/1.9>a s18/.55>2@3 *1.6
+        w22/.5>a d18/.45>a@3 *1.7
+        m4/2.2>a d16/.5>2@2 M1/1>0@6 *1.7`),
+    },
+    w4m1: {
+      name: "Brood Tunnels", world: 4, index: 1, theme: 4, cols: 18, rows: 10, seed: 83,
+      note: "Twin tunnels, and a third road from wave 6.",
+      paths: [
+        [[-1, 3], [3, 3], [5, 1.2], [9, 1.2], [11, 3.5], [14, 3.5], [16, 6.5]],
+        [[-1, 3], [3, 3], [5, 5.6], [9, 5.6], [11, 3.5], [14, 3.5], [16, 6.5]],
+        { pts: [[6, 10], [6.5, 8.2], [12, 8.4], [16, 6.5]], opens: 6 },
+      ],
+      pads: [[14, 6], [2, 2], [12, 5], [1, 4], [11, 2], [9, 3], [8, 7], [3, 5], [5, 3], [15, 3], [0, 2], [13, 2], [10, 6], [6, 7], [17, 5], [12, 7], [7, 0]],
+      startCoins: 260, startShards: 20,
+      towers: ['arcaneArcher', 'fireBrazier', 'teslaCoil', 'laserTurret', 'plasmaMortar', 'droneHive'],
+      waves: W(`x24/.18>a
+        g20/.45>a
+        d12/.6>a m2/3>a@3
+        x36/.15>a *1.1
+        w16/.6>a *1.15
+        x30/.16>a x20/.2>2@2 *1.2
+        m4/2.3>a d10/.6>2@3 *1.25
+        s20/.55>a x30/.15>2@2 *1.3
+        x50/.12>a *1.35
+        m5/2>a w14/.6>2@3 *1.45
+        d24/.4>a x30/.15>2@2 *1.5
+        x40/.13>a m4/2.2>2@3 *1.55
+        w22/.5>a s20/.5>2@2 *1.65
+        x60/.1>a m6/1.8>2@3 *1.7`),
+    },
+    w4m2: {
+      name: "Chitin Spiral", world: 4, index: 2, theme: 4, cols: 18, rows: 11, seed: 89,
+      note: "A long spiral. A second gate opens on wave 8.",
+      paths: [
+        [[18, 9.6], [1, 9.4], [1, 0.8], [16.5, 0.8], [16.5, 6.6], [4.5, 6.6], [4.5, 3.8], [12.5, 3.8]],
+        { pts: [[9, -1], [9.3, 0.8], [16.5, 0.8], [16.5, 6.6], [4.5, 6.6], [4.5, 3.8], [12.5, 3.8]], opens: 8 },
+      ],
+      pads: [[7, 5], [9, 5], [10, 2], [11, 5], [8, 2], [12, 2], [14, 2], [14, 5], [8, 8], [10, 8], [12, 8], [14, 8], [6, 2], [6, 8], [16, 8], [3, 3], [3, 7]],
+      startCoins: 250, startShards: 20,
+      towers: ['arcaneArcher', 'fireBrazier', 'teslaCoil', 'laserTurret', 'plasmaMortar', 'droneHive'],
+      waves: W(`x30/.16
+        g24/.4
+        m3/2.6
+        x40/.14 d12/.6@3 *1.1
+        w18/.55 *1.15
+        s20/.55 x24/.16@3 *1.2
+        m5/2.2 *1.25
+        x40/.13 x20/.16>1@2 *1.3
+        d24/.4 w12/.6>1@3 *1.35
+        m6/2 x30/.15>1@2 *1.45
+        x60/.1>a *1.5
+        w22/.5 m4/2.2>1@3 *1.55
+        d26/.38>a s20/.5>a@3 *1.65
+        x50/.1>a m8/1.7>a@3 *1.75`),
+    },
+    w4m3: {
+      name: "Pulse Fields", world: 4, index: 3, theme: 4, cols: 18, rows: 10, seed: 97,
+      note: "Three gates meet at a hub. More open on waves 4 and 8.",
+      paths: [
+        [[-1, 5], [4, 5.5], [7, 3.5], [10, 5.5], [13, 4.5], [16, 2]],
+        { pts: [[6, -1], [6, 2], [7, 3.5], [10, 5.5], [13, 4.5], [16, 2]], opens: 4 },
+        { pts: [[12, 10], [11.5, 7.5], [10, 5.5], [13, 4.5], [16, 2]], opens: 8 },
+      ],
+      pads: [[12, 6], [11, 4], [13, 3], [9, 6], [7, 5], [15, 5], [8, 3], [14, 1], [5, 3], [17, 3], [7, 1], [2, 4], [5, 1], [0, 4], [10, 8], [17, 1], [13, 9]],
+      startCoins: 270, startShards: 20,
+      towers: ['arcaneArcher', 'fireBrazier', 'teslaCoil', 'laserTurret', 'plasmaMortar', 'droneHive'],
+      waves: W(`x30/.15
+        d14/.55
+        s18/.6 m2/3@3 *1.1
+        x30/.15 x24/.16>1@2 *1.15
+        w18/.55>a *1.2
+        m4/2.3>a *1.25
+        d20/.45>a x20/.16>0@3 *1.3
+        x36/.14>2 g24/.4>a@2 *1.35
+        m5/2>a w12/.6>2@3 *1.4
+        x60/.1>a *1.5
+        d24/.4>a m4/2.2>2@3 *1.55
+        s24/.5>a x40/.12>2@3 *1.6
+        w24/.45>a d18/.45>a@3 *1.7
+        m6/1.8>a x50/.1>a@2 *1.75
+        x80/.08>a m6/1.8>a@4 d20/.4>a@6 *1.8`),
+    },
+    w4m4: {
+      name: "The Maw", world: 4, index: 4, theme: 4, cols: 18, rows: 11, seed: 101,
+      note: "Four gates round the core, opening on waves 4, 8 and 12.",
+      paths: [
+        [[-1, 1.8], [6, 1.4], [12, 2.6], [12.2, 5.5], [9, 5.5]],
+        { pts: [[19, 9.2], [12, 9.6], [6, 8.4], [5.8, 5.5], [9, 5.5]], opens: 4 },
+        { pts: [[15, -1], [15.5, 4], [12.2, 5.5], [9, 5.5]], opens: 8 },
+        { pts: [[2, 11], [2.5, 7], [5.8, 5.5], [9, 5.5]], opens: 12 },
+      ],
+      pads: [[10, 4], [8, 7], [8, 4], [13, 3], [10, 7], [5, 8], [6, 4], [12, 7], [4, 5], [14, 6], [9, 10], [10, 1], [14, 1], [17, 8], [16, 5], [2, 6], [1, 10], [3, 0]],
+      startCoins: 280, startShards: 20,
+      towers: ['arcaneArcher', 'fireBrazier', 'teslaCoil', 'laserTurret', 'plasmaMortar', 'droneHive'],
+      waves: W(`x24/.16
+        g24/.4
+        m3/2.6
+        x30/.15>0 x24/.16>1@2 *1.1
+        w16/.6>a *1.15
+        d18/.5>a *1.2
+        m4/2.3>a *1.25
+        x40/.13>2 s16/.6>a@3 *1.3
+        w20/.5>a d14/.5>2@3 *1.35
+        m5/2>a x30/.14>a@3 *1.45
+        x60/.1>a *1.5
+        d24/.4>a m4/2.2>3@3 *1.55
+        s24/.5>a x40/.12>3@3 *1.6
+        w24/.45>a m5/2>a@3 *1.7
+        x70/.09>a d20/.4>a@4 *1.75
+        m8/1.6>a w20/.5>a@3 x40/.1>a@6 *1.85`),
+    },
+    w4m5: {
+      name: "Queen's Nest", world: 4, index: 5, theme: 4, cols: 18, rows: 11, seed: 103,
+      note: "The Hive Queen comes last. Gates open on waves 5 and 10.",
+      paths: [
+        [[-1, 9], [4, 9.2], [4.5, 4.5], [1.6, 1.6], [8, 1.2], [9, 5.5], [13, 8.8], [15.8, 5]],
+        { pts: [[11.5, -1], [11.5, 2.5], [9, 5.5], [13, 8.8], [15.8, 5]], opens: 5 },
+        { pts: [[19, 10], [13, 8.8], [15.8, 5]], opens: 10 },
+      ],
+      pads: [[13, 7], [15, 8], [11, 5], [14, 5], [10, 8], [14, 10], [10, 2], [5, 3], [8, 6], [17, 7], [3, 7], [7, 3], [12, 10], [1, 8], [3, 5], [7, 0], [2, 1], [5, 9], [5, 0]],
+      startCoins: 300, startShards: 20,
+      towers: ['arcaneArcher', 'fireBrazier', 'teslaCoil', 'laserTurret', 'plasmaMortar', 'droneHive'],
+      waves: W(`x30/.15
+        g26/.4
+        d14/.55 m2/3@3
+        x40/.13 *1.1
+        w18/.55 x20/.15>1@2 *1.15
+        m4/2.3>a *1.2
+        s22/.5>a d12/.5>1@3 *1.25
+        x50/.11>a *1.3
+        m5/2.1>a w14/.55>a@3 *1.35
+        d24/.4>a x30/.13>2@2 *1.45
+        x60/.1>a m4/2.2>2@3 *1.5
+        w24/.45>a s20/.5>2@3 *1.55
+        m6/1.9>a d20/.4>a@3 *1.65
+        x80/.08>a *1.7
+        d24/.4>a m6/1.8>a@3 x40/.1>2@5 *1.75
+        x40/.12>a m4/2.2>a@2 Q1/1>0@6 *1.8`),
     },
   },
 };
@@ -1420,7 +1889,7 @@ const CONTENT = {
   CONTENT.maps.testRange = {
     ...CONTENT.maps.trainingGrove,
     name: 'Test range', test: true,
-    pads: [...CONTENT.maps.trainingGrove.pads, [1, 3], [2, 8], [5, 8], [9, 1], [9, 5], [12, 1], [14, 4], [12, 8]],
+    pads: [...CONTENT.maps.trainingGrove.pads, [10, 5], [7, 8], [9, 6], [11, 1], [5, 3], [0, 0], [3, 1], [7, 1]],
     towers: Object.keys(CONTENT.towers),
     startCoins: 3000, startShards: 50,
     waves: tour.map((groups, i) => {
@@ -1641,7 +2110,8 @@ const camBase = new THREE.Vector3();
 let camShake = 0;
 
 // Lighting: cool key light with shadows, plus cyan and violet rim lights from behind
-scene.add(new THREE.HemisphereLight(0x9cc2ff, 0x16261c, 0.7));
+const hemi = new THREE.HemisphereLight(0x9cc2ff, 0x16261c, 0.7);
+scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xe2ecff, 2.3);
 sun.position.set(-7, 14, 8);
 sun.castShadow = true;
@@ -1874,46 +2344,158 @@ function mulberry32(a) {
 }
 
 /* =====================================================================
-   MAP MODEL — grid, path tiles and the walkable polyline
+   MAP MODEL — roads, gates, the core, and which tiles are road
+   A map lists one or more roads (`paths`), each from a rift gate (its first
+   point, just off the board) to the core (the last point of the first road).
+   Points are tile coordinates and need not be whole numbers or line up, so
+   roads run diagonally. Corners are rounded and every road gets a gentle
+   wander, so nothing looks laid on a grid. Roads that share a stretch merge
+   into one. A road can be { pts, opens: n }: its gate tears open on wave n.
    ===================================================================== */
-const TILE_H = 0.22;   // top of a buildable tile
-const PATH_H = 0.12;   // top of a path tile
+const TILE_H = 0.22;   // top of the ground
+const PATH_H = 0.12;   // top of the road
+const ROAD_W = 0.42;   // half width of the road surface
+
+/* Smooth hash noise, so the wander depends only on where you are */
+function roadNoise(x, z, seed) {
+  return 0.55 * Math.sin(0.83 * x + 1.31 * z + seed) + 0.3 * Math.sin(1.71 * z - 0.57 * x + seed * 1.7) + 0.15 * Math.sin(2.9 * x + 2.3 * z + seed * 0.3);
+}
+/* Waypoints -> a dense polyline with rounded corners and a soft wander */
+function shapeRoad(wps, o) {
+  const R = o.radius || 1.15, amp = o.wander != null ? o.wander : 0.1, seed = o.seed || 1;
+  const P = wps.map(([x, z]) => ({ x, z }));
+  const out = [P[0]];
+  const bez = (a, b, c, t) => ({ x: (1 - t) * (1 - t) * a.x + 2 * (1 - t) * t * b.x + t * t * c.x, z: (1 - t) * (1 - t) * a.z + 2 * (1 - t) * t * b.z + t * t * c.z });
+  for (let i = 1; i < P.length - 1; i++) {
+    const a = P[i - 1], b = P[i], c = P[i + 1];
+    const l1 = Math.hypot(b.x - a.x, b.z - a.z), l2 = Math.hypot(c.x - b.x, c.z - b.z);
+    const d1 = { x: (b.x - a.x) / l1, z: (b.z - a.z) / l1 }, d2 = { x: (c.x - b.x) / l2, z: (c.z - b.z) / l2 };
+    const cos = Math.max(-1, Math.min(1, d1.x * d2.x + d1.z * d2.z));
+    const turn = Math.acos(cos);
+    if (turn < 0.02) { out.push(b); continue; }
+    const t = Math.min(R * Math.tan(turn / 2), l1 * 0.49, l2 * 0.49);
+    const s = { x: b.x - d1.x * t, z: b.z - d1.z * t }, e = { x: b.x + d2.x * t, z: b.z + d2.z * t };
+    const n = Math.max(4, Math.ceil(turn * 7));
+    for (let k = 0; k <= n; k++) out.push(bez(s, b, e, k / n));
+  }
+  out.push(P[P.length - 1]);
+  // Even spacing, then the wander (none near the gate and the core)
+  const res = [];
+  let total = 0;
+  const lens = [];
+  for (let i = 0; i < out.length - 1; i++) { const L = Math.hypot(out[i + 1].x - out[i].x, out[i + 1].z - out[i].z); lens.push(L); total += L; }
+  const step = 0.2, N = Math.max(2, Math.ceil(total / step));
+  let seg = 0, acc = 0;
+  for (let k = 0; k <= N; k++) {
+    const d = (k / N) * total;
+    while (seg < lens.length - 1 && acc + lens[seg] < d) { acc += lens[seg]; seg++; }
+    const L = lens[seg] || 1, f = Math.min(1, Math.max(0, (d - acc) / L));
+    const a = out[seg], b = out[seg + 1] || a;
+    const p = { x: a.x + (b.x - a.x) * f, z: a.z + (b.z - a.z) * f };
+    const nx = -(b.z - a.z) / L, nz = (b.x - a.x) / L;
+    const taper = Math.min(1, d / 1.6, (total - d) / 1.4);
+    const w = amp * taper * roadNoise(p.x, p.z, seed);
+    res.push({ x: p.x + nx * w, z: p.z + nz * w });
+  }
+  return res;
+}
 
 function buildMapModel(def) {
   const { cols, rows } = def;
   const toWorld = (c, r, y = 0) => new THREE.Vector3(c - cols / 2 + 0.5, y, r - rows / 2 + 0.5);
   const key = (c, r) => c + ',' + r;
-  const pathTiles = new Set();
-  const wps = def.path;
-  for (let i = 0; i < wps.length - 1; i++) {
-    let [c, r] = wps[i];
-    const [c1, r1] = wps[i + 1];
-    const dc = Math.sign(c1 - c), dr = Math.sign(r1 - r);
-    while (true) {
-      if (c >= 0 && c < cols && r >= 0 && r < rows) pathTiles.add(key(c, r));
-      if (c === c1 && r === r1) break;
-      c += dc; r += dr;
+  const raw = def.paths || [def.path];
+  const seed = def.seed || 3;
+  const gates = [];
+  const shaped = [];
+  const coreWp = (Array.isArray(raw[0]) ? raw[0] : raw[0].pts).slice(-1)[0];
+  const routes = raw.map((p, i) => {
+    let wps = Array.isArray(p) ? p : p.pts;
+    let pts = shapeRoad(wps, { seed, wander: def.wander, radius: def.radius });
+    // A side road that ends on another road joins it there and follows it to the core,
+    // sharing the very same curve so the two read as one road
+    const end = wps[wps.length - 1];
+    if (i > 0 && (end[0] !== coreWp[0] || end[1] !== coreWp[1])) {
+      const j = shaped.findIndex((o) => o.wps.some((w) => w[0] === end[0] && w[1] === end[1]));
+      if (j >= 0) {
+        const host = shaped[j];
+        let best = 0, bd = 1e9;
+        host.pts.forEach((q, n) => { const d = Math.hypot(q.x - end[0], q.z - end[1]); if (d < bd) { bd = d; best = n; } });
+        pts = pts.slice(0, -1).concat(host.pts.slice(best));
+        const wj = host.wps.findIndex((w) => w[0] === end[0] && w[1] === end[1]);
+        wps = wps.concat(host.wps.slice(wj + 1));
+      }
+    }
+    shaped.push({ wps, pts });
+    const points = pts.map((q) => toWorld(q.x, q.z, PATH_H));
+    const segLens = [];
+    let total = 0;
+    const cum = [0];
+    for (let k = 0; k < points.length - 1; k++) { const L = points[k].distanceTo(points[k + 1]); segLens.push(L); total += L; cum.push(total); }
+    const gk = wps[0].join(',');
+    let g = gates.findIndex((x) => x.k === gk);
+    if (g < 0) { gates.push({ k: gk, pos: points[0].clone(), next: points[Math.min(3, points.length - 1)].clone(), opens: (p.opens || 0), routes: [] }); g = gates.length - 1; }
+    else gates[g].opens = Math.min(gates[g].opens, p.opens || 0);
+    gates[g].routes.push(i);
+    return { i, points, segLens, cum, total, gate: g, opens: p.opens || 0, wps };
+  });
+  // Distance to the nearest road, on a fine grid (for road tiles, the ground and the hero)
+  const RES = 4, gw = cols * RES + 1, gh = rows * RES + 1;
+  const field = new Float32Array(gw * gh).fill(99);
+  for (const rt of routes) {
+    for (let k = 0; k < rt.points.length - 1; k++) {
+      const a = rt.points[k], b = rt.points[k + 1];
+      const x0 = Math.floor((Math.min(a.x, b.x) + cols / 2 - 1.6) * RES), x1 = Math.ceil((Math.max(a.x, b.x) + cols / 2 + 1.6) * RES);
+      const z0 = Math.floor((Math.min(a.z, b.z) + rows / 2 - 1.6) * RES), z1 = Math.ceil((Math.max(a.z, b.z) + rows / 2 + 1.6) * RES);
+      const bx = b.x - a.x, bz = b.z - a.z, L2 = bx * bx + bz * bz || 1;
+      for (let gz = Math.max(0, z0); gz <= Math.min(gh - 1, z1); gz++) for (let gx = Math.max(0, x0); gx <= Math.min(gw - 1, x1); gx++) {
+        const x = gx / RES - cols / 2, z = gz / RES - rows / 2;
+        let t = ((x - a.x) * bx + (z - a.z) * bz) / L2; t = t < 0 ? 0 : t > 1 ? 1 : t;
+        const d = Math.hypot(a.x + bx * t - x, a.z + bz * t - z);
+        const j = gz * gw + gx;
+        if (d < field[j]) field[j] = d;
+      }
     }
   }
-  const points = wps.map(([c, r]) => toWorld(c, r, PATH_H));
-  const segLens = [];
-  let total = 0;
-  for (let i = 0; i < points.length - 1; i++) {
-    const L = points[i].distanceTo(points[i + 1]);
-    segLens.push(L);
-    total += L;
-  }
-  const [cc, cr] = wps[wps.length - 1];
+  const roadDist = (x, z) => {
+    const fx = (x + cols / 2) * RES, fz = (z + rows / 2) * RES;
+    if (fx < 0 || fz < 0 || fx > gw - 1 || fz > gh - 1) return 99;
+    const x0 = Math.floor(fx), z0 = Math.floor(fz), x1 = Math.min(gw - 1, x0 + 1), z1 = Math.min(gh - 1, z0 + 1), tx = fx - x0, tz = fz - z0;
+    const f = (a, b) => field[b * gw + a];
+    return (f(x0, z0) * (1 - tx) + f(x1, z0) * tx) * (1 - tz) + (f(x0, z1) * (1 - tx) + f(x1, z1) * tx) * tz;
+  };
+  const pathTiles = new Set();
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const p = toWorld(c, r); if (roadDist(p.x, p.z) < 0.7) pathTiles.add(key(c, r)); }
+  const cw = Array.isArray(raw[0]) ? raw[0][raw[0].length - 1] : raw[0].pts[raw[0].pts.length - 1];
+  const R0 = routes[0];
   return {
-    def, cols, rows, toWorld, key, pathTiles, points, segLens, total,
-    crystalTile: { c: cc, r: cr },
+    def, cols, rows, toWorld, key, pathTiles, routes, gates, roadDist,
+    points: R0.points, segLens: R0.segLens, cum: R0.cum, total: R0.total,
+    crystalTile: { c: cw[0], r: cw[1] }, corePos: toWorld(cw[0], cw[1], PATH_H),
     inside: (c, r) => c >= 0 && c < cols && r >= 0 && r < rows,
     isPath: (c, r) => pathTiles.has(key(c, r)),
   };
 }
+/* Height of the ground at a spot: the road is sunk a little, with soft banks */
+function groundAt(x, z) {
+  const d = map.roadDist(x, z);
+  if (d <= ROAD_W) return PATH_H;
+  if (d >= ROAD_W + 0.22) return TILE_H;
+  const k = (d - ROAD_W) / 0.22;
+  return PATH_H + (TILE_H - PATH_H) * k * k * (3 - 2 * k);
+}
 
-/* Position and heading at a distance along the path */
+/* Position and heading at a distance along a road */
 function samplePath(model, dist, out) {
+  if (model.cum) {   // long, finely sampled roads: binary search
+    const C = model.cum, n = C.length - 1;
+    const d = Math.max(0, Math.min(C[n], dist));
+    let lo = 0, hi = n - 1;
+    while (lo < hi) { const m = (lo + hi + 1) >> 1; if (C[m] <= d) lo = m; else hi = m - 1; }
+    const a = model.points[lo], b = model.points[lo + 1], L = model.segLens[lo];
+    out.lerpVectors(a, b, L > 0 ? Math.min((d - C[lo]) / L, 1) : 0);
+    return Math.atan2(b.x - a.x, b.z - a.z);
+  }
   let d = Math.max(0, dist);
   const n = model.segLens.length;
   for (let i = 0; i < n; i++) {
@@ -1927,6 +2509,9 @@ function samplePath(model, dist, out) {
   }
   return 0;
 }
+/* Roads whose gate is open by now (gates can open partway through a map) */
+const openRoutes = () => map.routes.filter((r) => !r.opens || state.waveIndex >= r.opens);
+const routeOf = (e) => e.route || map.routes[0];
 
 /* =====================================================================
    MODELS — Style D. Built from simple shapes plus the style kit.
@@ -4060,36 +4645,281 @@ const MODELS = {
 };
 
 /* =====================================================================
-   BOARD — overgrown outpost: metal deck, hologram path, forest around
+   BOARD — one look per world, all in Style D (crisp sci-fi, magic accents)
+   The ground is one painted surface: the road is sunk into it with soft,
+   uneven edges, and each world paints its own ground (mossy deck, flagstones,
+   red dust, living hive). A hologram ribbon flows down the middle of every
+   road toward the core. Rift gates stand at the board's edges.
    ===================================================================== */
 let map;                 // map model
 const boardGroup = new THREE.Group();
 scene.add(boardGroup);
 let crystal = null;      // energy core
-let portal = null;       // rift gate
-const ambient = { pathTex: null, glows: [], beacons: [] };
+let portals = [];        // one rift gate per road start
+const ambient = { pathTex: null, glows: [], beacons: [], ribbons: [] };
+
+const THEMES = {
+  1: { key: 'forest', name: 'Enchanted Forest', fog: 0x08131c, bg: ['#02050b', '#061220', '#0b2230'], hemi: [0x9cc2ff, 0x16261c, 0.7], sun: [0xe2ecff, 2.3], rimA: 0x3ee8ff, rimB: 0xa46bff,
+    holo: 0x45e6ff, slab: 0x1c232d, trim: 0x5a6472, edge: 0x45e6ff, side: 0x2fe0c0, outer: 0x0c1a12, spores: [0x5ff0d8, 0xb88cff, 0xd8ffb0],
+    paint: { base: ['#2c3a44', '#33424c', '#28343c', '#3a4a4a'], pattern: 'deck', patch: ['#3f6a34', '#2f5a2a', '#4f7a3a'], patchAmt: 0.55,
+      road: { edge: '#1c2a1c', fill: '#5f6a72', fill2: '#4e5860', detail: 'grate', rim: ['#4f7a3a', '#3b6a30', '#5f8f44'] } } },
+  2: { key: 'citadel', name: 'Ruined Citadel', fog: 0x0f0b18, bg: ['#04030a', '#0f0a1c', '#1d1430'], hemi: [0xbfb0ff, 0x1a1428, 0.65], sun: [0xe8dcff, 2.0], rimA: 0x9f7bff, rimB: 0xff7ab8,
+    holo: 0xb07cff, slab: 0x27222e, trim: 0x6a6276, edge: 0xb07cff, side: 0x7f5cff, outer: 0x120e18, spores: [0xc9a6ff, 0x8f7dff, 0xffd2f0],
+    paint: { base: ['#4a4652', '#524d5a', '#433f4b', '#5a5560'], pattern: 'flag', patch: ['#2f2a36', '#3a3442', '#5c4a6a'], patchAmt: 0.35,
+      road: { edge: '#1d1822', fill: '#6a6274', fill2: '#5a5264', detail: 'cobble', rim: ['#6a6276', '#55505e', '#3f3a46'] } } },
+  3: { key: 'starport', name: 'Starport Frontier', fog: 0x1a0e0a, bg: ['#0a0406', '#24100c', '#4a2216'], hemi: [0xffd2a8, 0x2a1408, 0.7], sun: [0xffe0c0, 2.4], rimA: 0xffb347, rimB: 0x58e6ff,
+    holo: 0xffb347, slab: 0x2a2420, trim: 0x7a6a60, edge: 0xffb347, side: 0xff7a2e, outer: 0x2a140c, spores: [0xffcf8a, 0xff9a5a, 0xfff0d0],
+    paint: { base: ['#8a4a2e', '#9a5634', '#7a4028', '#a4603a'], pattern: 'dust', patch: ['#6a3420', '#b46a40', '#5a4a44'], patchAmt: 0.4,
+      road: { edge: '#2a1a14', fill: '#4a4644', fill2: '#3c3836', detail: 'asphalt', rim: ['#7a4028', '#5a3020', '#9a5634'] } } },
+  4: { key: 'hive', name: 'Hive Worlds', fog: 0x100616, bg: ['#040208', '#12061c', '#22082c'], hemi: [0xffb0f0, 0x1a0a20, 0.6], sun: [0xf0d0ff, 2.0], rimA: 0x44ffd5, rimB: 0xff5fd2,
+    holo: 0x44ffd5, slab: 0x241628, trim: 0x5a3a64, edge: 0xff5fd2, side: 0x44ffd5, outer: 0x14081a, spores: [0x44ffd5, 0xff5fd2, 0xffd2f8],
+    paint: { base: ['#3a1e44', '#44244e', '#321a3a', '#4c2a54'], pattern: 'cells', patch: ['#5c2a6a', '#2a1430', '#6a3a7a'], patchAmt: 0.4,
+      road: { edge: '#140818', fill: '#4a2456', fill2: '#5a2c66', detail: 'vein', rim: ['#7a3a8a', '#5c2a6a', '#44ffd5'] } } },
+};
+const themeOf = () => THEMES[map.def.theme || map.def.world || 1] || THEMES[1];
+
+const bgCache = {};
+function applyThemeLight(T) {
+  scene.fog.color.setHex(T.fog);
+  scene.background = (bgCache[T.key] ||= makeGradientTexture(T.bg));
+  hemi.color.setHex(T.hemi[0]); hemi.groundColor.setHex(T.hemi[1]); hemi.intensity = T.hemi[2];
+  sun.color.setHex(T.sun[0]); sun.intensity = T.sun[1];
+  rimCyan.color.setHex(T.rimA); rimViolet.color.setHex(T.rimB);
+  STYLE.palette.holo = T.holo;
+}
+
+/* Paint the ground: one canvas for the whole board */
+function paintGround(T, rand) {
+  const { cols, rows } = map;
+  const P = Math.min(112, Math.floor(2048 / Math.max(cols, rows)));
+  const W = cols * P, H = rows * P;
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const g = cv.getContext('2d');
+  const X = (x) => (x + cols / 2) * P, Z = (z) => (z + rows / 2) * P;
+  const pt = T.paint;
+  const pick = (a) => a[Math.floor(rand() * a.length)];
+  const blob = (x, y, r, color, a) => {
+    const gr = g.createRadialGradient(x, y, 0, x, y, r);
+    gr.addColorStop(0, color); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.globalAlpha = a; g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1;
+  };
+  g.fillStyle = pt.base[0]; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < cols * rows * 3; i++) blob(rand() * W, rand() * H, P * (0.4 + rand() * 1.2), pick(pt.base), 0.5);
+  // Ground pattern
+  if (pt.pattern === 'deck') {
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const x = c * P, y = r * P, sh = (rand() - 0.5) * 18;
+      g.fillStyle = `rgba(${150 + sh},${170 + sh},${185 + sh},0.06)`; g.fillRect(x + 3, y + 3, P - 6, P - 6);
+      g.strokeStyle = 'rgba(0,0,0,0.45)'; g.lineWidth = 2.5; g.strokeRect(x + 1.5, y + 1.5, P - 3, P - 3);
+      g.strokeStyle = 'rgba(190,220,235,0.1)'; g.lineWidth = 1.2; g.strokeRect(x + 4.5, y + 4.5, P - 9, P - 9);
+      g.fillStyle = 'rgba(200,225,240,0.22)';
+      for (const [u, v] of [[8, 8], [P - 8, 8], [8, P - 8], [P - 8, P - 8]]) { g.beginPath(); g.arc(x + u, y + v, 2, 0, 7); g.fill(); }
+      if (rand() < 0.18) { g.strokeStyle = 'rgba(0,0,0,0.3)'; g.lineWidth = 1.5; for (let k = 0; k < 5; k++) { g.beginPath(); g.moveTo(x + P * 0.25, y + P * (0.3 + k * 0.1)); g.lineTo(x + P * 0.75, y + P * (0.3 + k * 0.1)); g.stroke(); } }
+    }
+  } else if (pt.pattern === 'flag') {
+    for (let r = 0; r < rows * 2; r++) {
+      let x = -rand() * P * 0.6;
+      while (x < W) {
+        const w = P * (0.45 + rand() * 0.7), y = r * P * 0.5, sh = (rand() - 0.5) * 26;
+        g.fillStyle = `rgba(${120 + sh},${112 + sh},${130 + sh},0.22)`; g.fillRect(x + 2, y + 2, w - 4, P * 0.5 - 4);
+        g.strokeStyle = 'rgba(10,6,16,0.55)'; g.lineWidth = 3; g.strokeRect(x + 1, y + 1, w - 2, P * 0.5 - 2);
+        if (rand() < 0.15) { g.strokeStyle = 'rgba(10,6,16,0.5)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x + w * rand(), y + 2); g.lineTo(x + w * rand(), y + P * 0.25); g.lineTo(x + w * rand(), y + P * 0.5 - 2); g.stroke(); }
+        if (rand() < 0.05) { g.fillStyle = 'rgba(176,124,255,0.35)'; g.font = `${P * 0.28}px serif`; g.fillText('ᚱᛟᚾᛖ'[Math.floor(rand() * 4)], x + w * 0.35, y + P * 0.36); }
+        x += w;
+      }
+    }
+  } else if (pt.pattern === 'dust') {
+    g.strokeStyle = 'rgba(255,210,170,0.08)'; g.lineWidth = 2;
+    for (let i = 0; i < cols * rows * 1.6; i++) { const x = rand() * W, y = rand() * H, L = P * (0.5 + rand()); g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + L / 2, y - P * 0.12, x + L, y); g.stroke(); }
+    for (let i = 0; i < Math.round(cols * rows * 0.06); i++) {   // landing plates
+      const c = Math.floor(rand() * (cols - 2)), r = Math.floor(rand() * (rows - 2)), w = 1 + Math.floor(rand() * 2), h = 1 + Math.floor(rand() * 2);
+      g.fillStyle = 'rgba(70,64,62,0.55)'; g.fillRect(c * P + 4, r * P + 4, w * P - 8, h * P - 8);
+      g.strokeStyle = 'rgba(20,14,12,0.7)'; g.lineWidth = 3; g.strokeRect(c * P + 4, r * P + 4, w * P - 8, h * P - 8);
+      g.save(); g.beginPath(); g.rect(c * P + 4, r * P + 4, w * P - 8, 10); g.clip();
+      for (let k = -2; k < w * 8; k++) { g.fillStyle = k % 2 ? 'rgba(255,190,60,0.6)' : 'rgba(30,20,10,0.6)'; g.beginPath(); g.moveTo(c * P + k * 14, r * P + 4); g.lineTo(c * P + k * 14 + 7, r * P + 4); g.lineTo(c * P + k * 14 - 3, r * P + 14); g.lineTo(c * P + k * 14 - 10, r * P + 14); g.fill(); }
+      g.restore();
+    }
+  } else if (pt.pattern === 'cells') {
+    for (let i = 0; i < cols * rows * 1.3; i++) {
+      const x = rand() * W, y = rand() * H, r = P * (0.18 + rand() * 0.35);
+      g.fillStyle = 'rgba(20,6,26,0.35)'; g.beginPath(); g.ellipse(x, y, r, r * (0.7 + rand() * 0.3), rand() * 3, 0, 7); g.fill();
+      g.strokeStyle = 'rgba(255,120,220,0.12)'; g.lineWidth = 2; g.stroke();
+    }
+    g.strokeStyle = 'rgba(68,255,213,0.16)'; g.lineWidth = 2.2;
+    for (let i = 0; i < cols * 1.5; i++) { let x = rand() * W, y = rand() * H; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 6; k++) { x += (rand() - 0.5) * P * 1.4; y += (rand() - 0.5) * P * 1.4; g.lineTo(x, y); } g.stroke(); }
+  }
+  // Patches (moss, grime, drifts, creep)
+  for (let i = 0; i < cols * rows * pt.patchAmt; i++) {
+    const x = rand() * W, y = rand() * H;
+    for (let k = 0; k < 5; k++) blob(x + (rand() - 0.5) * P * 0.8, y + (rand() - 0.5) * P * 0.8, P * (0.15 + rand() * 0.35), pick(pt.patch), 0.55);
+  }
+  // Roads: a dark bed, a ragged rim, the surface, then its detail
+  const rd = pt.road;
+  const along = (R, step, f) => { const p = new THREE.Vector3(); for (let d = 0; d <= R.total; d += step) { const yaw = samplePath(R, d, p); f(p.x, p.z, Math.cos(yaw), -Math.sin(yaw), d); } };
+  const strokeRoute = (R, width, style, alpha = 1) => {
+    g.globalAlpha = alpha; g.strokeStyle = style; g.lineWidth = width; g.lineCap = 'round'; g.lineJoin = 'round';
+    g.beginPath(); R.points.forEach((q, i) => (i ? g.lineTo(X(q.x), Z(q.z)) : g.moveTo(X(q.x), Z(q.z)))); g.stroke(); g.globalAlpha = 1;
+  };
+  for (const R of map.routes) strokeRoute(R, (ROAD_W * 2 + 0.42) * P, rd.edge, 0.55);
+  for (const R of map.routes) along(R, 0.09, (x, z, sx, sz) => {
+    for (const s of [-1, 1]) {
+      const o = ROAD_W + 0.02 + rand() * 0.16;
+      g.fillStyle = rd.edge; g.globalAlpha = 0.85; g.beginPath(); g.arc(X(x + sx * o * s), Z(z + sz * o * s), P * (0.05 + rand() * 0.1), 0, 7); g.fill();
+    }
+  });
+  g.globalAlpha = 1;
+  for (const R of map.routes) strokeRoute(R, ROAD_W * 2 * P, rd.fill);
+  for (const R of map.routes) along(R, 0.12, (x, z) => blob(X(x + (rand() - 0.5) * 0.6), Z(z + (rand() - 0.5) * 0.6), P * (0.12 + rand() * 0.2), rd.fill2, 0.6));
+  if (rd.detail === 'grate') {
+    g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 2;
+    for (const R of map.routes) along(R, 0.16, (x, z, sx, sz) => { g.beginPath(); g.moveTo(X(x - sx * ROAD_W * 0.8), Z(z - sz * ROAD_W * 0.8)); g.lineTo(X(x + sx * ROAD_W * 0.8), Z(z + sz * ROAD_W * 0.8)); g.stroke(); });
+    g.strokeStyle = 'rgba(180,210,225,0.1)'; g.lineWidth = 1;
+    for (const R of map.routes) along(R, 0.16, (x, z, sx, sz) => { g.beginPath(); g.moveTo(X(x - sx * ROAD_W * 0.8) + 2, Z(z - sz * ROAD_W * 0.8) + 2); g.lineTo(X(x + sx * ROAD_W * 0.8) + 2, Z(z + sz * ROAD_W * 0.8) + 2); g.stroke(); });
+  } else if (rd.detail === 'cobble') {
+    for (const R of map.routes) along(R, 0.07, (x, z, sx, sz) => {
+      const o = (rand() - 0.5) * ROAD_W * 1.8, sh = (rand() - 0.5) * 30;
+      g.fillStyle = `rgb(${80 + sh},${72 + sh},${88 + sh})`; g.strokeStyle = 'rgba(10,6,14,0.7)'; g.lineWidth = 1.5;
+      g.beginPath(); g.ellipse(X(x + sx * o), Z(z + sz * o), P * (0.06 + rand() * 0.05), P * (0.05 + rand() * 0.04), rand() * 3, 0, 7); g.fill(); g.stroke();
+    });
+  } else if (rd.detail === 'asphalt') {
+    for (let i = 0; i < 3000; i++) { g.fillStyle = rand() < 0.5 ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.12)'; g.fillRect(rand() * W, rand() * H, 2, 2); }
+    g.setLineDash([P * 0.18, P * 0.14]);
+    for (const R of map.routes) for (const s of [-1, 1]) {
+      g.strokeStyle = 'rgba(255,190,70,0.55)'; g.lineWidth = 3; g.beginPath();
+      let first = true;
+      along(R, 0.1, (x, z, sx, sz) => { const px = X(x + sx * s * ROAD_W * 0.82), pz = Z(z + sz * s * ROAD_W * 0.82); if (first) { g.moveTo(px, pz); first = false; } else g.lineTo(px, pz); });
+      g.stroke();
+    }
+    g.setLineDash([]);
+  } else if (rd.detail === 'vein') {
+    for (const R of map.routes) for (const o of [-0.25, 0.22]) {
+      g.strokeStyle = 'rgba(255,95,210,0.35)'; g.lineWidth = 3; g.beginPath();
+      let first = true;
+      along(R, 0.1, (x, z, sx, sz, d) => { const w = o + Math.sin(d * 2.3 + o * 9) * 0.08, px = X(x + sx * w), pz = Z(z + sz * w); if (first) { g.moveTo(px, pz); first = false; } else g.lineTo(px, pz); });
+      g.stroke();
+    }
+  }
+  // Ragged overgrowth spilling over the road's edges
+  for (const R of map.routes) along(R, 0.22, (x, z, sx, sz) => {
+    if (rand() < 0.45) return;
+    const s = rand() < 0.5 ? -1 : 1, o = ROAD_W - 0.06 + rand() * 0.22;
+    for (let k = 0; k < 3; k++) blob(X(x + sx * o * s + (rand() - 0.5) * 0.12), Z(z + sz * o * s + (rand() - 0.5) * 0.12), P * (0.05 + rand() * 0.09), pick(rd.rim), 0.9);
+  });
+  // Darker toward the board's rim
+  const vg = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.72);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.38)');
+  g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  return tex;
+}
+
+/* The ground surface: a fine grid, sunk along the roads */
+function buildGround(T, rand) {
+  const { cols, rows } = map;
+  const S = 6, nx = cols * S, nz = rows * S;
+  const pos = new Float32Array((nx + 1) * (nz + 1) * 3), uv = new Float32Array((nx + 1) * (nz + 1) * 2), idx = [];
+  for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) {
+    const k = j * (nx + 1) + i, x = i / S - cols / 2, z = j / S - rows / 2;
+    pos[k * 3] = x; pos[k * 3 + 1] = groundAt(x, z); pos[k * 3 + 2] = z;
+    uv[k * 2] = i / nx; uv[k * 2 + 1] = 1 - j / nz;
+  }
+  for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i, b = a + 1, c = a + nx + 1, d = c + 1; idx.push(a, c, b, b, c, d); }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  geo.setIndex(idx);
+  geo.computeVertexNormals();
+  // A skirt down the four sides, so the sunk road never shows a gap at the rim
+  const sk = [];
+  const edge = (i0, j0, di, dj, n) => {
+    for (let k = 0; k < n; k++) {
+      const a = [(i0 + di * k) / S - cols / 2, (j0 + dj * k) / S - rows / 2], b = [(i0 + di * (k + 1)) / S - cols / 2, (j0 + dj * (k + 1)) / S - rows / 2];
+      const ya = groundAt(a[0], a[1]), yb = groundAt(b[0], b[1]);
+      sk.push(a[0], ya, a[1], a[0], -0.02, a[1], b[0], yb, b[1], b[0], yb, b[1], a[0], -0.02, a[1], b[0], -0.02, b[1]);
+    }
+  };
+  edge(0, 0, 1, 0, nx); edge(nx, nz, -1, 0, nx); edge(0, nz, 0, -1, nz); edge(nx, 0, 0, 1, nz);
+  const skGeo = new THREE.BufferGeometry();
+  skGeo.setAttribute('position', new THREE.Float32BufferAttribute(sk, 3));
+  skGeo.computeVertexNormals();
+  boardGroup.add(new THREE.Mesh(skGeo, new THREE.MeshStandardMaterial({ color: T.slab, roughness: 0.7, metalness: 0.5, side: THREE.DoubleSide })));
+  const mat = new THREE.MeshStandardMaterial({ map: paintGround(T, rand), roughness: T.key === 'starport' ? 0.92 : 0.78, metalness: T.key === 'forest' ? 0.35 : T.key === 'starport' ? 0.1 : 0.15 });
+  const ground = new THREE.Mesh(geo, mat);
+  ground.receiveShadow = true;
+  ground.userData.noShadow = true;
+  boardGroup.add(ground);
+  return ground;
+}
+
+/* The flowing hologram down each road. Stretches shared by two roads are drawn once. */
+function buildRibbons(T) {
+  ambient.pathTex = chevronTex.clone();
+  ambient.pathTex.needsUpdate = true;
+  ambient.pathTex.wrapS = ambient.pathTex.wrapT = THREE.RepeatWrapping;
+  ambient.ribbons = [];
+  const HW = 0.17, y = PATH_H + 0.008;
+  const drawn = [];
+  for (const R of map.routes) {
+    const pos = [], uvs = [], idx = [];
+    let along = 0, run = 0;
+    const P = R.points;
+    for (let i = 0; i < P.length - 1; i++) {
+      const a = P[i], b = P[i + 1];
+      const L = R.segLens[i];
+      const shared = drawn.some((q) => q.some((o) => (o.x - a.x) ** 2 + (o.z - a.z) ** 2 < 0.04));
+      if (!shared) {
+        const dx = (b.x - a.x) / (L || 1), dz = (b.z - a.z) / (L || 1);
+        const sx = -dz * HW, sz = dx * HW;
+        const v0 = along * 2.2, v1 = (along + L) * 2.2;
+        const k = pos.length / 3;
+        pos.push(a.x - sx, y, a.z - sz, a.x + sx, y, a.z + sz, b.x - sx, y, b.z - sz, b.x + sx, y, b.z + sz);
+        uvs.push(0, v0, 1, v0, 0, v1, 1, v1);
+        idx.push(k, k + 2, k + 1, k + 1, k + 2, k + 3);
+        run++;
+      }
+      along += L;
+    }
+    drawn.push(P.filter((_, i) => i % 2 === 0));
+    if (!pos.length) continue;
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+    geo.setIndex(idx);
+    const mat = STYLE.holo(T.holo, 0.5, ambient.pathTex);
+    const ribbon = new THREE.Mesh(geo, mat);
+    ribbon.renderOrder = 2;
+    ribbon.visible = !R.opens;
+    boardGroup.add(ribbon);
+    ambient.ribbons.push({ route: R, mesh: ribbon, mat, grow: R.opens ? 0 : 1 });
+    ambient.glows.push({ mat, base: 0.5, amp: 0.1, speed: 2, opacity: true });
+  }
+}
 
 function buildBoard() {
   boardGroup.clear();
-  ambient.glows = []; ambient.beacons = [];
+  ambient.glows = []; ambient.beacons = []; ambient.ribbons = [];
+  const T = themeOf();
+  applyThemeLight(T);
   const { cols, rows } = map;
-  const P = STYLE.palette;
-  const rand = mulberry32(7);
+  const rand = mulberry32((map.def.seed || 7) * 7919 + cols * 31 + rows);
 
-  // Forest floor
-  const ground = mesh(new THREE.PlaneGeometry(140, 140), STYLE.matte(0x0c1a12, 1), 0, -0.8, 0);
-  ground.rotation.x = -Math.PI / 2;
-  ground.receiveShadow = true;
-  boardGroup.add(ground);
+  // Far ground
+  const outer = mesh(new THREE.PlaneGeometry(140, 140), STYLE.matte(T.outer, 1), 0, -0.8, 0);
+  outer.rotation.x = -Math.PI / 2;
+  outer.receiveShadow = true;
+  boardGroup.add(outer);
 
-  // Outpost platform with lit edge strips
-  const slab = mesh(new THREE.BoxGeometry(cols + 0.8, 0.8, rows + 0.8), STYLE.metal(0x1c232d, 0.7, 0.6), 0, -0.4, 0);
+  // The platform: a slab with lit edge strips
+  const slab = mesh(new THREE.BoxGeometry(cols + 0.8, 0.8, rows + 0.8), STYLE.metal(T.slab, 0.7, 0.6), 0, -0.4, 0);
   slab.receiveShadow = slab.castShadow = true;
-  const trim = mesh(new THREE.BoxGeometry(cols + 0.9, 0.06, rows + 0.9), STYLE.metal(P.steel, 0.4, 0.8), 0, -0.03, 0);
+  const trim = mesh(new THREE.BoxGeometry(cols + 0.9, 0.06, rows + 0.9), STYLE.metal(T.trim, 0.4, 0.8), 0, -0.03, 0);
   trim.receiveShadow = true;
   boardGroup.add(slab, trim);
-  const edgeGlow = STYLE.glow(P.holo, 1.5);
-  const sideGlow = STYLE.glow(P.teal, 0.9);
+  const edgeGlow = STYLE.glow(T.edge, 1.5);
+  const sideGlow = STYLE.glow(T.side, 0.9);
   ambient.glows.push({ mat: edgeGlow, base: 1.5, amp: 0.35, speed: 1.3 });
   const W = cols + 0.92, D = rows + 0.92;
   for (const [w, d, x, z] of [[W, 0.03, 0, D / 2], [W, 0.03, 0, -D / 2], [0.03, D, W / 2, 0], [0.03, D, -W / 2, 0]]) {
@@ -4097,142 +4927,18 @@ function buildBoard() {
     boardGroup.add(mesh(new THREE.BoxGeometry(w + (d < 0.1 ? 0 : 0.01), 0.02, d + (w < 0.1 ? 0 : 0.01)), sideGlow, x * 1.001, -0.5, z * 1.001));
   }
 
-  // Deck tiles and path gratings (one draw call each)
-  let deckCount = 0, pathCount = 0;
-  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) (map.isPath(c, r) ? pathCount++ : deckCount++);
-  const deck = new THREE.InstancedMesh(new THREE.BoxGeometry(0.95, TILE_H, 0.95), new THREE.MeshStandardMaterial({ map: deckTex, roughness: 0.5, metalness: 0.65 }), deckCount);
-  const pathMat = new THREE.MeshStandardMaterial({ map: grateTex, roughness: 0.7, metalness: 0.6 });
-  const path = new THREE.InstancedMesh(new THREE.BoxGeometry(1.0, PATH_H, 1.0), pathMat, pathCount);
-  deck.receiveShadow = path.receiveShadow = true;
-  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(1, 1, 1), up = new THREE.Vector3(0, 1, 0);
-  const col = new THREE.Color();
-  const deckSpots = [];
-  let di = 0, pi = 0;
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      const p = map.toWorld(c, r);
-      if (map.isPath(c, r)) {
-        m4.makeTranslation(p.x, PATH_H / 2, p.z);
-        path.setMatrixAt(pi, m4);
-        col.setHSL(0.6, 0.12, 0.26 + (rand() - 0.5) * 0.04);
-        path.setColorAt(pi++, col);
-      } else {
-        q.setFromAxisAngle(up, Math.floor(rand() * 4) * (Math.PI / 2));
-        m4.compose(new THREE.Vector3(p.x, TILE_H / 2, p.z), q, sc);
-        deck.setMatrixAt(di, m4);
-        const mossy = rand() < 0.22;
-        if (mossy) col.setHSL(0.27 + rand() * 0.04, 0.2, 0.27 + rand() * 0.04);
-        else col.setHSL(0.59, 0.1 + rand() * 0.04, 0.33 + ((c + r) % 2 ? 0.02 : -0.02) + (rand() - 0.5) * 0.04);
-        deck.setColorAt(di++, col);
-        deckSpots.push({ c, r, p, mossy });
-      }
-    }
-  }
-  deck.instanceColor.needsUpdate = path.instanceColor.needsUpdate = true;
-  boardGroup.add(deck, path);
+  buildGround(T, rand);
+  buildRibbons(T);
+  buildBoardProps(T, rand);
+  buildSurround(T, rand);
 
-  // Hologram path: a glowing ribbon of chevrons that flows toward the core
-  ambient.pathTex = chevronTex.clone();
-  ambient.pathTex.needsUpdate = true;
-  ambient.pathTex.wrapS = ambient.pathTex.wrapT = THREE.RepeatWrapping;
-  const ribbonMat = STYLE.holo(P.holo, 0.5, ambient.pathTex);
-  const nodeMat = STYLE.holo(P.holo, 0.55, dotTex);
-  const HW = 0.2, y = PATH_H + 0.006;
-  let along = 0;
-  for (let i = 0; i < map.points.length - 1; i++) {
-    const a = map.points[i], b = map.points[i + 1];
-    const dir = new THREE.Vector3().subVectors(b, a).setY(0).normalize();
-    const side = new THREE.Vector3(-dir.z, 0, dir.x).multiplyScalar(HW);
-    const L = a.distanceTo(b);
-    const v0 = along * 2.2, v1 = (along + L) * 2.2;
-    along += L;
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.Float32BufferAttribute([
-      a.x - side.x, y, a.z - side.z, a.x + side.x, y, a.z + side.z, b.x - side.x, y, b.z - side.z, b.x + side.x, y, b.z + side.z,
-    ], 3));
-    geo.setAttribute('uv', new THREE.Float32BufferAttribute([0, v0, 1, v0, 0, v1, 1, v1], 2));
-    geo.setIndex([0, 2, 1, 1, 2, 3]);
-    const ribbon = new THREE.Mesh(geo, ribbonMat);
-    ribbon.renderOrder = 2;
-    boardGroup.add(ribbon);
-    if (i > 0) {
-      const node = mesh(new THREE.CircleGeometry(0.42, 24), nodeMat, a.x, y + 0.002, a.z);
-      node.rotation.x = -Math.PI / 2;
-      node.renderOrder = 2;
-      boardGroup.add(node);
-    }
-  }
-  ambient.glows.push({ mat: ribbonMat, base: 0.5, amp: 0.1, speed: 2, opacity: true });
-
-  // Overgrowth: moss clumps on deck tiles and slab edges
-  const mossGeo = new THREE.IcosahedronGeometry(0.13, 0);
-  const mossMat = STYLE.matte(0xffffff, 1);
-  const mossSpots = [];
-  for (const s of deckSpots) {
-    const n = s.mossy ? 2 + Math.floor(rand() * 3) : rand() < 0.18 ? 1 : 0;
-    for (let k = 0; k < n; k++) {
-      const ex = rand() < 0.5 ? (rand() < 0.5 ? -0.4 : 0.4) : (rand() - 0.5) * 0.8;
-      const ez = Math.abs(ex) === 0.4 ? (rand() - 0.5) * 0.8 : (rand() < 0.5 ? -0.4 : 0.4);
-      mossSpots.push([s.p.x + ex, TILE_H, s.p.z + ez, 0.6 + rand() * 0.8]);
-    }
-  }
-  for (let k = 0; k < 46; k++) {   // along the platform rim
-    const onX = rand() < 0.62;
-    const x = onX ? (rand() - 0.5) * (cols + 0.6) : (rand() < 0.5 ? -1 : 1) * (cols / 2 + 0.38);
-    const z = onX ? (rand() < 0.5 ? -1 : 1) * (rows / 2 + 0.38) : (rand() - 0.5) * (rows + 0.6);
-    mossSpots.push([x, 0.01, z, 0.9 + rand() * 0.9]);
-  }
-  const moss = new THREE.InstancedMesh(mossGeo, mossMat, mossSpots.length);
-  mossSpots.forEach(([x, yy, z, s], i) => {
-    q.setFromAxisAngle(up, rand() * 6.28);
-    m4.compose(new THREE.Vector3(x, yy, z), q, new THREE.Vector3(s, s * 0.38, s));
-    moss.setMatrixAt(i, m4);
-    col.setHex(rand() < 0.5 ? P.moss : P.mossDark).offsetHSL(0, 0, (rand() - 0.5) * 0.06);
-    moss.setColorAt(i, col);
-  });
-  moss.instanceColor.needsUpdate = true;
-  moss.receiveShadow = true;
-  boardGroup.add(moss);
-
-  // Vines hanging over the platform sides
-  const vineCount = 54;
-  const vines = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 1, 0.02), STYLE.matte(P.mossDark, 1), vineCount);
-  for (let k = 0; k < vineCount; k++) {
-    const len = 0.25 + rand() * 0.55;
-    const side = Math.floor(rand() * 3);   // the front edge stays clear for the camera
-    let x, z, ry = 0;
-    if (side === 0) { x = (rand() - 0.5) * cols; z = -(rows / 2 + 0.415); }
-    else { x = (side === 1 ? -1 : 1) * (cols / 2 + 0.415); z = (rand() - 0.5) * rows; ry = Math.PI / 2; }
-    q.setFromEuler(new THREE.Euler(0, ry, (rand() - 0.5) * 0.25));
-    m4.compose(new THREE.Vector3(x, -len / 2 + 0.02, z), q, new THREE.Vector3(1, len, 1));
-    vines.setMatrixAt(k, m4);
-  }
-  boardGroup.add(vines);
-
-  // Grass tufts poking through the deck seams
-  const tuftSpots = deckSpots.filter(() => rand() < 0.3);
-  const tufts = new THREE.InstancedMesh(new THREE.ConeGeometry(0.028, 0.17, 3), STYLE.matte(0x6aa84a, 0.9), tuftSpots.length * 3);
-  let ti = 0;
-  for (const s of tuftSpots) {
-    const ox = (rand() < 0.5 ? -1 : 1) * 0.38, oz = (rand() - 0.5) * 0.7;
-    for (let k = 0; k < 3; k++) {
-      q.setFromEuler(new THREE.Euler((rand() - 0.5) * 0.6, 0, (rand() - 0.5) * 0.6));
-      const h = 0.7 + rand() * 0.6;
-      m4.compose(new THREE.Vector3(s.p.x + ox + (rand() - 0.5) * 0.08, TILE_H + 0.06 * h, s.p.z + oz + (rand() - 0.5) * 0.08), q, new THREE.Vector3(1, h, 1));
-      tufts.setMatrixAt(ti++, m4);
-    }
-  }
-  boardGroup.add(tufts);
-
-  // Forest around the outpost (front edge gets low bushes so the board stays clear)
-  buildForest(rand);
-
-  // Corner antenna pylons with blinking tips
-  const pylonMat = STYLE.metal(P.steel, 0.4, 0.8);
+  // Corner pylons with blinking tips
+  const pylonMat = STYLE.metal(STYLE.palette.steel, 0.4, 0.8);
   for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
     const x = sx * (cols / 2 + 0.25), z = sz * (rows / 2 + 0.25);
+    if (map.gates.some((gt) => Math.hypot(gt.pos.x - x, gt.pos.z - z) < 1.2)) continue;
     const mast = mesh(new THREE.CylinderGeometry(0.03, 0.05, 0.7, 6), pylonMat, x, 0.35, z);
-    const tipMat = STYLE.glow(sz < 0 ? P.holo : P.warn, 2.5);
+    const tipMat = STYLE.glow(sz < 0 ? T.holo : T.side, 2.5);
     const tip = mesh(new THREE.SphereGeometry(0.05, 10, 8), tipMat, x, 0.72, z);
     noShadow(tip);
     boardGroup.add(shadowed(mast), tip);
@@ -4240,8 +4946,139 @@ function buildBoard() {
   }
 
   buildCore();
-  buildRiftGate();
-  buildSpores();
+  portals = map.gates.map((gt, i) => buildRiftGate(gt, i));
+  buildSpores(T);
+}
+
+/* Small things on the board (never on the road, a pad or the core) */
+function freeSpots(rand, chance, margin = 0.95) {
+  const out = [];
+  const padSet = new Set((map.def.pads || []).map(([c, r]) => c + ',' + r));
+  const core = map.corePos;
+  for (let r = 0; r < map.rows; r++) for (let c = 0; c < map.cols; c++) {
+    if (padSet.has(c + ',' + r) || rand() > chance) continue;
+    const p = map.toWorld(c, r);
+    p.x += (rand() - 0.5) * 0.6; p.z += (rand() - 0.5) * 0.6;
+    if (map.roadDist(p.x, p.z) < margin || Math.hypot(p.x - core.x, p.z - core.z) < 1.1) continue;
+    if ([...padSet].some((k) => { const [pc, pr] = k.split(',').map(Number); const q = map.toWorld(pc, pr); return Math.hypot(q.x - p.x, q.z - p.z) < 0.62; })) continue;
+    p.y = TILE_H;
+    out.push(p);
+  }
+  return out;
+}
+function scatter(geo, material, spots, scaleFn, { yOff = 0, tint = null, shadow = true, tilt = 0 } = {}) {
+  if (!spots.length) return null;
+  const im = new THREE.InstancedMesh(geo, material, spots.length);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), col = new THREE.Color();
+  spots.forEach((p, i) => {
+    const s = scaleFn(i);
+    e.set((Math.random() - 0.5) * tilt, Math.random() * 6.28, (Math.random() - 0.5) * tilt);
+    q.setFromEuler(e);
+    m4.compose(new THREE.Vector3(p.x, p.y + yOff * (s.y || s), p.z), q, typeof s === 'number' ? new THREE.Vector3(s, s, s) : s);
+    im.setMatrixAt(i, m4);
+    if (tint) im.setColorAt(i, col.setHex(tint(i)));
+  });
+  if (im.instanceColor) im.instanceColor.needsUpdate = true;
+  im.castShadow = shadow; im.receiveShadow = true;
+  boardGroup.add(im);
+  return im;
+}
+function buildBoardProps(T, rand) {
+  const P = STYLE.palette;
+  const spots = freeSpots(rand, 0.55);
+  const pickN = (n) => spots.splice(0, Math.min(n, spots.length));
+  if (T.key === 'forest') {
+    scatter(new THREE.IcosahedronGeometry(0.13, 0), STYLE.matte(0xffffff, 1), pickN(40).flatMap((p) => [p, p.clone().add(new THREE.Vector3((rand() - 0.5) * 0.3, 0, (rand() - 0.5) * 0.3))]), () => { const s = 0.6 + rand() * 0.9; return new THREE.Vector3(s, s * 0.38, s); }, { tint: () => (rand() < 0.5 ? P.moss : P.mossDark), shadow: false });
+    const tufts = pickN(40).flatMap((p) => [0, 1, 2].map(() => p.clone().add(new THREE.Vector3((rand() - 0.5) * 0.16, 0.06, (rand() - 0.5) * 0.16))));
+    scatter(new THREE.ConeGeometry(0.028, 0.17, 3), STYLE.matte(0x6aa84a, 0.9), tufts, () => 0.7 + rand() * 0.6, { tilt: 0.6, shadow: false });
+    scatter(new THREE.DodecahedronGeometry(0.1, 0), STYLE.matte(0x5a6470, 0.9), pickN(10), () => 0.6 + rand() * 0.8, { yOff: 0.03 });
+    // Glowing mushrooms
+    const mush = pickN(8);
+    scatter(new THREE.CylinderGeometry(0.015, 0.02, 0.12, 5), STYLE.matte(0xd8e8d0, 0.8), mush, () => 1, { yOff: 0.06, shadow: false });
+    const capMat = STYLE.glow(0x5ff0d8, 1.6);
+    scatter(new THREE.SphereGeometry(0.05, 8, 5, 0, 6.3, 0, 1.6), capMat, mush, () => 1, { yOff: 0.12, shadow: false });
+  } else if (T.key === 'citadel') {
+    scatter(new THREE.DodecahedronGeometry(0.11, 0), STYLE.matte(0x6a6276, 0.95), pickN(36), () => 0.5 + rand() * 0.9, { yOff: 0.03, tint: () => (rand() < 0.5 ? 0x6a6276 : 0x55505e) });
+    const stumps = pickN(7);
+    scatter(new THREE.CylinderGeometry(0.13, 0.15, 0.3, 8), STYLE.matte(0x7a7286, 0.85), stumps, () => new THREE.Vector3(1, 0.6 + rand() * 1.4, 1), { yOff: 0.15 });
+    scatter(new THREE.BoxGeometry(0.42, 0.18, 0.2), STYLE.matte(0x5c566a, 0.9), pickN(6), () => 0.8 + rand() * 0.5, { yOff: 0.09, tilt: 0.2 });
+    const runes = pickN(6);
+    const rMat = STYLE.holo(0xb07cff, 0.55, runeTex);
+    for (const p of runes) { const d = mesh(new THREE.CircleGeometry(0.24, 20), rMat, p.x, TILE_H + 0.006, p.z); d.rotation.x = -Math.PI / 2; d.rotation.z = rand() * 6; boardGroup.add(d); }
+    ambient.glows.push({ mat: rMat, base: 0.45, amp: 0.15, speed: 1.1, opacity: true });
+  } else if (T.key === 'starport') {
+    const crates = pickN(12);
+    scatter(new THREE.BoxGeometry(0.3, 0.3, 0.3), STYLE.metal(0x8a6a4a, 0.7, 0.4), crates, () => 0.7 + rand() * 0.5, { yOff: 0.15, tint: () => [0x8a6a4a, 0x5a6472, 0xa04a2e][Math.floor(rand() * 3)] });
+    scatter(new THREE.CylinderGeometry(0.1, 0.1, 0.26, 10), STYLE.metal(0xb34a2a, 0.5, 0.6), pickN(10), () => 1, { yOff: 0.13, tint: () => (rand() < 0.5 ? 0xb34a2a : 0xd8a040) });
+    scatter(new THREE.DodecahedronGeometry(0.12, 0), STYLE.matte(0x7a3a22, 1), pickN(26), () => 0.5 + rand() * 0.9, { yOff: 0.02 });
+    const lamps = pickN(6), lampMat = STYLE.glow(0xffb347, 2.4);
+    scatter(new THREE.CylinderGeometry(0.02, 0.03, 0.3, 5), STYLE.metal(0x3a3634, 0.5, 0.7), lamps, () => 1, { yOff: 0.15 });
+    scatter(new THREE.SphereGeometry(0.04, 8, 6), lampMat, lamps, () => 1, { yOff: 0.32, shadow: false });
+    ambient.beacons.push({ mat: lampMat, phase: 1, speed: 0.8 });
+  } else if (T.key === 'hive') {
+    const pods = pickN(14), podMat = STYLE.glow(0xff5fd2, 1.2);
+    scatter(new THREE.SphereGeometry(0.11, 10, 8), STYLE.matte(0x5c2a6a, 0.6), pods, () => new THREE.Vector3(1, 0.7, 1), { yOff: 0.06 });
+    scatter(new THREE.SphereGeometry(0.05, 8, 6), podMat, pods, () => 1, { yOff: 0.12, shadow: false });
+    ambient.glows.push({ mat: podMat, base: 1.2, amp: 0.6, speed: 1.6 });
+    scatter(new THREE.ConeGeometry(0.06, 0.34, 5), STYLE.glow(0x44ffd5, 0.8), pickN(16), () => 0.6 + rand() * 0.8, { yOff: 0.15, tilt: 0.5 });
+    scatter(new THREE.IcosahedronGeometry(0.13, 0), STYLE.matte(0x3a1546, 1), pickN(30), () => { const s = 0.6 + rand() * 0.9; return new THREE.Vector3(s, s * 0.4, s); }, { shadow: false, tint: () => (rand() < 0.5 ? 0x3a1546 : 0x5c2a6a) });
+  }
+}
+
+/* What surrounds the platform */
+function surroundSpots(rand, n, minS, maxS) {
+  const { cols, rows } = map;
+  const spots = [];
+  const halfX = cols / 2 + 0.9, halfZ = rows / 2 + 0.9;
+  let guard = 0;
+  while (spots.length < n && guard++ < 5000) {
+    const x = (rand() - 0.5) * (cols + 16), z = (rand() - 0.5) * (rows + 13) - 1.2;
+    if (Math.abs(x) < halfX && Math.abs(z) < halfZ) continue;
+    if (map.gates.some((g) => Math.hypot(g.pos.x - x, g.pos.z - z) < 1.6)) continue;   // keep the gates clear
+    const front = z > rows / 2;
+    const s = front ? minS * 0.55 + rand() * minS * 0.4 : minS + rand() * (maxS - minS);
+    if (spots.some((o) => (o.x - x) ** 2 + (o.z - z) ** 2 < 0.55 * (o.s + s))) continue;
+    spots.push({ x, z, s, front, y: -0.8 });
+  }
+  return spots;
+}
+function buildSurround(T, rand) {
+  if (T.key === 'forest') { buildForest(rand); return; }
+  const P = STYLE.palette;
+  if (T.key === 'citadel') {
+    const sp = surroundSpots(rand, 70, 0.6, 1.4);
+    const walls = sp.filter((s) => !s.front && rand() < 0.4), cols = sp.filter((s) => !walls.includes(s) && rand() < 0.5), trees = sp.filter((s) => !walls.includes(s) && !cols.includes(s));
+    scatter(new THREE.BoxGeometry(1.4, 1.2, 0.4), STYLE.matte(0x3a3444, 0.9), walls.map((s) => new THREE.Vector3(s.x, -0.8, s.z)), (i) => new THREE.Vector3(walls[i].s, walls[i].s * (0.5 + rand()), walls[i].s), { yOff: 0.6, tint: () => (rand() < 0.5 ? 0x3a3444 : 0x2e2a36) });
+    scatter(new THREE.CylinderGeometry(0.18, 0.22, 1.6, 8), STYLE.matte(0x5a5466, 0.85), cols.map((s) => new THREE.Vector3(s.x, -0.8, s.z)), (i) => new THREE.Vector3(1, cols[i].s * (0.4 + rand() * 0.8), 1), { yOff: 0.8, tilt: 0.25 });
+    const trunks = trees.map((s) => new THREE.Vector3(s.x, -0.8, s.z));
+    scatter(new THREE.CylinderGeometry(0.04, 0.09, 1.3, 5), STYLE.matte(0x2a2026, 1), trunks, (i) => trees[i].s, { yOff: 0.65, tilt: 0.3 });
+    scatter(new THREE.ConeGeometry(0.03, 0.6, 4), STYLE.matte(0x2a2026, 1), trunks.map((p) => p.clone().add(new THREE.Vector3(0.12, 0.8, 0))), () => 1, { tilt: 1.4 });
+    // Floating rune lights
+    for (let k = 0; k < 6; k++) { const s = sp[Math.floor(rand() * sp.length)]; if (!s || s.front) continue; const m = STYLE.glow(0xb07cff, 2.4); boardGroup.add(mesh(new THREE.OctahedronGeometry(0.07, 0), m, s.x + 0.4, 0.4, s.z)); ambient.beacons.push({ mat: m, phase: rand() * 6, speed: 0.5 + rand() * 0.5 }); }
+  } else if (T.key === 'starport') {
+    const sp = surroundSpots(rand, 60, 0.7, 1.8);
+    const mesas = sp.filter((s) => !s.front && rand() < 0.5), rest = sp.filter((s) => !mesas.includes(s));
+    scatter(new THREE.CylinderGeometry(0.9, 1.15, 1, 7), STYLE.matte(0x6a3420, 1), mesas.map((s) => new THREE.Vector3(s.x, -0.8, s.z)), (i) => new THREE.Vector3(mesas[i].s, mesas[i].s * (0.6 + rand() * 1.2), mesas[i].s), { yOff: 0.5, tint: () => (rand() < 0.5 ? 0x6a3420 : 0x8a4a2e) });
+    scatter(new THREE.DodecahedronGeometry(0.45, 0), STYLE.matte(0x7a3a22, 1), rest.map((s) => new THREE.Vector3(s.x, -0.75, s.z)), (i) => rest[i].s * 0.8, { tint: () => (rand() < 0.5 ? 0x7a3a22 : 0x5a2a1a) });
+    const cont = sp.filter((s) => !s.front).slice(0, 8);
+    scatter(new THREE.BoxGeometry(1.2, 0.5, 0.5), STYLE.metal(0x5a6472, 0.6, 0.5), cont.map((s) => new THREE.Vector3(s.x + 0.6, -0.55, s.z + 0.5)), () => 1, { tint: () => [0x5a6472, 0xa04a2e, 0x3a6a8a][Math.floor(rand() * 3)] });
+    for (let k = 0; k < 4; k++) {
+      const s = sp[Math.floor(rand() * sp.length)]; if (!s || s.front) continue;
+      const pole = mesh(new THREE.CylinderGeometry(0.03, 0.06, 2.4, 6), STYLE.metal(0x3a3634, 0.5, 0.7), s.x, 0.4, s.z);
+      const dish = mesh(new THREE.SphereGeometry(0.3, 12, 6, 0, 6.3, 0, 1.1), STYLE.metal(0x8a94a2, 0.4, 0.7), s.x, 1.5, s.z); dish.rotation.x = 0.9;
+      const lm = STYLE.glow(0xff4d5e, 2.6); const lamp = mesh(new THREE.SphereGeometry(0.05, 8, 6), lm, s.x, 1.65, s.z);
+      boardGroup.add(shadowed(pole), shadowed(dish), lamp); ambient.beacons.push({ mat: lm, phase: rand() * 6, speed: 0.7 });
+    }
+  } else if (T.key === 'hive') {
+    const sp = surroundSpots(rand, 70, 0.6, 1.6);
+    const spires = sp.filter((s) => !s.front && rand() < 0.55), rest = sp.filter((s) => !spires.includes(s));
+    scatter(new THREE.ConeGeometry(0.35, 2.4, 7), STYLE.matte(0x3a1546, 0.7), spires.map((s) => new THREE.Vector3(s.x, -0.8, s.z)), (i) => new THREE.Vector3(spires[i].s, spires[i].s * (0.6 + rand()), spires[i].s), { yOff: 1.2, tilt: 0.3, tint: () => (rand() < 0.5 ? 0x3a1546 : 0x2c1238) });
+    const pods = rest.map((s) => new THREE.Vector3(s.x, -0.8, s.z));
+    scatter(new THREE.SphereGeometry(0.45, 12, 8), STYLE.matte(0x4a1a56, 0.5), pods, (i) => new THREE.Vector3(rest[i].s, rest[i].s * 0.7, rest[i].s), { yOff: 0.2 });
+    const glowM = STYLE.glow(0x44ffd5, 1.4);
+    scatter(new THREE.SphereGeometry(0.12, 8, 6), glowM, pods.map((p) => p.clone().setY(-0.35)), (i) => rest[i].s, { shadow: false });
+    ambient.glows.push({ mat: glowM, base: 1.4, amp: 0.7, speed: 0.9 });
+  }
 }
 
 function buildForest(rand) {
@@ -4249,12 +5086,11 @@ function buildForest(rand) {
   const P = STYLE.palette;
   const spots = [];
   const halfX = cols / 2 + 0.9, halfZ = rows / 2 + 0.9;
-  const portalP = map.points[0];
   let guard = 0;
   while (spots.length < 96 && guard++ < 4000) {
     const x = (rand() - 0.5) * (cols + 16), z = (rand() - 0.5) * (rows + 13) - 1.2;
     if (Math.abs(x) < halfX && Math.abs(z) < halfZ) continue;                     // not on the platform
-    if (Math.abs(z - portalP.z) < 1.3 && x < -cols / 2 && x > -cols / 2 - 4) continue; // keep the gate clear
+    if (map.gates.some((g) => Math.hypot(g.pos.x - x, g.pos.z - z) < 1.8)) continue; // keep the gates clear
     const front = z > rows / 2;
     const s = front ? 0.35 + rand() * 0.25 : 0.7 + rand() * 0.75;
     if (spots.some((o) => (o.x - x) ** 2 + (o.z - z) ** 2 < 0.55 * (o.s + s))) continue;
@@ -4354,11 +5190,13 @@ function buildCore() {
   crystal = { group: cg, mesh: core, mat: cmat, light, halo: ringA, ringB, runeDisc, edgeMat, hurt: 0, heal: 0, orbit };
 }
 
-/* The rift gate enemies come through (first waypoint, just off the board) */
-function buildRiftGate() {
+/* A rift gate raiders come through, at the start of one or more roads.
+   A gate that opens partway through a map starts dark. */
+function buildRiftGate(gt, gi) {
   const P = STYLE.palette;
   const pg = new THREE.Group();
-  pg.position.copy(map.points[0]);
+  pg.position.copy(gt.pos);
+  pg.rotation.y = Math.atan2(gt.next.x - gt.pos.x, gt.next.z - gt.pos.z) - Math.PI / 2;
   const dark = STYLE.metal(P.gunmetal, 0.55, 0.7), steel = STYLE.metal(P.steel, 0.4, 0.8);
   const support = mesh(new THREE.BoxGeometry(0.92, 0.95, 1.2), STYLE.metal(0x1c232d, 0.7, 0.6), 0, -0.41, 0);
   const plinth = mesh(new THREE.BoxGeometry(0.92, 0.1, 1.2), dark, 0, 0.05, 0);
@@ -4376,24 +5214,40 @@ function buildRiftGate() {
   const lampL = mesh(lampGeo, lampMat, 0, 0.66, -0.48), lampR = mesh(lampGeo, lampMat, 0, 0.66, 0.48);
   const runeDisc = mesh(new THREE.RingGeometry(0.4, 0.62, 40), STYLE.holo(P.rune, 0.5, runeTex), 0.05, 0.11, 0);
   runeDisc.rotation.x = -Math.PI / 2;
-  const plight = new THREE.PointLight(0xa86bff, 3, 4, 1.8);
+  const plight = gi < 2 ? new THREE.PointLight(0xa86bff, 3, 4, 1.8) : new THREE.Object3D();   // two gate lights at most (phones)
+  plight.intensity = 0;
   plight.position.set(0.35, 0.6, 0);
   noShadow(swirl, runeDisc, ring);
   shadowed(pg.add(support, plinth, frame, legL, legR));
   pg.add(ring, swirl, lampL, lampR, runeDisc, plight);
   boardGroup.add(pg);
-  portal = { group: pg, ring, ringMat, swirl, light: plight, runeDisc, lampMat };
+  const p = { group: pg, ring, ringMat, swirl, light: plight, runeDisc, lampMat, gate: gt, open: !gt.opens, wake: gt.opens ? 0 : 1, flash: 0 };
+  return p;
+}
+/* A gate tears open (a road that waited for its wave) */
+function openGate(gi) {
+  const p = portals[gi];
+  if (!p || p.open) return;
+  p.open = true;
+  p.flash = 1.5;
+  const at = p.gate.pos.clone().setY(0.7);
+  Fx.flash(at, 0xb985ff, 4, 0.7);
+  Fx.ring(p.gate.pos, 0.2, 2.4, 0xb985ff, 0.8, { thick: true });
+  Particles.burst(at, { count: 40, color: 0xb985ff, speed: 3, up: 2, lifeTime: 0.9, gravity: 1 });
+  if (Save.data.settings.shake) camShake = Math.min(1, camShake + 0.5);
+  for (const rb of ambient.ribbons) if (rb.route.gate === gi) { rb.mesh.visible = true; rb.grow = 0.001; }
+  Events.emit('gateOpen', { gate: gi });
 }
 
 /* Drifting spores and sparks over the board */
 let fireflies = null;
-function buildSpores() {
+function buildSpores(T) {
   const N = 52;
   const pos = new Float32Array(N * 3);
   const colr = new Float32Array(N * 3);
   const seeds = [];
   const rand = mulberry32(99);
-  const c1 = new THREE.Color(0x5ff0d8), c2 = new THREE.Color(0xb88cff), c3 = new THREE.Color(0xd8ffb0);
+  const c1 = new THREE.Color(T.spores[0]), c2 = new THREE.Color(T.spores[1]), c3 = new THREE.Color(T.spores[2]);
   for (let i = 0; i < N; i++) {
     const s = { x: (rand() - 0.5) * (map.cols + 1), z: (rand() - 0.5) * (map.rows + 1), y: 0.5 + rand() * 1.3, p: rand() * 10, sp: 0.3 + rand() * 0.5 };
     seeds.push(s);
@@ -4815,7 +5669,18 @@ function launchWave(bonus = 0) {
   const wave = nextWaveDef();
   if (!wave) return;
   const n = state.waveIndex + 1;
-  for (const g of wave.groups) state.spawners.push({ wave: n, enemy: g.enemy, remaining: g.count, interval: g.interval, timer: g.delay || 0, hp: g.hp || 1, minionHp: wave.minionHp || 1 });
+  // Gates that open on this wave tear open first
+  const opening = map.gates.map((g, i) => i).filter((i) => map.gates[i].opens === n);
+  if (opening.length) { opening.forEach(openGate); setTimeout(() => banner('A NEW RIFT OPENS', 'Raiders now come from another gate', 'boss'), 1400); }
+  const open = map.routes.filter((r) => !r.opens || n >= r.opens);
+  wave.groups.forEach((g, gi) => {
+    // Which road: a number picks one, 'a' takes turns raider by raider, none takes turns group by group
+    let routes;
+    if (g.path === 'a') routes = open;
+    else if (g.path != null) routes = [map.routes[g.path] && open.includes(map.routes[g.path]) ? map.routes[g.path] : open[0]];
+    else routes = [open[(gi + n) % open.length]];
+    state.spawners.push({ wave: n, enemy: g.enemy, remaining: g.count, interval: g.interval, timer: g.delay || 0, hp: g.hp || 1, minionHp: wave.minionHp || 1, routes, turn: 0, gate: routes.length === 1 ? routes[0].gate : null });
+  });
   state.waveLive[n] = (state.waveLive[n] || 0) + wave.groups.reduce((a, g) => a + g.count, 0);
   state.waveIndex = n;
   state.phase = 'wave';
@@ -4883,7 +5748,7 @@ function spawnEnemy(key, hpMult = 1, wave = 0, o = {}) {
   scene.add(mesh);
   const hp = def.health * hpMult * runHp(def);
   const e = {
-    id: nextId++, key, def, hp, maxHp: hp, dist: o.dist || 0, alive: true,
+    id: nextId++, key, def, hp, maxHp: hp, dist: o.dist || 0, alive: true, route: o.route || openRoutes()[0] || map.routes[0],
     dir: 1, carry: 0, cap: def.carry || 1, lane: o.lane != null ? o.lane : (Math.random() * 2 - 1) * (def.lane || 0), side: new THREE.Vector3(1, 0, 0),
     slowAmt: 0, slowT: 0, vulnAmt: 0, vulnT: 0, shredAmt: 0, shredT: 0, eVulnAmt: 0, eVulnT: 0,
     burnAmt: 0, burnT: 0, burnSrc: null, bleedAmt: 0, bleedT: 0, bleedSrc: null, bleedSpread: 0, bleedMax: 0,
@@ -4913,7 +5778,7 @@ function spawnEnemy(key, hpMult = 1, wave = 0, o = {}) {
    The sideways direction turns smoothly at corners so groups flow round them. */
 const sideV = new THREE.Vector3();
 function placeOnRoad(e, dt) {
-  const yaw = samplePath(map, e.dist, e.pos);
+  const yaw = samplePath(routeOf(e), e.dist, e.pos);
   sideV.set(Math.cos(yaw), 0, -Math.sin(yaw));
   if (dt) e.side.lerp(sideV, 1 - Math.exp(-10 * dt)).normalize(); else e.side.copy(sideV);
   if (e.lane) e.pos.addScaledVector(e.side, e.lane);
@@ -5156,7 +6021,8 @@ function enemySpeed(e) {
   return e.def.speed * e.spdMul * (e.enraged && mv && mv.enrage ? 1 + mv.enrage : 1) * (1 - (e.slowT > 0 ? e.slowAmt : 0));
 }
 function predictPos(e, time, out) {
-  samplePath(map, Math.max(0, Math.min(map.total, e.dist + enemySpeed(e) * (e.lostT > 0 ? -e.dir : e.dir) * (e.warded ? 0 : 1) * time)), out);
+  const R = routeOf(e);
+  samplePath(R, Math.max(0, Math.min(R.total, e.dist + enemySpeed(e) * (e.lostT > 0 ? -e.dir : e.dir) * (e.warded ? 0 : 1) * time)), out);
   if (e.lane) out.addScaledVector(e.side, e.lane);
   return out;
 }
@@ -5297,7 +6163,7 @@ function killEnemy(e, src) {
    through the gate are lost for good. Lose every shard: the map is lost.
    ===================================================================== */
 const shardsOut = () => state.shardsMax - state.shards - state.shardsLost;
-const coreDist = () => map.total - 0.45;      // raiders turn round just short of the crystal
+const coreDist = (e) => (e ? routeOf(e) : map).total - 0.45;      // raiders turn round just short of the crystal
 const shardGeo = new THREE.OctahedronGeometry(0.075, 0);
 const shardMat = new THREE.MeshStandardMaterial({ color: 0x9ff3ff, emissive: 0x2ad0ff, emissiveIntensity: 1.9, roughness: 0.1, metalness: 0.2, flatShading: true });
 const shardGlowMat = new THREE.SpriteMaterial({ map: dotTex, color: 0x45e6ff, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false });
@@ -5359,7 +6225,8 @@ function reachCore(e) {
 function escapeGate(e) {
   e.alive = false;
   e.escaped = true;
-  const at = map.points[0].clone().setY(0.7);
+  const at = routeOf(e).points[0].clone().setY(0.7);
+  const portal = portals[routeOf(e).gate] || portals[0];
   if (e.carry > 0) {
     state.shardsLost += e.carry;
     state.stats.lost += e.carry;
@@ -5383,8 +6250,9 @@ function dropShards(e) {
   const n = e.carry;
   e.carry = 0;
   for (let i = 0; i < n; i++) {
-    const s = { dist: Math.max(0, Math.min(map.total, e.dist - i * 0.22)), pos: new THREE.Vector3(), prev: new THREE.Vector3(), mesh: makeShardMesh(1), pop: 0, from: e.pos.y + (e.mesh.userData.bodyY || 0.4), spin: Math.random() * 6 };
-    samplePath(map, s.dist, s.pos);
+    const R = routeOf(e);
+    const s = { route: R, dist: Math.max(0, Math.min(R.total, e.dist - i * 0.22)), pos: new THREE.Vector3(), prev: new THREE.Vector3(), mesh: makeShardMesh(1), pop: 0, from: e.pos.y + (e.mesh.userData.bodyY || 0.4), spin: Math.random() * 6 };
+    samplePath(R, s.dist, s.pos);
     s.prev.copy(s.pos);
     s.mesh.position.copy(s.pos).setY(s.from);
     scene.add(s.mesh);
@@ -5424,11 +6292,11 @@ function updateLoose(dt) {
     s.pop = Math.min(1, s.pop + dt * 2.5);
     s.guarded = !!H && flatDist2(s.pos, H.pos) <= G.radius * G.radius;   // Shard guard: near the hero
     if (s.pop >= 1) s.dist += speed * (s.guarded ? G.speed : 1) * dt;
-    if (s.dist >= map.total - 0.3) { recoverShard(s); state.loose.splice(i, 1); continue; }
-    samplePath(map, s.dist, s.pos);
+    if (s.dist >= s.route.total - 0.3) { recoverShard(s); state.loose.splice(i, 1); continue; }
+    samplePath(s.route, s.dist, s.pos);
     if (s.pop < 0.6 || s.guarded) continue;
     for (const e of state.enemies) {
-      if (!e.alive || e.carry >= e.cap || Math.abs(e.dist - s.dist) > 0.32) continue;
+      if (!e.alive || e.carry >= e.cap || (e.route === s.route ? Math.abs(e.dist - s.dist) > 0.32 : flatDist2(e.pos, s.pos) > 0.3 * 0.3)) continue;
       grabShard(e, s);
       state.loose.splice(i, 1);
       break;
@@ -5455,9 +6323,10 @@ function returnLooseShards() {
    worse. Carrying shards out: closer to the gate is worse, and worse than anyone
    walking in. Empty-handed and leaving: least urgent. "First" targets the highest. */
 function threat(e) {
-  if (e.dir > 0) return e.dist;
-  if (e.carry > 0) return map.total * 2 - e.dist;
-  return e.dist - map.total;
+  const T = routeOf(e).total;
+  if (e.dir > 0) return 1000 - (T - e.dist);
+  if (e.carry > 0) return 2000 - e.dist;
+  return e.dist - T;
 }
 
 /* =====================================================================
@@ -5470,7 +6339,8 @@ function bossArrives(e) {
   banner(d.name.toUpperCase(), 'Boss · ' + d.title, 'boss');
   bossUi.show(e);
   if (Save.data.settings.shake) camShake = Math.min(1, camShake + 0.3);
-  Fx.flash(map.points[0].clone().setY(0.8), d.accent || d.color, 3, 0.5);
+  Fx.flash(routeOf(e).points[0].clone().setY(0.8), d.accent || d.color, 3, 0.5);
+  const portal = portals[routeOf(e).gate];
   if (portal) portal.flash = 1;
   Events.emit('bossSpawn', { enemy: e });
 }
@@ -5533,8 +6403,8 @@ function enrage(e) {
 }
 /* Skeletons and broodlings appear beside their boss and count toward its wave */
 function raiseMinion(boss, key, dist, lane, color) {
-  const d = Math.max(0.3, Math.min(coreDist() - 0.2, dist));
-  const m = spawnEnemy(key, boss.minionHp, boss.wave, { dist: d, lane, rise: true, riseColor: color, minionHp: boss.minionHp });
+  const d = Math.max(0.3, Math.min(coreDist(boss) - 0.2, dist));
+  const m = spawnEnemy(key, boss.minionHp, boss.wave, { dist: d, lane, rise: true, riseColor: color, minionHp: boss.minionHp, route: routeOf(boss) });
   if (boss.wave && state.waveLive[boss.wave] != null) state.waveLive[boss.wave]++;
   return m;
 }
@@ -5697,7 +6567,8 @@ const FxAnims = {
    deck on either side sits higher and would cut them off with a hard edge */
 function roadSpot(e, off = 0, laneK = 0.4) {
   const p = new THREE.Vector3();
-  samplePath(map, Math.max(0, Math.min(map.total, e.dist + off)), p);
+  const R = routeOf(e);
+  samplePath(R, Math.max(0, Math.min(R.total, e.dist + off)), p);
   if (e.lane && e.side) p.addScaledVector(e.side, e.lane * laneK);
   return p;
 }
@@ -6149,11 +7020,11 @@ function pathAnchors(t) {
   const runs = [];
   let cur = null;
   const p = new THREE.Vector3();
-  for (let d = 0; d <= map.total; d += 0.1) {
-    samplePath(map, d, p);
+  for (const R of map.routes) for (let d = 0, cur = null; d <= R.total; d += 0.1) {
+    samplePath(R, d, p);
     const dd = Math.sqrt(flatDist2(p, t.pos));
     if (dd <= r + 0.3) {
-      if (!cur) { cur = { a: d, b: d, best: d, bestD: dd }; runs.push(cur); }
+      if (!cur) { cur = { route: R, a: d, b: d, best: d, bestD: dd }; runs.push(cur); }
       cur.b = d;
       if (dd < cur.bestD) { cur.bestD = dd; cur.best = d; }
     } else cur = null;
@@ -6168,7 +7039,7 @@ function fireGravity(t) {
   const core = muzzleOf(t).clone();
   for (const e of state.enemies) {
     if (!canHit(t, e) || flatDist2(e.pos, t.pos) > r2) continue;
-    const run = runs.find((ru) => e.dist >= ru.a - 0.2 && e.dist <= ru.b + 0.2);
+    const run = runs.find((ru) => ru.route === routeOf(e) && e.dist >= ru.a - 0.2 && e.dist <= ru.b + 0.2);
     if (run) e.shove += Math.max(-s.pull, Math.min(s.pull, run.best - e.dist));
     e.pulledT = COMBO.crush.window;
     damageEnemy(e, s.damage * tDmg(t), s.damageType, t);
@@ -6444,22 +7315,27 @@ function addTimed(f) { state.effects.push(f); return f; }
 function pathSamples() {
   if (map._samples) return map._samples;
   const out = [];
-  for (let d = 0; d <= map.total + 1e-6; d += 0.1) { const p = new THREE.Vector3(); samplePath(map, d, p); out.push({ d, p }); }
+  for (const R of map.routes) for (let d = 0; d <= R.total + 1e-6; d += 0.1) { const p = new THREE.Vector3(); samplePath(R, d, p); out.push({ route: R, d, p }); }
   return (map._samples = out);
 }
-function nearestPathDist(at) {
-  let best = 0, bd = Infinity;
-  for (const s of pathSamples()) { const d = flatDist2(s.p, at); if (d < bd) { bd = d; best = s.d; } }
-  return best;
+/* The nearest point on any open road: { route, d } */
+function nearestRoad(at, any = false) {
+  let best = null, bd = Infinity;
+  const open = any ? null : openRoutes();
+  for (const s of pathSamples()) { if (open && !open.includes(s.route)) continue; const d = flatDist2(s.p, at); if (d < bd) { bd = d; best = s; } }
+  return best || pathSamples()[0];
 }
+const nearestPathDist = (at) => nearestRoad(at).d;
 /* Stretches of road inside a circle, each with its point closest to the centre */
 function pathRuns(center, radius) {
   const runs = [];
   let cur = null;
+  let lastR = null;
   for (const s of pathSamples()) {
+    if (s.route !== lastR) { cur = null; lastR = s.route; }
     const dd = Math.sqrt(flatDist2(s.p, center));
     if (dd <= radius) {
-      if (!cur) { cur = { a: s.d, b: s.d, best: s.d, bestD: dd }; runs.push(cur); }
+      if (!cur) { cur = { route: s.route, a: s.d, b: s.d, best: s.d, bestD: dd }; runs.push(cur); }
       cur.b = s.d;
       if (dd < cur.bestD) { cur.bestD = dd; cur.best = s.d; }
     } else cur = null;
@@ -6468,11 +7344,11 @@ function pathRuns(center, radius) {
 }
 /* Carpet Bomb: five spots one tile apart along the road nearest the tap */
 function carpetSpots(at, ab) {
-  const d0 = nearestPathDist(at), half = (ab.shells - 1) / 2, out = [];
+  const near = nearestRoad(at), R = near.route, d0 = near.d, half = (ab.shells - 1) / 2, out = [];
   for (let i = 0; i < ab.shells; i++) {
-    const d = Math.min(map.total - 0.4, Math.max(0.9, d0 + (i - half) * ab.gap));
+    const d = Math.min(R.total - 0.4, Math.max(0.9, d0 + (i - half) * ab.gap));
     const p = new THREE.Vector3();
-    samplePath(map, d, p);
+    samplePath(R, d, p);
     out.push(p);
   }
   return out;
@@ -6528,8 +7404,12 @@ const ABILITIES = {
   phoenix: {
     use(t, ab) {
       const pts = [muzzleOf(t).clone()];
+      const seen = [];
       for (const run of pathAnchors(t)) {
-        for (let d = run.a; d <= run.b + 1e-6; d += 0.25) { const p = new THREE.Vector3(); samplePath(map, d, p); p.y = 0.6; pts.push(p); }
+        const bp = new THREE.Vector3(); samplePath(run.route, run.best, bp);
+        if (seen.some((q) => flatDist2(q, bp) < 0.3)) continue;   // two roads sharing a stretch: fly it once
+        seen.push(bp);
+        for (let d = run.a; d <= run.b + 1e-6; d += 0.25) { const p = new THREE.Vector3(); samplePath(run.route, d, p); p.y = 0.6; pts.push(p); }
       }
       pts.push(t.pos.clone().setY(1.1));
       const bird = makePhoenixMesh();
@@ -6760,9 +7640,9 @@ const ABILITIES = {
   /* Gravity Well · Singularity: drag every enemy near a spot into it */
   blackHole: {
     use(t, ab, at) {
-      const d0 = nearestPathDist(at);
+      const near = nearestRoad(at);
       const center = new THREE.Vector3();
-      samplePath(map, d0, center);
+      samplePath(near.route, near.d, center);
       const runs = pathRuns(center, ab.radius + 0.3);
       const hole = makeBlackHoleMesh();
       hole.position.set(center.x, 0.6, center.z);
@@ -6775,7 +7655,7 @@ const ABILITIES = {
           time -= dt; age += dt;
           for (const e of state.enemies) {
             if (!e.alive || flatDist2(e.pos, center) > r2) continue;
-            const run = runs.find((ru) => e.dist >= ru.a - 0.3 && e.dist <= ru.b + 0.3);
+            const run = runs.find((ru) => ru.route === routeOf(e) && e.dist >= ru.a - 0.3 && e.dist <= ru.b + 0.3);
             if (!run) continue;
             e.dist += Math.max(-4 * dt, Math.min(4 * dt, run.best - e.dist));
             addEffect(e, 'slow', 0.85, 0.2);
@@ -6933,17 +7813,14 @@ const buildCost = (def) => Math.round(def.cost * costMul());
 const capFirst = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /* Road tiles sit lower than the deck */
-function groundY(x, z) {
-  const c = Math.floor(x + map.cols / 2), r = Math.floor(z + map.rows / 2);
-  return map.inside(c, r) && map.isPath(c, r) ? PATH_H : TILE_H;
-}
+const groundY = (x, z) => groundAt(x, z);
 /* Where the hero may stand: on the board, never on a pad, not inside the core */
 function heroSpot(p) {
   const out = p.clone();
   const hx = map.cols / 2 - 0.3, hz = map.rows / 2 - 0.3;
   out.x = Math.max(-hx, Math.min(hx, out.x));
   out.z = Math.max(-hz, Math.min(hz, out.z));
-  for (const pd of pads) if (flatDist2(pd.pos, out) < 0.5 * 0.5) { samplePath(map, nearestPathDist(out), out); break; }
+  for (const pd of pads) if (flatDist2(pd.pos, out) < 0.5 * 0.5) { const n = nearestRoad(out, true); samplePath(n.route, n.d, out); break; }
   if (crystal) {
     const cp = crystal.group.position, d = Math.sqrt(flatDist2(cp, out));
     if (d < 0.75) { const k = d > 1e-3 ? 0.75 / d : 0; out.x = cp.x + (out.x - cp.x) * k - (k ? 0 : 0.75); out.z = cp.z + (out.z - cp.z) * k; }
@@ -6961,7 +7838,7 @@ function spawnHero(key, at = null, level = 1) {
   const pos = new THREE.Vector3();
   let yaw;
   if (at) { pos.copy(at); yaw = at.yaw != null ? at.yaw : Math.PI; }
-  else yaw = samplePath(map, Math.max(0, map.total - CONTENT.rules.heroStart), pos) + Math.PI;   // facing the gate
+  else yaw = samplePath(map.routes[0], Math.max(0, map.routes[0].total - CONTENT.rules.heroStart), pos) + Math.PI;   // facing the gate
   pos.y = groundY(pos.x, pos.z);
   const X = CONTENT.rules.heroXp;
   const H = {
@@ -7846,7 +8723,7 @@ function step(dt) {
       for (const s of state.spawners) {
         if (s.remaining <= 0) continue;
         s.timer -= dt;
-        if (s.timer <= 0) { spawnEnemy(s.enemy, s.hp, s.wave, { minionHp: s.minionHp }); s.remaining--; s.timer += s.interval; }
+        if (s.timer <= 0) { spawnEnemy(s.enemy, s.hp, s.wave, { minionHp: s.minionHp, route: s.routes ? s.routes[s.turn++ % s.routes.length] : null }); s.remaining--; s.timer += s.interval; }
       }
       if (state.spawners.every((s) => s.remaining <= 0)) {
         state.spawners = [];
@@ -7902,15 +8779,15 @@ function step(dt) {
     e.curSpeed = spd;
     let move = spd * dt * e.dir * (e.lostT > 0 ? -1 : 1);   // Cloak: lost raiders walk the wrong way
     if (e.shove) { const k = Math.sign(e.shove) * Math.min(Math.abs(e.shove), 5 * dt); move += k; e.shove -= k; if (Math.abs(e.shove) < 1e-3) e.shove = 0; }
-    e.dist = Math.min(map.total, Math.max(0, e.dist + move));
-    if (e.lostT > 0 && e.dir < 0) e.dist = Math.min(e.dist, coreDist() - 0.4);   // a lost carrier never walks back into the core
+    e.dist = Math.min(routeOf(e).total, Math.max(0, e.dist + move));
+    if (e.lostT > 0 && e.dir < 0) e.dist = Math.min(e.dist, coreDist(e) - 0.4);   // a lost carrier never walks back into the core
     e.warded = false;
     if (state.wardT > 0 && e.dir > 0) {   // Holy Ward: raiders wait at the dome's edge
-      const edge = coreDist() - CONTENT.rules.wardRadius;
+      const edge = coreDist(e) - CONTENT.rules.wardRadius;
       if (e.dist > edge) { e.dist = edge; e.curSpeed = 0; e.warded = true; }
     }
     placeOnRoad(e, dt);
-    if (e.dir > 0 && e.dist >= coreDist()) reachCore(e);
+    if (e.dir > 0 && e.dist >= coreDist(e)) reachCore(e);
     else if (e.dir < 0 && e.dist <= 0) escapeGate(e);
   }
   updateLoose(dt);
@@ -9590,7 +10467,7 @@ function fitCamera() {
   const hx = map.cols / 2 + 0.45, hz = map.rows / 2 + 0.45;
   const pts = [];
   for (const x of [-hx, hx]) for (const z of [-hz, hz]) for (const y of [-0.05, 0.3]) pts.push(new THREE.Vector3(x, y, z));
-  pts.push(map.points[0].clone().setY(1.0));                     // portal top
+  for (const g of map.gates) pts.push(g.pos.clone().setY(1.0));   // portal tops
   pts.push(crystal.group.position.clone().setY(1.4));            // crystal top
   const v = new THREE.Vector3();
   const box = (d) => {
@@ -9982,16 +10859,22 @@ function drawWorld(dt, vdt, alpha) {
       c.orbit.position.y = 0.72 + Math.sin(t * 1.3) * 0.04;
     }
   }
-  if (portal) {
-    const busy = state.spawners.length ? 1 : 0;
+  for (const portal of portals) {
+    const busy = state.spawners.some((sp) => (sp.gate == null ? portal === portals[0] : sp.gate === portals.indexOf(portal))) ? 1 : 0;
+    portal.wake += ((portal.open ? 1 : 0) - portal.wake) * Math.min(1, dt * 2.2);
+    const w = portal.wake;
+    portal.swirl.visible = w > 0.02;
+    portal.swirl.scale.setScalar(Math.max(0.01, w));
     portal.swirl.rotation.z -= dt * (1.6 + busy * 2.2);
-    portal.runeDisc.rotation.z += dt * 0.4;
+    portal.runeDisc.rotation.z += dt * 0.4 * w;
     portal.flash = Math.max(0, (portal.flash || 0) - dt * 2.5);
-    portal.light.intensity = 2.5 + Math.sin(t * 3) * 0.6 + busy * 1.8 + portal.flash * 6;
-    portal.swirl.material.opacity = 0.7 + Math.sin(t * 4) * 0.12 + busy * 0.15;
-    portal.ringMat.emissiveIntensity = 2 + Math.sin(t * 5) * 0.5 + busy;
-    portal.lampMat.emissiveIntensity = 2 + (Math.sin(t * (busy ? 9 : 2.5)) > 0 ? 1.2 : 0);
+    portal.light.intensity = (2.5 + Math.sin(t * 3) * 0.6 + busy * 1.8) * w + portal.flash * 6;
+    portal.swirl.material.opacity = (0.7 + Math.sin(t * 4) * 0.12 + busy * 0.15) * w;
+    portal.runeDisc.material.opacity = 0.12 + 0.38 * w;
+    portal.ringMat.emissiveIntensity = 0.25 + (2 + Math.sin(t * 5) * 0.5 + busy) * w;
+    portal.lampMat.emissiveIntensity = portal.open ? 2 + (Math.sin(t * (busy ? 9 : 2.5)) > 0 ? 1.2 : 0) : (Math.sin(t * 1.5) > 0.7 ? 1.2 : 0.15);
   }
+  for (const rb of ambient.ribbons) if (rb.grow > 0 && rb.grow < 1) { rb.grow = Math.min(1, rb.grow + dt * 0.8); rb.mat.opacity = 0.5 * rb.grow; }
   // Ambient: flowing path chevrons, pulsing edge lights, blinking beacons
   if (ambient.pathTex) ambient.pathTex.offset.y -= dt * 0.9;
   for (const gl of ambient.glows) {
@@ -10081,13 +10964,16 @@ window.ASD.buildCost = buildCost;
 window.ASD.upgradeCost = upgradeCost;
 window.ASD.stunHero = stunHero;
 window.ASD.pickHero = pickHero;
-window.ASD.samplePath = (d, out) => samplePath(map, d, out);
+window.ASD.samplePath = (d, out, r = 0) => samplePath(map.routes[r], d, out);
 window.ASD.groundY = groundY;
 window.ASD.waveCleared = waveCleared;
 window.ASD.towerAt = towerAt;
 window.ASD.THREE = THREE;
 window.ASD.screenOf = (x, y, z) => toScreen(new THREE.Vector3(x, y, z), {});
 window.ASD.aiming = () => aiming;
+window.ASD.previewMap = (def) => { map = buildMapModel(def); buildBoard(); buildPads(); fitCamera(); return map; };
+window.ASD.run = run;
+window.ASD.Prog = Prog;
 
 </script>
 <script>
