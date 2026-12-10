@@ -5771,7 +5771,9 @@ function launchWave(bonus = 0) {
     if (g.path === 'a') routes = open;
     else if (g.path != null) routes = [map.routes[g.path] && open.includes(map.routes[g.path]) ? map.routes[g.path] : open[0]];
     else routes = [open[(gi + n) % open.length]];
-    state.spawners.push({ wave: n, enemy: g.enemy, remaining: g.count, interval: g.interval, timer: g.delay || 0, hp: g.hp || 1, minionHp: wave.minionHp || 1, routes, turn: 0, gate: routes.length === 1 ? routes[0].gate : null });
+    // A map's `diff` scales every raider's health (the balance knob per map)
+    const diff = map.def.diff || 1;
+    state.spawners.push({ wave: n, enemy: g.enemy, remaining: g.count, interval: g.interval, timer: g.delay || 0, hp: (g.hp || 1) * diff, minionHp: (wave.minionHp || 1) * diff, routes, turn: 0, gate: routes.length === 1 ? routes[0].gate : null });
   });
   state.waveLive[n] = (state.waveLive[n] || 0) + wave.groups.reduce((a, g) => a + g.count, 0);
   state.waveIndex = n;
