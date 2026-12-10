@@ -729,6 +729,183 @@
   .hr-l.on { border-color: #ffcf5a; color: #ffcf5a; background: rgba(255, 207, 90, 0.1); }
   .hr-fill { height: 36px; padding: 0 11px; border-radius: 8px; border: 1px solid rgba(230, 246, 255, 0.2); background: #0a111f; color: var(--text); font: 700 13px var(--font-body); cursor: pointer; }
   @media (max-height: 460px) { .hr-btn { height: 32px; padding: 3px; } .hr-btn span { display: none; } .hr-btn img { width: 24px; height: 24px; } .hr-l, .hr-fill { height: 32px; } .hr-l { width: 30px; } .hr-row { gap: 5px; margin-top: 4px; } }
+  /* ===================== Phase 6: campaign, prepare, perks, report card ===================== */
+  .screen { width: min(1100px, 100%); height: min(640px, calc(100vh - 24px - var(--safe-t) - var(--safe-b))); max-height: none; display: flex; flex-direction: column; padding: 14px 16px 12px; text-align: left; overflow: hidden; --cut: 16px; }
+  .scr-head { display: flex; align-items: center; gap: 10px; flex: none; }
+  .scr-head h2 { margin: 0; font-size: 18px; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .scr-head .eyebrow { display: block; }
+  .scr-head .btn { flex: none; height: 34px; padding: 0 12px; }
+  .star-pill { flex: none; display: flex; align-items: center; gap: 5px; height: 34px; padding: 0 11px; border: 1px solid rgba(255, 207, 90, 0.45); background: rgba(255, 207, 90, 0.1); color: #ffe39a; font: 800 13px var(--font-display); }
+  .star-pill svg { width: 16px; height: 16px; }
+  .star-pill small { font: 700 12px var(--font); color: var(--muted); margin-left: 3px; }
+  .ico-star { fill: #ffcf5a; filter: drop-shadow(0 0 3px rgba(255, 207, 90, 0.8)); }
+  .ico-star.off { fill: rgba(230, 246, 255, 0.14); filter: none; }
+  .camp-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 178px minmax(0, 1fr) 282px; gap: 12px; margin-top: 10px; }
+  .w-list { display: flex; flex-direction: column; gap: 7px; min-height: 0; overflow-y: auto; }
+  .w-btn { --wc: #5dffb0; position: relative; text-align: left; padding: 8px 10px 8px 12px; border: 1px solid color-mix(in srgb, var(--wc) 28%, transparent); background: #0a111f; color: var(--text); clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
+  .w-btn b { display: block; font: 800 11.5px var(--font-display); letter-spacing: 0.6px; color: var(--wc); text-transform: uppercase; }
+  .w-btn span { display: block; font-size: 13px; color: var(--muted); margin-top: 1px; }
+  .w-btn i { position: absolute; right: 8px; top: 7px; font-style: normal; font: 800 11px var(--font-display); color: #ffe39a; }
+  .w-btn.on { border-color: var(--wc); background: color-mix(in srgb, var(--wc) 14%, #0a111f); box-shadow: inset 3px 0 0 var(--wc); }
+  .w-btn.locked { filter: grayscale(0.9); opacity: 0.6; }
+  .w-btn.locked i { color: var(--muted); }
+  .w-stage { --wc: #5dffb0; position: relative; min-height: 0; border: 1px solid color-mix(in srgb, var(--wc) 25%, transparent); overflow: hidden; background: #07101a; }
+  .w-stage .w-bg { position: absolute; inset: 0; opacity: 0.95; }
+  .w-stage .w-title { position: absolute; left: 12px; top: 8px; right: 12px; pointer-events: none; }
+  .w-stage .w-title b { font: 800 15px var(--font-display); letter-spacing: 1.5px; text-transform: uppercase; color: #fff; text-shadow: 0 0 12px var(--wc); }
+  .w-stage .w-title span { display: block; font-size: 13.5px; color: #cfe1f0; max-width: 520px; line-height: 1.25; margin-top: 2px; text-shadow: 0 1px 3px #000; }
+  .w-stage svg.w-path { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .m-node { --wc: #5dffb0; position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 2px; padding: 0; border: 0; background: none; color: var(--text); }
+  .m-node .disc { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--wc) 40%, #0b1522), #050a12 78%); border: 2px solid color-mix(in srgb, var(--wc) 60%, transparent); font: 800 18px var(--font-display); color: #fff; box-shadow: 0 0 14px color-mix(in srgb, var(--wc) 35%, transparent); transition: transform 0.15s; }
+  .m-node .disc svg { width: 26px; height: 26px; }
+  .m-node.boss .disc { width: 64px; height: 64px; border-color: #ff5f74; box-shadow: 0 0 20px rgba(255, 95, 116, 0.5); }
+  .m-node .nm { font: 700 12.5px var(--font); color: #e6f6ff; text-shadow: 0 1px 3px #000, 0 0 6px #000; white-space: nowrap; }
+  .m-node .st { display: flex; gap: 1px; } .m-node .st svg { width: 13px; height: 13px; }
+  .m-node .ch { position: absolute; top: -3px; right: -8px; display: flex; flex-direction: column; gap: 2px; }
+  .m-node .ch i { width: 9px; height: 9px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.35); background: #0a111f; }
+  .m-node .ch i.ov.on { background: #ff9a3a; border-color: #ffcf9a; box-shadow: 0 0 6px #ff9a3a; }
+  .m-node .ch i.pu.on { background: #58e6ff; border-color: #c4f7ff; box-shadow: 0 0 6px #58e6ff; }
+  .m-node.sel .disc { transform: scale(1.12); border-color: #fff; box-shadow: 0 0 0 3px color-mix(in srgb, var(--wc) 70%, transparent), 0 0 26px var(--wc); }
+  .m-node.locked .disc { filter: grayscale(1) brightness(0.55); }
+  .m-node.locked .nm { color: var(--muted); }
+  .m-node.next .disc { animation: nodePulse 1.6s ease-in-out infinite; }
+  @keyframes nodePulse { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--wc) 25%, transparent), 0 0 30px var(--wc); } }
+  .m-detail { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; padding: 10px 12px; border: 1px solid var(--line-soft); background: rgba(6, 14, 24, 0.7); }
+  .m-detail h3 { margin: 0; font: 800 15px var(--font-display); letter-spacing: 0.8px; color: var(--cyan); text-transform: uppercase; }
+  .m-detail .sub { font-size: 13.5px; color: var(--muted); }
+  .m-detail .lbl { font: 800 9.5px var(--font-display); letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin: 9px 0 4px; }
+  .m-detail .raiders { display: flex; flex-wrap: wrap; gap: 4px; }
+  .m-detail .raiders span { --ec: #fff; display: flex; align-items: center; gap: 3px; height: 26px; padding: 0 7px 0 3px; border: 1px solid color-mix(in srgb, var(--ec) 35%, transparent); font-size: 12.5px; background: #0a111f; }
+  .m-detail .raiders svg { width: 20px; height: 20px; }
+  .m-detail .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 10px; font-size: 13.5px; }
+  .m-detail .facts b { color: #fff; }
+  .modes { display: grid; gap: 5px; }
+  .mode-btn { --mc: #58e6ff; display: grid; grid-template-columns: 1fr auto; align-items: center; text-align: left; gap: 0 8px; padding: 6px 9px; border: 1px solid color-mix(in srgb, var(--mc) 30%, transparent); background: #0a111f; color: var(--text); clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); }
+  .mode-btn b { font: 800 11.5px var(--font-display); letter-spacing: 0.8px; color: var(--mc); text-transform: uppercase; }
+  .mode-btn small { grid-column: 1 / -1; font-size: 12.5px; color: var(--muted); line-height: 1.2; }
+  .mode-btn em { font-style: normal; font-size: 12px; font-weight: 700; color: #ffe39a; }
+  .mode-btn.on { border-color: var(--mc); background: color-mix(in srgb, var(--mc) 14%, #0a111f); }
+  .mode-btn:disabled { opacity: 0.45; filter: grayscale(0.8); }
+  .m-detail .go { margin-top: auto; padding-top: 10px; display: flex; gap: 8px; }
+  .m-detail .go .btn { height: 42px; }
+  .m-empty { margin: auto; text-align: center; color: var(--muted); font-size: 14px; }
+
+  /* Prepare: hero and tower loadout */
+  .prep-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 14px; margin-top: 10px; }
+  .prep-col { min-height: 0; display: flex; flex-direction: column; }
+  .prep-col > .lbl { font: 800 9.5px var(--font-display); letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; display: flex; justify-content: space-between; }
+  .prep-col > .lbl em { font-style: normal; color: var(--cyan); }
+  .prep-heroes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; flex: none; }
+  .prep-heroes .pk-btn { padding: 5px 4px 6px; }
+  .prep-heroes .pk-btn img { width: 44px; height: 44px; }
+  .prep-heroes .pk-btn b { font-size: 11.5px; margin-top: 2px; }
+  .prep-heroes .pk-btn span { font-size: 11px; }
+  .prep-heroes .pk-btn.locked { filter: grayscale(1) brightness(0.55); cursor: default; }
+  .prep-hero-card { flex: 1; min-height: 0; overflow-y: auto; margin-top: 8px; }
+  .prep-hero-card .pk-card { margin-top: 0; grid-template-columns: 74px minmax(0, 1fr); column-gap: 10px; padding: 9px; }
+  .prep-hero-card .pk-pic { grid-row: 1; } .prep-hero-card .pk-pic img { width: 74px; height: 111px; }
+  .prep-hero-card .pk-kit { grid-column: 1 / -1; gap: 4px; } .prep-hero-card .pk-kit li { display: block; font-size: 13px; }
+  .prep-hero-card .pk-kit i { margin-right: 4px; } .prep-hero-card .pk-n { font-size: 15px; } .prep-hero-card .pk-r { font-size: 12.5px; } .prep-hero-card .pk-fun { font-size: 13px; }
+  .no-hero { padding: 16px; border: 1px dashed rgba(88, 230, 255, 0.3); color: var(--muted); font-size: 14px; text-align: center; }
+  .lo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 6px; overflow-y: auto; min-height: 0; align-content: start; }
+  .lo-btn { --tc: #58e6ff; position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); grid-template-rows: auto auto; align-items: center; column-gap: 7px; padding: 5px 7px; text-align: left; border: 1px solid color-mix(in srgb, var(--tc) 22%, transparent); background: #0a111f; color: var(--text); clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); }
+  .lo-btn .lo-ic { grid-row: span 2; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--tc) 30%, #0b1522), #070c16); }
+  .lo-btn .lo-ic svg { width: 22px; height: 22px; }
+  .lo-btn b { font: 700 13px var(--font); line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lo-btn small { font-size: 11.5px; color: var(--muted); }
+  .lo-btn .chk { position: absolute; right: 4px; top: 4px; width: 15px; height: 15px; border-radius: 4px; border: 1px solid rgba(230, 246, 255, 0.3); background: #070c16; }
+  .lo-btn.on { border-color: var(--tc); background: color-mix(in srgb, var(--tc) 13%, #0a111f); }
+  .lo-btn.on .chk { background: var(--tc); border-color: var(--tc); box-shadow: 0 0 6px var(--tc); }
+  .lo-btn.on .chk::after { content: ""; position: absolute; left: 4px; top: 1px; width: 4px; height: 8px; border: solid #021219; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .lo-btn.proto small { color: #ff9ee5; }
+  .lo-btn.locked { opacity: 0.4; filter: grayscale(1); cursor: default; }
+  .lo-note { font-size: 12.5px; color: var(--muted); margin-top: 6px; flex: none; }
+  .scr-foot { flex: none; display: flex; gap: 10px; margin-top: 10px; align-items: center; }
+  .scr-foot .btn { height: 42px; flex: none; padding: 0 18px; }
+  .scr-foot .btn.primary { flex: 1; max-width: 340px; margin-left: auto; }
+  .scr-foot .hint { font-size: 12.5px; color: var(--muted); flex: 1; min-width: 0; }
+
+  /* Perks */
+  .perk-grid { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin-top: 10px; align-content: start; }
+  .perk { display: grid; grid-template-columns: 38px minmax(0, 1fr); column-gap: 9px; padding: 9px 10px; border: 1px solid var(--line-soft); background: #0a111f; }
+  .perk .pi { grid-row: span 3; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 9px; background: rgba(255, 207, 90, 0.1); border: 1px solid rgba(255, 207, 90, 0.3); }
+  .perk .pi svg { width: 22px; height: 22px; }
+  .perk b { font: 800 12px var(--font-display); letter-spacing: 0.6px; text-transform: uppercase; }
+  .perk p { margin: 2px 0 4px; font-size: 13px; color: var(--muted); line-height: 1.25; }
+  .perk .pr { display: flex; align-items: center; gap: 5px; }
+  .perk .pips { display: flex; gap: 3px; flex: 1; } .perk .pips i { width: 16px; height: 5px; background: rgba(230, 246, 255, 0.14); } .perk .pips i.on { background: #ffcf5a; box-shadow: 0 0 5px #ffcf5a; }
+  .perk .btn { flex: none; height: 30px; padding: 0 10px; font-size: 12.5px; display: flex; align-items: center; gap: 4px; }
+  .perk .btn svg { width: 13px; height: 13px; }
+  .perk.maxed { border-color: rgba(255, 207, 90, 0.4); }
+  .perk.has { background: linear-gradient(160deg, rgba(255, 207, 90, 0.08), #0a111f 60%); }
+
+  /* Report card */
+  .card.report { width: min(760px, 100%); text-align: left; padding: 14px 18px 12px; }
+  .rep-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+  .rep-top h2 { margin: 2px 0 0; }
+  .rep-top p { margin: 3px 0 0; font-size: 14px; }
+  .rep-stars { display: flex; align-items: flex-end; gap: 4px; }
+  .rep-stars svg { width: 40px; height: 40px; opacity: 0; transform: scale(0.2) rotate(-40deg); animation: starIn 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) forwards; }
+  .rep-stars svg.mid { width: 50px; height: 50px; }
+  .rep-stars .bonus { display: flex; flex-direction: column; gap: 3px; margin-left: 6px; }
+  .rep-stars .bonus span { display: flex; align-items: center; gap: 3px; font: 800 9.5px var(--font-display); letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+  .rep-stars .bonus span svg { width: 16px; height: 16px; }
+  .rep-stars .bonus span.on { color: #ffe39a; }
+  @keyframes starIn { to { opacity: 1; transform: none; } }
+  .rep-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 14px; margin-top: 10px; }
+  .rep-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .rep-tiles div { padding: 6px 8px; border: 1px solid var(--line-soft); background: rgba(88, 230, 255, 0.04); }
+  .rep-tiles b { display: block; font: 800 17px var(--font-display); font-variant-numeric: tabular-nums; }
+  .rep-tiles span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.2px; }
+  .rep-tiles .new { color: var(--gold); font-size: 10px; letter-spacing: 1px; margin-left: 4px; }
+  .rep-notes { font-size: 13.5px; color: var(--muted); line-height: 1.35; margin-top: 7px; }
+  .rep-notes b { color: var(--text); }
+  .dmg-list { display: grid; gap: 5px; }
+  .dmg-row { --tc: #58e6ff; display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; column-gap: 7px; font-size: 13px; }
+  .dmg-row .ic { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--tc) 30%, #0b1522), #070c16); }
+  .dmg-row .ic svg, .dmg-row .ic img { width: 18px; height: 18px; border-radius: 50%; }
+  .dmg-row .bar { height: 7px; margin-top: 2px; background: rgba(230, 246, 255, 0.08); }
+  .dmg-row .bar i { display: block; height: 100%; width: 0; background: var(--tc); box-shadow: 0 0 6px var(--tc); animation: barIn 0.9s 0.3s ease-out forwards; }
+  @keyframes barIn { to { width: var(--w); } }
+  .dmg-row .n { font: 700 12.5px var(--font); color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+  .dmg-row .n b { color: #fff; }
+  .dmg-row.mvp .nm::after { content: "MVP"; margin-left: 5px; padding: 0 4px; font: 800 9px/14px var(--font-display); color: #021219; background: var(--gold); }
+  .unlocks { margin-top: 10px; padding: 8px 10px; border: 1px solid rgba(255, 207, 90, 0.45); background: linear-gradient(90deg, rgba(255, 207, 90, 0.13), rgba(255, 207, 90, 0.03)); font-size: 14px; line-height: 1.4; }
+  .unlocks b { color: #ffe39a; font-family: var(--font-display); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; display: block; }
+  .card.report .actions .btn { height: 42px; }
+
+  @media (max-height: 460px) {
+    .screen { height: calc(100vh - 12px - var(--safe-t) - var(--safe-b)); padding: 8px 12px 8px; }
+    #overlay:has(.screen) { padding: 6px calc(8px + var(--safe-r)) 6px calc(8px + var(--safe-l)); }
+    .scr-head h2 { font-size: 15px; } .scr-head .eyebrow { display: none; } .scr-head .btn, .star-pill { height: 30px; }
+    .camp-body { grid-template-columns: 150px minmax(0, 1fr) 250px; gap: 8px; margin-top: 6px; }
+    .w-btn { padding: 5px 8px 5px 10px; } .w-btn span { font-size: 12px; } .w-btn b { font-size: 10.5px; }
+    .m-node .disc { width: 42px; height: 42px; font-size: 15px; } .m-node.boss .disc { width: 50px; height: 50px; } .m-node .nm { font-size: 11.5px; }
+    .w-stage .w-title span { display: none; }
+    .m-detail { padding: 7px 9px; } .m-detail .lbl { margin: 5px 0 3px; } .mode-btn small { display: none; } .mode-btn { padding: 5px 8px; }
+    .m-detail .go .btn { height: 36px; }
+    .prep-body { margin-top: 6px; gap: 10px; }
+    .prep-heroes .pk-btn img { width: 34px; height: 34px; } .prep-heroes .pk-btn span { display: none; }
+    .scr-foot { margin-top: 6px; } .scr-foot .btn { height: 36px; } .scr-foot .hint { display: none; }
+    .lo-grid { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 5px; } .lo-btn { padding: 3px 6px; } .lo-btn .lo-ic { width: 28px; height: 28px; } .lo-btn { grid-template-columns: 28px minmax(0, 1fr); }
+    .card.report { padding: 9px 14px 9px; max-height: calc(100vh - 12px); }
+    .rep-stars svg { width: 30px; height: 30px; } .rep-stars svg.mid { width: 38px; height: 38px; }
+    .rep-tiles b { font-size: 14px; } .rep-tiles div { padding: 4px 7px; } .rep-body { margin-top: 6px; gap: 10px; }
+    .dmg-row { font-size: 12px; } .dmg-list { gap: 3px; } .unlocks { margin-top: 6px; padding: 5px 8px; font-size: 13px; }
+    .card.report .actions { margin-top: 8px; } .card.report .actions .btn { height: 36px; }
+    .rep-top p { font-size: 13px; }
+  }
+  @media (max-width: 760px) and (min-height: 461px) {
+    .camp-body { grid-template-columns: 1fr; grid-template-rows: auto minmax(220px, 1fr) auto; }
+    .w-list { flex-direction: row; overflow-x: auto; } .w-btn { flex: 1 0 140px; }
+    .prep-body { grid-template-columns: 1fr; overflow-y: auto; } .rep-body { grid-template-columns: 1fr; }
+    .screen { height: calc(100vh - 24px); }
+  }
+  .title-stars { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 6px 0 2px; font-size: 14px; color: var(--muted); }
+  .title-stars svg { width: 20px; height: 20px; }
+  .title-stars b { font: 800 18px var(--font-display); color: #ffe39a; }
+  .title-stars em { font-style: normal; margin-left: 6px; padding: 1px 7px; border: 1px solid rgba(255, 207, 90, 0.5); color: #ffe39a; font-weight: 700; font-size: 12.5px; }
+  .title-card .actions + .actions { margin-top: 8px; }
 </style>
 <script type="importmap">
   { "imports": {
@@ -1253,6 +1430,66 @@ const CONTENT = {
   };
 }
 
+/* Campaign: four worlds of five maps. A world brings its three towers into
+   your armory, and sometimes a hero. Map 5 of each world is its boss fight;
+   winning it opens the next world. `maps` lists map keys in CONTENT.maps. */
+CONTENT.worlds = [
+  { n: 1, key: 'forest', name: 'Enchanted Forest', sub: 'Overgrown outpost', color: 0x5dffb0, boss: 'trollKing',
+    towers: ['arcaneArcher', 'fireBrazier', 'frostObelisk'], heroes: ['lyra', 'aldric'],
+    blurb: 'Moss has swallowed the old outpost. Goblins and skeletons come for the core.',
+    maps: ['trainingGrove', 'w1m2', 'w1m3', 'w1m4', 'w1m5'] },
+  { n: 2, key: 'citadel', name: 'Ruined Citadel', sub: 'Broken walls, restless dead', color: 0xb07cff, boss: 'lichWarlord',
+    towers: ['runeShrine', 'thornwall', 'ballista'], heroes: ['vex'],
+    blurb: 'A fallen fortress of stone and rune-light. Wraiths drift through the walls.',
+    maps: ['w2m1', 'w2m2', 'w2m3', 'w2m4', 'w2m5'] },
+  { n: 3, key: 'starport', name: 'Starport Frontier', sub: 'Red dust and landing pads', color: 0xffb347, boss: 'mechTitan',
+    towers: ['teslaCoil', 'laserTurret', 'plasmaMortar'], heroes: ['nova'],
+    blurb: 'A dusty spaceport on the rim. Drones swarm the sky and mechs grind up the roads.',
+    maps: ['w3m1', 'w3m2', 'w3m3', 'w3m4', 'w3m5'] },
+  { n: 4, key: 'hive', name: 'Hive Worlds', sub: 'Living ground, endless brood', color: 0xff5fd2, boss: 'hiveQueen',
+    towers: ['gravityWell', 'droneHive', 'ionPulse'], heroes: [],
+    blurb: 'The ground breathes. The Hive Queen sends everything she has left.',
+    maps: ['w4m1', 'w4m2', 'w4m3', 'w4m4', 'w4m5'] },
+];
+
+/* Stars, challenges and perks. A won map earns 1 to 3 stars for the share of
+   shards still at the core. Each challenge won adds one bonus star, so a map
+   is worth up to 5. Stars are spent on perks, and can be taken back any time. */
+CONTENT.progression = {
+  stars: [0.5, 0.85],    // share of shards kept for 2 and for 3 stars (any win is 1)
+  loadout: 6,            // towers you bring to a map
+};
+CONTENT.challenges = {
+  overclock: { name: 'Overclock', color: 0xff9a3a, hp: 1.6, speed: 1.15,
+    text: 'Raiders have 60% more health and move 15% faster.' },
+  purist: { name: 'Purist', color: 0x58e6ff, noHero: true, maxTier: 2,
+    text: 'No hero, and towers stop at tier 2 (no tier-3 abilities).' },
+};
+CONTENT.perks = [
+  { key: 'coins', name: 'War Chest', icon: 'coin', ranks: [{ cost: 2, v: 15 }, { cost: 3, v: 30 }, { cost: 4, v: 50 }],
+    text: (v) => `Start every map with ${v} more coins.` },
+  { key: 'shards', name: 'Reinforced Core', icon: 'shard', ranks: [{ cost: 3, v: 2 }, { cost: 5, v: 4 }],
+    text: (v) => `The core holds ${v} extra shards.` },
+  { key: 'forge', name: 'Field Forge', icon: 'up', ranks: [{ cost: 2, v: 0.05 }, { cost: 4, v: 0.1 }],
+    text: (v) => `Tower upgrades cost ${Math.round(v * 100)}% less.` },
+  { key: 'interest', name: 'Compound Interest', icon: 'coin', ranks: [{ cost: 2, v: 10 }, { cost: 3, v: 20 }],
+    text: (v) => `Interest can pay up to ${25 + v} coins a wave.` },
+  { key: 'salvage', name: 'Salvage Crews', icon: 'sell', ranks: [{ cost: 2, v: 0.8 }, { cost: 4, v: 0.9 }],
+    text: (v) => `Towers sell for ${Math.round(v * 100)}% of what they cost.` },
+  { key: 'tuning', name: 'Ability Tuning', icon: 'bolt', ranks: [{ cost: 3, v: 0.1 }, { cost: 5, v: 0.2 }],
+    text: (v) => `Tower and hero abilities recharge ${Math.round(v * 100)}% faster.` },
+  { key: 'veteran', name: 'Veteran Hero', icon: 'hero', ranks: [{ cost: 4, v: 2 }, { cost: 8, v: 3 }],
+    text: (v) => `Your hero starts every map at level ${v}.` },
+  { key: 'magnet', name: 'Shard Magnet', icon: 'shard', ranks: [{ cost: 2, v: 0.4 }, { cost: 3, v: 0.8 }],
+    text: (v) => `Dropped shards float home ${Math.round(v * 100)}% faster.` },
+  { key: 'courier', name: 'Rapid Deploy', icon: 'wave', ranks: [{ cost: 2, v: 1 }, { cost: 3, v: 2 }],
+    text: (v) => `Calling a wave early pays ${1 + v} coins for each second left.` },
+  { key: 'slot', name: 'Extra Slot', icon: 'slot', ranks: [{ cost: 5, v: 1 }],
+    text: () => 'Bring 7 towers to a map instead of 6.' },
+  { key: 'prototype', name: 'Prototype Bay', icon: 'proto', ranks: [{ cost: 6, v: 1 }],
+    text: () => 'Bring one tower from the next world before you get there.' },
+];
+
 let CURRENT_MAP = 'trainingGrove';
 
 /* =====================================================================
@@ -1260,7 +1497,12 @@ let CURRENT_MAP = 'trainingGrove';
    ===================================================================== */
 const SAVE_KEY = 'arcaneStarlight.v1';
 const Save = {
-  data: { settings: { speed: 1, quality: 'high', shake: true }, stats: { runs: 0, wins: 0, bestShards: 0 } },
+  data: {
+    settings: { speed: 1, quality: 'high', shake: true },
+    stats: { runs: 0, wins: 0, bestShards: 0 },
+    /* Campaign progress. maps[key] = { stars, won, best, plays, wins, overclock, purist, time } */
+    progress: { maps: {}, perks: {}, loadout: null, seen: {} },
+  },
   load() {
     try {
       const raw = localStorage.getItem(SAVE_KEY);
@@ -1268,11 +1510,90 @@ const Save = {
       const d = JSON.parse(raw);
       this.data.settings = { ...this.data.settings, ...(d.settings || {}) };
       this.data.stats = { ...this.data.stats, ...(d.stats || {}) };
+      const p = d.progress || {};
+      this.data.progress = { maps: p.maps || {}, perks: p.perks || {}, loadout: Array.isArray(p.loadout) ? p.loadout : null, seen: p.seen || {} };
     } catch (e) { /* storage unavailable: play on without saving */ }
   },
   write() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(this.data)); } catch (e) { /* ignore */ } },
 };
 Save.load();
+
+/* Campaign progress: what's unlocked, stars earned and spent, perk values */
+const Prog = {
+  rec(key) { return Save.data.progress.maps[key] || {}; },
+  where(key) {
+    for (const w of CONTENT.worlds) { const i = w.maps.indexOf(key); if (i >= 0) return { world: w, index: i }; }
+    return null;
+  },
+  worldOpen(n) { return n <= 1 || !!this.rec(CONTENT.worlds[n - 2].maps[4]).won; },
+  mapOpen(key) {
+    const at = this.where(key);
+    if (!at || !CONTENT.maps[key]) return false;
+    return this.worldOpen(at.world.n) && (at.index === 0 || !!this.rec(at.world.maps[at.index - 1]).won);
+  },
+  mapStars(key) { const r = this.rec(key); return (r.stars || 0) + (r.overclock ? 1 : 0) + (r.purist ? 1 : 0); },
+  earned() { let n = 0; for (const w of CONTENT.worlds) for (const k of w.maps) n += this.mapStars(k); return n; },
+  maxStars() { return CONTENT.worlds.reduce((a, w) => a + w.maps.length * 5, 0); },
+  spent() {
+    let n = 0;
+    for (const p of CONTENT.perks) { const r = Save.data.progress.perks[p.key] || 0; for (let i = 0; i < r; i++) n += p.ranks[i].cost; }
+    return n;
+  },
+  free() { return this.earned() - this.spent(); },
+  perk(key) {
+    const p = CONTENT.perks.find((x) => x.key === key), r = Save.data.progress.perks[key] || 0;
+    return p && r > 0 ? p.ranks[Math.min(r, p.ranks.length) - 1].v : 0;
+  },
+  openWorlds() { return CONTENT.worlds.filter((w) => this.worldOpen(w.n)); },
+  towers() { return this.openWorlds().flatMap((w) => w.towers); },
+  /* Prototype Bay: towers of the first world you haven't reached */
+  protoTowers() {
+    if (!this.perk('prototype')) return [];
+    const w = CONTENT.worlds.find((x) => !this.worldOpen(x.n));
+    return w ? w.towers.slice() : [];
+  },
+  heroes() { return this.openWorlds().flatMap((w) => w.heroes); },
+  heroWorld(k) { const w = CONTENT.worlds.find((x) => x.heroes.includes(k)); return w ? w.n : 1; },
+  towerWorld(k) { const w = CONTENT.worlds.find((x) => x.towers.includes(k)); return w ? w.n : 1; },
+  slots() { return CONTENT.progression.loadout + (this.perk('slot') ? 1 : 0); },
+  starsFor(left, max) {
+    const k = max > 0 ? left / max : 0, S = CONTENT.progression.stars;
+    return k >= S[1] ? 3 : k >= S[0] ? 2 : 1;
+  },
+  next(key) {
+    const at = this.where(key);
+    if (!at) return null;
+    if (at.index < at.world.maps.length - 1) return at.world.maps[at.index + 1];
+    const w = CONTENT.worlds[at.world.n];
+    return w ? w.maps[0] : null;
+  },
+  /* What a set of progress opens: used to say what a win unlocked */
+  snapshot() {
+    return { worlds: this.openWorlds().map((w) => w.n), towers: this.towers(), heroes: this.heroes(), maps: CONTENT.worlds.flatMap((w) => w.maps).filter((k) => this.mapOpen(k)) };
+  },
+  /* A run ended in the campaign: store the result, say what changed */
+  record(key, r) {
+    const before = this.snapshot(), oldStars = this.mapStars(key);
+    const m = (Save.data.progress.maps[key] ||= { stars: 0, won: false, best: 0, plays: 0, wins: 0 });
+    m.plays = (m.plays || 0) + 1;
+    let firstWin = false;
+    if (r.won) {
+      firstWin = !m.won;
+      m.won = true;
+      m.wins = (m.wins || 0) + 1;
+      if (r.challenge) m[r.challenge] = true;
+      else {
+        m.stars = Math.max(m.stars || 0, r.stars);
+        m.best = Math.max(m.best || 0, r.left);
+        if (!m.time || r.time < m.time) m.time = Math.round(r.time);
+      }
+    }
+    Save.write();
+    const after = this.snapshot();
+    const diff = (k) => after[k].filter((x) => !before[k].includes(x));
+    return { firstWin, gained: this.mapStars(key) - oldStars, worlds: diff('worlds'), towers: diff('towers'), heroes: diff('heroes'), maps: diff('maps') };
+  },
+};
 
 /* Tiny event bus — the audio phase will listen to these. */
 const Events = {
@@ -4335,6 +4656,35 @@ function toast(msg, kind = '', ms = 1500) {
    ===================================================================== */
 const SIM_DT = 1 / 60;
 let nextId = 1;
+/* The run being played: which map, how (campaign, test, random, endless),
+   any challenge or mutators, and the hero and towers brought along.
+   Perks apply everywhere except the test range. */
+const run = {
+  key: 'trainingGrove', mode: 'campaign', challenge: null, mut: null, perks: true,
+  hero: null, towers: [], seed: 0,
+};
+const perkV = (k) => (run.perks ? Prog.perk(k) : 0);
+const chal = () => (run.challenge ? CONTENT.challenges[run.challenge] : null);
+const callRate = () => CONTENT.rules.callBonus + perkV('courier');
+function runHp(def) {
+  let k = 1;
+  const c = chal();
+  if (c && c.hp) k *= c.hp;
+  if (run.mut && run.mut.hp) k *= run.mut.hp;
+  if (run.endlessHp && !def.boss) k *= run.endlessHp;
+  else if (run.endlessHp) k *= 1 + (run.endlessHp - 1) * 0.6;
+  return k;
+}
+function runSpeed() {
+  let k = 1;
+  const c = chal();
+  if (c && c.speed) k *= c.speed;
+  if (run.mut && run.mut.speed) k *= run.mut.speed;
+  return k;
+}
+const maxTier = () => { const c = chal(); return c && c.maxTier ? c.maxTier : 3; };
+const runTowers = () => (run.towers && run.towers.length ? run.towers : map.def.towers);
+
 const state = {
   phase: 'title',   // title | ready | wave | won | lost
   paused: false,
@@ -4406,11 +4756,11 @@ function resetGame() {
   state.spawners = [];
   state.time = 0;
   state.waveIndex = 0;
-  state.shards = state.shardsMax = map.def.startShards;
+  state.shards = state.shardsMax = map.def.startShards + perkV('shards') + (run.mut && run.mut.shards ? run.mut.shards : 0);
   state.shardsLost = 0;
-  state.coins = map.def.startCoins;
+  state.coins = Math.round((map.def.startCoins + perkV('coins')) * (run.mut && run.mut.coins ? run.mut.coins : 1));
   lastHud = {};
-  state.stats = { kills: 0, earned: 0, interest: 0, combos: 0, stolen: 0, recovered: 0, lost: 0 };
+  state.stats = { kills: 0, earned: 0, interest: 0, combos: 0, stolen: 0, recovered: 0, lost: 0, sold: {} };
   state.endTimer = 0;
   state.paused = false;
   state.menuOpen = false;
@@ -4450,7 +4800,7 @@ function startWave() {
 }
 function callEarly() {
   const secs = Math.max(0, Math.ceil(state.countdown));
-  const bonus = secs * CONTENT.rules.callBonus;
+  const bonus = secs * callRate();
   if (bonus > 0) {
     state.coins += bonus;
     state.stats.earned += bonus;
@@ -4492,7 +4842,7 @@ function waveCleared(n) {
   if (state.shardsLost >= state.shardsMax || n >= map.def.waves.length) return;   // the last wave ends the map instead
   heroRestore();
   const R = CONTENT.rules;
-  const gain = Math.min(R.interestCap, Math.floor(state.coins * R.interest));
+  const gain = Math.min(R.interestCap + perkV('interest'), Math.floor(state.coins * R.interest * (run.mut && run.mut.interest != null ? run.mut.interest : 1)));
   if (gain > 0) {
     state.coins += gain;
     state.stats.earned += gain;
@@ -4531,7 +4881,7 @@ function spawnEnemy(key, hpMult = 1, wave = 0, o = {}) {
   hb.group.position.y = (u.height || 0.62) + 0.2;
   if (!def.boss) mesh.add(hb.group);
   scene.add(mesh);
-  const hp = def.health * hpMult;
+  const hp = def.health * hpMult * runHp(def);
   const e = {
     id: nextId++, key, def, hp, maxHp: hp, dist: o.dist || 0, alive: true,
     dir: 1, carry: 0, cap: def.carry || 1, lane: o.lane != null ? o.lane : (Math.random() * 2 - 1) * (def.lane || 0), side: new THREE.Vector3(1, 0, 0),
@@ -4541,7 +4891,7 @@ function spawnEnemy(key, hpMult = 1, wave = 0, o = {}) {
     shield: def.shield || 0, maxShield: def.shield || 0, shieldWas: def.shield || 0, shieldHit: 0, wave,
     marksHit: 0, markCd: 0, moveT: def.move && def.move.every ? def.move.every : 0, cast: null, enraged: false, healT: 0, healRate: 0, minionHp: o.minionHp || 1,
     pulledT: 0, exposedT: 0, exposedShown: false, comboCd: {}, phaseT: 0, rise: !!o.rise,
-    pos: new THREE.Vector3(), prev: new THREE.Vector3(), yaw: 0,
+    pos: new THREE.Vector3(), prev: new THREE.Vector3(), yaw: 0, spdMul: runSpeed(def),
     mesh, bodyMat, hb, flash: 0, anim: Math.random() * 6, spawnT: 0, shardFx: null,
   };
   placeOnRoad(e, 0);
@@ -4726,7 +5076,7 @@ const COMBO = CONTENT.combos;
 /* Selling: 70% back, but anything bought in the current break comes back in full */
 function sellValue(t) {
   const R = CONTENT.rules;
-  return Math.floor((t.spent - t.fresh) * R.sellRefund + t.fresh * R.breakRefund);
+  return Math.floor((t.spent - t.fresh) * (perkV('salvage') || R.sellRefund) + t.fresh * R.breakRefund);
 }
 const sellLabel = (t) => `${t.fresh > 0 && t.fresh >= t.spent ? 'Undo' : 'Sell'} +${sellValue(t)}`;
 
@@ -4736,7 +5086,7 @@ function towerStats(def, tier, branch) {
   return s;
 }
 function upgradeCost(def, nextTier) {
-  return Math.round(Math.round((def.cost * (nextTier === 2 ? TOWER_RULES.tier2Cost : TOWER_RULES.tier3Cost)) / 5) * 5 * costMul());
+  return Math.round(Math.round((def.cost * (nextTier === 2 ? TOWER_RULES.tier2Cost : TOWER_RULES.tier3Cost)) / 5) * 5 * costMul() * (1 - perkV('forge')));
 }
 const noBuff = () => ({ damage: 0, rate: 0, range: 0, trueSight: false, from: 0, boost: '' });
 const tRange = (t) => t.s.range * (1 + t.buff.range);
@@ -4803,7 +5153,7 @@ const hitPoint = (e, out) => out.set(e.pos.x, e.pos.y + e.def.hitHeight, e.pos.z
 function enemySpeed(e) {
   if (e.holdT > 0 || e.cast) return 0;            // held, or a boss winding up a move
   const mv = e.def.move;
-  return e.def.speed * (e.enraged && mv && mv.enrage ? 1 + mv.enrage : 1) * (1 - (e.slowT > 0 ? e.slowAmt : 0));
+  return e.def.speed * e.spdMul * (e.enraged && mv && mv.enrage ? 1 + mv.enrage : 1) * (1 - (e.slowT > 0 ? e.slowAmt : 0));
 }
 function predictPos(e, time, out) {
   samplePath(map, Math.max(0, Math.min(map.total, e.dist + enemySpeed(e) * (e.lostT > 0 ? -e.dir : e.dir) * (e.warded ? 0 : 1) * time)), out);
@@ -5067,7 +5417,7 @@ function recoverShard(s) {
 }
 /* Dropped shards drift home; a raider with room that touches one grabs it */
 function updateLoose(dt) {
-  const speed = CONTENT.rules.shardFloat, G = CONTENT.rules.shardGuard, H = state.hero;
+  const speed = CONTENT.rules.shardFloat * (1 + perkV('magnet')), G = CONTENT.rules.shardGuard, H = state.hero;
   for (let i = state.loose.length - 1; i >= 0; i--) {
     const s = state.loose[i];
     s.prev.copy(s.pos);
@@ -5425,7 +5775,7 @@ function buildTower(c, r, key) {
 }
 
 function upgradeTower(t, branch) {
-  if (!state.towers.includes(t) || t.tier >= 3) return false;
+  if (!state.towers.includes(t) || t.tier >= maxTier()) return false;
   const next = t.tier + 1;
   const br = next === 2 ? branch : t.branch;
   if (!br || !t.def.branches[br]) return false;
@@ -5474,6 +5824,8 @@ function removeTowerExtras(t) {
 function sellTower(t) {
   const refund = sellValue(t);
   state.coins += refund;
+  const arc = (state.stats.sold[t.key] ||= { dealt: 0, kills: 0 });
+  arc.dealt += t.dealt; arc.kills += t.kills;
   if (aiming && aiming.tower === t) cancelAim();
   if (abHover === t) abHover = null;
   removeTowerExtras(t);
@@ -6529,7 +6881,7 @@ function useAbility(t) {
   return true;
 }
 function afterAbility(t, ab) {
-  t.abCd = t.abMax = ab.cd;
+  t.abCd = t.abMax = ab.cd * (1 - perkV('tuning'));
   t.recoil = 1;
   const c = branchColor(t);
   Floaters.add(ab.name.toUpperCase(), t.pos.clone().setY(1.6), 'ability', c);
@@ -7013,7 +7365,7 @@ function heroCast(slot, at = null, target = null) {
   const look = at || (target && target.pos);
   if (look) H.yaw = Math.atan2(look.x - H.pos.x, look.z - H.pos.z);
   A.use(H, ab, at, target);
-  H.cd[slot] = H.cdMax[slot] = ab.cd;
+  H.cd[slot] = H.cdMax[slot] = ab.cd * (1 - perkV('tuning'));
   H.castT = 1;
   H.atkCd = Math.max(H.atkCd, 0.35);
   Floaters.add(ab.name.toUpperCase(), tmpV.copy(H.pos).setY(H.pos.y + 1.45), 'ability', H.def.color);
@@ -7302,41 +7654,112 @@ function heroCardHtml(k) {
     <li><i>Level 2</i> <span><b>${d.abilities[1].name}${aim(d.abilities[1])}:</b> ${d.abilities[1].text}</span></li>
     <li><i>Passive</i> <span><b>${d.passive.name}:</b> ${d.passive.text}</span></li></ul>`;
 }
-function showPicker(mapKey) {
-  let pick = CONTENT.heroes[Save.data.settings.hero] ? Save.data.settings.hero : HERO_KEYS[0];
+/* ---------- Prepare: pick a hero and the towers you bring ----------
+   opts: { mode, challenge, mut, seed }. The test range and Purist skip what
+   doesn't apply. Your last hero and loadout are remembered. */
+function showPrepare(mapKey, opts = {}) {
   const mdef = CONTENT.maps[mapKey];
+  const test = !!mdef.test || opts.mode === 'test';
+  const c = opts.challenge ? CONTENT.challenges[opts.challenge] : null;
+  const noHero = !!(c && c.noHero);
+  const heroOk = (k) => test || Prog.heroes().includes(k);
+  let pick = Save.data.settings.hero;
+  if (!CONTENT.heroes[pick] || !heroOk(pick)) pick = HERO_KEYS.find(heroOk) || HERO_KEYS[0];
+  // Towers you can bring: every open world's, plus Prototype Bay's
+  const owned = test ? Object.keys(CONTENT.towers) : Prog.towers();
+  const proto = test ? [] : Prog.protoTowers();
+  const slots = test ? 99 : Prog.slots();
+  const pool = [...owned, ...proto];
+  let picked = (Save.data.progress.loadout || []).filter((k) => pool.includes(k));
+  let protoPicked = picked.filter((k) => proto.includes(k));
+  if (protoPicked.length > 1) picked = picked.filter((k) => !proto.includes(k) || k === protoPicked[0]);
+  if (test) picked = owned.slice();
+  else {
+    for (const k of owned) if (picked.length < slots && !picked.includes(k)) picked.push(k);
+    picked = picked.slice(0, slots);
+  }
+  const title = test ? 'Test range' : opts.mode === 'random' ? `Random map · ${mdef.name}` : opts.mode === 'endless' ? `Endless · ${mdef.name}` : mdef.name;
+  const sub = c ? `${c.name} challenge` : test ? 'Every tower and raider' : opts.mode === 'random' || opts.mode === 'endless' ? 'Prepare' : `World ${mdef.world} · Map ${mdef.index}`;
   overlay.innerHTML = `
-    <div class="card glass picker">
-      <div class="eyebrow">${mdef.test ? 'Test mode' : `Play · ${mdef.name}`}</div>
-      <h2>Choose your hero</h2>
-      <div class="pk-row" role="radiogroup" aria-label="Heroes">${HERO_KEYS.map((k) => { const d = CONTENT.heroes[k]; return `<button class="pk-btn" role="radio" data-hero="${k}" style="--hc:${hex(d.color)}"><img src="${HERO_FACES[k] || ''}" alt=""><b>${d.short}</b><span>${d.role.split(' · ')[0]}</span></button>`; }).join('')}</div>
-      <div class="pk-card" id="pk-card"></div>
-      <div class="actions"><button class="btn" id="pk-back">Back</button><button class="btn primary" id="pk-go"></button></div>
-      <div class="foot">Heroes start every map at level 1. Kills give XP; level 2 unlocks the second ability. Keys: 1–4 pick, Enter start.</div>
+    <div class="card glass screen prep">
+      <div class="scr-head"><div style="flex:1;min-width:0"><span class="eyebrow">${sub}</span><h2>${title}</h2></div><button class="btn" id="pp-back">Back</button></div>
+      <div class="prep-body">
+        <div class="prep-col"><div class="lbl"><span>Hero</span>${noHero ? '<em>Purist: no hero</em>' : ''}</div>
+          ${noHero ? '<div class="no-hero">Purist runs are towers only. Your hero sits this one out.</div>' : `
+          <div class="prep-heroes" role="radiogroup" aria-label="Heroes">${HERO_KEYS.map((k) => { const d = CONTENT.heroes[k]; const ok = heroOk(k); return `<button class="pk-btn${ok ? '' : ' locked'}" role="radio" data-hero="${k}" style="--hc:${hex(d.color)}" ${ok ? '' : `title="Joins in World ${Prog.heroWorld(k)}"`}><img src="${HERO_FACES[k] || ''}" alt=""><b>${d.short}</b><span>${ok ? d.role.split(' · ')[0] : `World ${Prog.heroWorld(k)}`}</span></button>`; }).join('')}</div>
+          <div class="prep-hero-card"><div class="pk-card" id="pk-card"></div></div>`}
+        </div>
+        <div class="prep-col"><div class="lbl"><span>Towers</span><em id="lo-count"></em></div>
+          <div class="lo-grid" id="lo-grid"></div>
+          <div class="lo-note" id="lo-note"></div>
+        </div>
+      </div>
+      <div class="scr-foot"><span class="hint">${test ? 'All 12 towers, 3000 coins, 50 shards.' : 'Tap towers to swap them in or out. Keys: 1–4 pick a hero, Enter starts.'}</span><button class="btn primary" id="pp-go"></button></div>
     </div>`;
   overlay.hidden = false;
-  const paint = () => {
+  const paintTowers = () => {
+    const all = [...Object.keys(CONTENT.towers)];
+    $('lo-grid').innerHTML = all.map((k) => {
+      const d = CONTENT.towers[k];
+      const isProto = proto.includes(k), ok = owned.includes(k) || isProto, on = picked.includes(k);
+      const note = !ok ? `World ${Prog.towerWorld(k)}` : isProto ? 'Prototype' : `${d.cost} coins`;
+      return `<button class="lo-btn${on ? ' on' : ''}${ok ? '' : ' locked'}${isProto ? ' proto' : ''}" data-tw="${k}" style="--tc:${hex(d.color)}" ${ok ? '' : 'disabled'}><span class="lo-ic">${towerIcons[k] || ''}</span><b>${d.name}</b><small>${note}</small>${ok ? '<span class="chk"></span>' : ''}</button>`;
+    }).join('');
+    $('lo-count').textContent = test ? 'All' : `${picked.length} / ${slots}`;
+    $('lo-note').textContent = test ? '' : owned.length + proto.length <= slots && !proto.length
+      ? 'You bring every tower you have. More worlds add more towers than fit, then you choose.'
+      : `Bring up to ${slots}.${proto.length ? ' Prototype Bay lets one tower from the next world come along.' : ''}`;
+    $('lo-grid').querySelectorAll('.lo-btn:not(.locked)').forEach((b) => (b.onclick = () => {
+      if (test) return;
+      const k = b.dataset.tw;
+      if (picked.includes(k)) { if (picked.length > 1) picked = picked.filter((x) => x !== k); else toast('Bring at least one tower', 'warn'); }
+      else if (proto.includes(k) && picked.some((x) => proto.includes(x))) { picked = picked.filter((x) => !proto.includes(x)); picked.push(k); }
+      else if (picked.length >= slots) toast(`Only ${slots} fit. Tap one to take it out first.`, 'warn');
+      else picked.push(k);
+      paintTowers();
+    }));
+    $('pp-go').disabled = !picked.length;
+  };
+  const paintHero = () => {
+    if (noHero) { $('pp-go').textContent = 'Start'; return; }
     const d = CONTENT.heroes[pick];
     overlay.querySelectorAll('.pk-btn').forEach((b) => { const on = b.dataset.hero === pick; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); });
     const card = $('pk-card');
     card.style.setProperty('--hc', hex(d.color));
     card.innerHTML = heroCardHtml(pick);
-    $('pk-go').textContent = `Start with ${d.short}`;
+    $('pp-go').textContent = `Start with ${d.short}`;
   };
-  const go = () => { document.removeEventListener('keydown', keys, true); Save.data.settings.hero = pick; Save.write(); startRun(mapKey); };
+  const close = () => document.removeEventListener('keydown', keys, true);
+  const go = () => {
+    close();
+    if (!noHero) Save.data.settings.hero = pick;
+    // Order the ring like the roster
+    const order = Object.keys(CONTENT.towers);
+    const towers = picked.slice().sort((a, b) => order.indexOf(a) - order.indexOf(b));
+    if (!test) Save.data.progress.loadout = towers;
+    Save.write();
+    startRun(mapKey, { ...opts, hero: noHero ? null : pick, towers });
+  };
+  const back = () => { close(); if (test) showTitle(); else if (opts.mode === 'random' || opts.mode === 'endless') showRandom(); else showCampaign(mapKey); };
   const keys = (e) => {
-    if (overlay.hidden || !$('pk-card')) { document.removeEventListener('keydown', keys, true); return; }
+    if (overlay.hidden || !overlay.querySelector('.prep')) { close(); return; }
     const i = ['1', '2', '3', '4'].indexOf(e.key);
-    if (i >= 0 && HERO_KEYS[i]) { pick = HERO_KEYS[i]; paint(); e.stopPropagation(); }
+    if (i >= 0 && HERO_KEYS[i] && !noHero && heroOk(HERO_KEYS[i])) { pick = HERO_KEYS[i]; paintHero(); e.stopPropagation(); }
     else if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); go(); }
-    else if (e.key === 'Escape') { e.stopPropagation(); document.removeEventListener('keydown', keys, true); showTitle(); }
+    else if (e.key === 'Escape') { e.stopPropagation(); back(); }
   };
   document.addEventListener('keydown', keys, true);
-  overlay.querySelectorAll('.pk-btn').forEach((b) => (b.onclick = () => { pick = b.dataset.hero; paint(); }));
-  $('pk-back').onclick = () => { document.removeEventListener('keydown', keys, true); showTitle(); };
-  $('pk-go').onclick = go;
-  paint();
+  overlay.querySelectorAll('.pk-btn').forEach((b) => (b.onclick = () => {
+    if (b.classList.contains('locked')) { toast(`${CONTENT.heroes[b.dataset.hero].short} joins in World ${Prog.heroWorld(b.dataset.hero)}`, 'warn'); return; }
+    pick = b.dataset.hero; paintHero();
+  }));
+  $('pp-back').onclick = back;
+  $('pp-go').onclick = go;
+  paintTowers();
+  paintHero();
 }
+/* Phase 5 name, kept for the test hooks */
+const showPicker = (mapKey) => showPrepare(mapKey, CONTENT.maps[mapKey].test ? { mode: 'test' } : {});
 
 /* ---------- Test tools: switch hero, set its level, refill cooldowns ---------- */
 function heroTestRow() {
@@ -7707,7 +8130,7 @@ function openRing(pad) {
   ringHover = null;
   ringOpenedAt = performance.now();
   setGhost(null);
-  const keys = map.def.towers, n = keys.length;
+  const keys = runTowers(), n = keys.length;
   ringSz = n > 8 ? 44 : n > 5 ? 48 : 52;                 // never smaller than a thumb
   ringR = Math.round(Math.max(ringSz + 12, (n * (ringSz + 9)) / (Math.PI * 2)));
   let html = `<div class="ring-line" style="width:${ringR * 2}px;height:${ringR * 2}px"></div>`;
@@ -7851,9 +8274,9 @@ window.addEventListener('keydown', (e) => {
   else if (k === 'q' && selected) useAbility(selected);
   else if (k === 's' && selected) sellTower(selected);
   else if (k === 't' && selected && selected.def.targets) { const i = TARGETING.findIndex(([m]) => m === selected.targeting); setTargeting(selected, TARGETING[(i + 1) % TARGETING.length][0]); }
-  else if (k === 'u' && selected && selected.tier === 2) upgradeTower(selected, selected.branch);
+  else if (k === 'u' && selected && selected.tier === 2 && maxTier() > 2) upgradeTower(selected, selected.branch);
   else {
-    for (const key of map.def.towers) {
+    for (const key of runTowers()) {
       if (CONTENT.towers[key].hotkey !== k) continue;
       const pad = ringPad || hoverPad;
       if (pad) buildOnPad(pad, key); else toast('Point at a free pad first', 'warn');
@@ -8113,7 +8536,7 @@ function updateWaveCtl(force) {
   const next = nextWaveDef();
   let a, b;
   if (mode === 'start') { a = `Start wave ${state.waveIndex + 1}`; b = waveText(next); }
-  else if (mode === 'count') { a = `Call +${Math.max(0, Math.ceil(state.countdown)) * CONTENT.rules.callBonus}`; b = 'Next: ' + waveText(next); }
+  else if (mode === 'count') { a = `Call +${Math.max(0, Math.ceil(state.countdown)) * callRate()}`; b = 'Next: ' + waveText(next); }
   else if (mode === 'spawn') { a = `Wave ${state.waveIndex} incoming`; b = `${state.spawners.reduce((n, s) => n + s.remaining, 0)} more from the gate`; }
   else { a = 'Final wave'; b = `${state.enemies.length} left · hold the line`; }
   const key = a + '|' + b + '|' + (mode === 'count' ? Math.round(state.countdown * 10) : '');
@@ -8630,6 +9053,7 @@ function renderInfo(full) {
   const ab = abilityOf(t);
   let up = '';
   if (t.tier === 1) up = `<div class="ti-label">Upgrade · pick a branch</div><div class="up-grid">${upgradeButton(t, 'a')}${upgradeButton(t, 'b')}</div>`;
+  else if (t.tier === 2 && maxTier() <= 2) up = `<div class="maxed">Tier 2 is the top in Purist</div>`;
   else if (t.tier === 2) up = `<div class="ti-label">Upgrade</div><div class="up-grid">${upgradeButton(t, t.branch, true)}</div>`;
   else if (ab) up = `<div class="ti-label">Ability</div><button class="ab-use" id="ab-use" style="--bc:${hex(br.color)}"><span class="ab-gl">${abIcon(ab.kind)}</span><span class="ab-tx"><b>${ab.name}${ab.aim ? '<i class="ab-tag">tap a spot</i>' : ''}</b><small>${ab.desc}</small><span class="ab-st" id="ab-st"></span></span></button><div class="maxed slim">Fully upgraded</div>`;
   else up = `<div class="maxed">Fully upgraded</div>`;
@@ -8763,65 +9187,257 @@ $('aim-cancel').addEventListener('click', cancelAim);
 const overlay = $('overlay');
 function hideOverlay() { overlay.hidden = true; overlay.innerHTML = ''; }
 
-/* ---------- Modes: World 1 (normal) or the test range ---------- */
+/* ---------- Runs ---------- */
 function setMode(key) {
   const def = CONTENT.maps[key];
-  if (map.def === def) return;
   CURRENT_MAP = key;
-  const same = JSON.stringify(def.path) === JSON.stringify(map.def.path) && def.cols === map.cols && def.rows === map.rows;
-  if (same) map.def = def;   // same board, only the rules change
-  else { map = buildMapModel(def); buildBoard(); }
+  if (map.def !== def) {
+    const same = JSON.stringify(def.paths || def.path) === JSON.stringify(map.def.paths || map.def.path) && def.cols === map.cols && def.rows === map.rows && (def.theme || 1) === (map.def.theme || 1);
+    if (same) map.def = def;   // same board, only the rules change
+    else { map = buildMapModel(def); buildBoard(); }
+  }
   buildPads();
   $('test-pill').hidden = !def.test;
 }
-function startRun(key) {
+/* opts: { mode, challenge, mut, hero, towers } — kept so Restart plays the same run */
+function startRun(key, opts = {}) {
   hideOverlay();
+  const def = CONTENT.maps[key];
+  run.key = key;
+  run.opts = opts;
+  run.mode = opts.mode || (def.test ? 'test' : 'campaign');
+  run.challenge = opts.challenge || null;
+  run.mut = opts.mut || null;
+  run.perks = run.mode !== 'test';
+  run.endlessHp = 0;
+  run.towers = opts.towers || (run.mode === 'test' ? Object.keys(CONTENT.towers) : (def.towers || []).slice());
+  const c = chal();
+  run.hero = c && c.noHero ? null : (opts.hero !== undefined ? opts.hero : (CONTENT.heroes[Save.data.settings.hero] ? Save.data.settings.hero : HERO_KEYS[0]));
   setMode(key);
   resetGame();
   state.phase = 'ready';
-  const H = spawnHero(CONTENT.heroes[Save.data.settings.hero] ? Save.data.settings.hero : HERO_KEYS[0]);
-  if (!map.def.test) { Save.data.stats.runs++; Save.write(); }
+  const H = run.hero ? spawnHero(run.hero, null, perkV('veteran') || 1) : null;
+  if (run.mode !== 'test') { Save.data.stats.runs++; Save.write(); }
   updateHud(true);
   updateAbilityUi(true);
   updateHeroUi(true);
   fitCamera();
-  toast(map.def.test ? `Test range: every tower and raider, 50 shards, 3000 coins · ${H.def.short} is on the road` : `Build on a glowing pad · tap ${H.def.short}, then the board, to move`, '', 3000);
+  Events.emit('runStart', { key, mode: run.mode, world: def.theme || def.world || 1 });
+  if (run.mode === 'test') toast(`Test range: every tower and raider, 50 shards, 3000 coins${H ? ` · ${H.def.short} is on the road` : ''}`, '', 3000);
+  else if (c) toast(`${c.name}: ${c.text}`, '', 3400);
+  else toast(H ? `Build on a glowing pad · tap ${H.def.short}, then the board, to move` : 'Build on a glowing pad', '', 3000);
+  if (typeof Tutorial !== 'undefined') Tutorial.onRunStart();
 }
+const restartRun = () => startRun(run.key, run.opts || {});
 function toTitle() {
   resetGame();
   state.phase = 'title';
   updateHud(true);
   updateAbilityUi(true);
   updateHeroUi(true);
+  Events.emit('title', {});
   showTitle();
 }
 
+/* ---------- Small icons ---------- */
+const STAR_SVG = (on = true, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24"><path class="ico-star${on ? '' : ' off'}" d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.2l-5.8 3.2 1.2-6.5-4.8-4.5 6.5-.8z"/></svg>`;
+const LOCK_SVG = '<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="#8fa6bd"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="#8fa6bd" stroke-width="2.2" fill="none"/></svg>';
+const SKULL_SVG = '<svg viewBox="0 0 24 24"><path d="M12 3c-4.4 0-7.5 3-7.5 7 0 2.4 1.1 4.1 2.6 5.1V18c0 .8.6 1.4 1.4 1.4h.8V21h1.6v-1.6h2.2V21h1.6v-1.6h.8c.8 0 1.4-.6 1.4-1.4v-2.9c1.5-1 2.6-2.7 2.6-5.1 0-4-3.1-7-7.5-7z" fill="#ff8a9a"/><circle cx="9" cy="11" r="1.9" fill="#1a0610"/><circle cx="15" cy="11" r="1.9" fill="#1a0610"/><path d="M11.2 14.6h1.6l-.8-1.6z" fill="#1a0610"/></svg>';
+const PERK_ICONS = {
+  coin: coinSvg,
+  shard: '<svg viewBox="0 0 24 24"><path d="M12 2.5 18 12l-6 9.5L6 12z" fill="#7ff0ff"/><path d="M12 2.5 18 12l-6 9.5z" fill="#d9fbff" opacity=".6"/></svg>',
+  up: '<svg viewBox="0 0 24 24"><path d="M12 4l7 8h-4.5v8h-5v-8H5z" fill="#ffcf5a"/></svg>',
+  sell: '<svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13z" fill="#ffcf5a" opacity=".85"/><path d="M8 7a4 4 0 0 1 8 0" stroke="#ffe39a" stroke-width="2" fill="none"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24"><path d="M13.5 2 5 13.5h5.5L9.5 22 19 9.5h-5.8z" fill="#ffe36a"/></svg>',
+  hero: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="#ffcf5a"/><path d="M4 21c.6-4.6 3.8-7 8-7s7.4 2.4 8 7z" fill="#ffcf5a" opacity=".85"/></svg>',
+  wave: '<svg viewBox="0 0 24 24"><path d="M3 15c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 3 3M3 10c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 3 3" stroke="#7fd8ff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+  slot: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5" fill="#58e6ff"/><rect x="13" y="3" width="8" height="8" rx="1.5" fill="#58e6ff"/><rect x="3" y="13" width="8" height="8" rx="1.5" fill="#58e6ff"/><path d="M17 13v8M13 17h8" stroke="#ffcf5a" stroke-width="2.4"/></svg>',
+  proto: '<svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3" stroke="#ff9ee5" stroke-width="1.8" fill="none"/><path d="M7.5 15h9l1.6 3H5.9z" fill="#ff9ee5"/></svg>',
+};
+
+/* ---------- Title ---------- */
 function showTitle() {
   const s = Save.data.stats;
+  const earned = Prog.earned(), free = Prog.free();
+  const next = CONTENT.worlds.flatMap((w) => w.maps).find((k) => Prog.mapOpen(k) && !Prog.rec(k).won);
   overlay.innerHTML = `
-    <div class="card glass">
-      <div class="eyebrow">Phase 5 · Heroes</div>
+    <div class="card glass title-card">
+      <div class="eyebrow">Fantasy × sci-fi tower defense</div>
       <h1>Arcane &amp; Starlight Defense</h1>
-      <p class="intro">Raiders pour out of the rift gate to steal shards from the energy core. Stop them before they carry the shards back out.</p>
-      <ul>
-        <li><b>Build:</b> tap a glowing pad, then pick a tower from the ring. Tap a tower to upgrade it; tier 3 unlocks an ability.</li>
-        <li><b>Shards:</b> a raider at the core grabs shards and runs for the gate. Kill it and the shards float home. Lose every shard and the core falls.</li>
-        <li><b>Waves:</b> Start sends wave 1, then a 20 s countdown runs between waves. <b>Call</b> sends the next one early for bonus coins.</li>
-        <li><b>Heroes:</b> pick one before each map. Tap your hero, then the board, to move it. It levels up from kills; its abilities sit bottom left.</li>
-        <li><b>Raiders:</b> tap any raider, or a chip in the next-wave strip, to see its health, armor and resistances.</li>
-      </ul>
+      <p class="intro">Raiders pour out of rift gates to steal shards from the energy core. Build towers, send your hero, and stop them before they carry the shards back out.</p>
+      <div class="title-stars">${STAR_SVG(true)}<b>${earned}</b><span>of ${Prog.maxStars()} stars</span>${free > 0 ? `<em>${free} to spend</em>` : ''}</div>
+      <div class="actions">
+        <button class="btn primary" id="camp-btn">${earned || Object.keys(Save.data.progress.maps).length ? 'Campaign' : 'Start campaign'}</button>
+      </div>
+      <div class="actions">
+        <button class="btn" id="perks-btn">Perks</button>
+        <button class="btn" id="random-btn">Random map</button>
+        <button class="btn" id="codex-btn">Codex</button>
+      </div>
       <div class="actions">
         <button class="btn" id="title-settings">Settings</button>
         <button class="btn" id="test-btn">Test mode</button>
-        <button class="btn primary" id="play-btn">Play</button>
       </div>
-      <div class="foot"><b>Play</b>: World 1, 6 waves, the Troll King at the end. <b>Test mode</b>: all 12 towers, 50 shards, 3000 coins, and 12 waves with every raider and boss.<br>
-      <span class="keys">${s.runs ? `Runs ${s.runs} · Wins ${s.wins} · ` : ''}Keys: 1–9, 0, −, = build on the pad · Q tower ability · H hero · E, R hero abilities · T target · U upgrade · Enter start/call · Space pause · F speed</span></div>
+      <div class="foot">${next ? `Next up: <b>${CONTENT.maps[next].name}</b> · ` : ''}${s.runs ? `Runs ${s.runs} · Wins ${s.wins}` : 'Tap Start campaign to begin in the Enchanted Forest.'}<br>
+      <span class="keys">Keys: 1–9, 0, −, = build on the pad · Q tower ability · H hero · E, R hero abilities · T target · U upgrade · Enter start/call · Space pause · F speed · M mute</span></div>
     </div>`;
   overlay.hidden = false;
   $('title-settings').onclick = () => showSettings('title');
-  $('play-btn').onclick = () => showPicker('trainingGrove');
-  $('test-btn').onclick = () => showPicker('testRange');
+  $('camp-btn').onclick = () => showCampaign(next);
+  $('perks-btn').onclick = () => showPerks('title');
+  $('test-btn').onclick = () => showPrepare('testRange', { mode: 'test' });
+  $('random-btn').onclick = () => (typeof showRandom === 'function' ? showRandom() : toast('Random maps arrive in Phase 9', 'warn'));
+  $('codex-btn').onclick = () => (typeof showCodex === 'function' ? showCodex('title') : toast('The codex arrives in Phase 9', 'warn'));
+}
+
+/* ---------- Campaign: worlds, maps, modes ---------- */
+function worldArt(w) {
+  const arts = {
+    forest: `<defs><linearGradient id="wa1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2a2a"/><stop offset=".6" stop-color="#0a1d17"/><stop offset="1" stop-color="#06100c"/></linearGradient><radialGradient id="wg1" cx=".7" cy=".25" r=".5"><stop offset="0" stop-color="#5dffb0" stop-opacity=".35"/><stop offset="1" stop-color="#5dffb0" stop-opacity="0"/></radialGradient></defs>
+      <rect width="600" height="300" fill="url(#wa1)"/><rect width="600" height="300" fill="url(#wg1)"/>
+      ${Array.from({ length: 22 }, (_, i) => { const x = i * 29 - 10 + (i % 3) * 7, h = 70 + ((i * 37) % 60); return `<path d="M${x} 300 L${x + 18} ${300 - h} L${x + 36} 300z" fill="#0f2f22" opacity=".9"/>`; }).join('')}
+      ${Array.from({ length: 16 }, (_, i) => { const x = i * 40 + 5, h = 40 + ((i * 53) % 45); return `<path d="M${x} 300 L${x + 22} ${300 - h} L${x + 44} 300z" fill="#14402c"/>`; }).join('')}
+      ${Array.from({ length: 26 }, (_, i) => `<circle cx="${(i * 97) % 600}" cy="${60 + ((i * 61) % 200)}" r="${1 + (i % 3) * 0.6}" fill="#c8ffb0" opacity=".7"/>`).join('')}`,
+    citadel: `<defs><linearGradient id="wa2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1236"/><stop offset=".65" stop-color="#140c22"/><stop offset="1" stop-color="#09060f"/></linearGradient><radialGradient id="wg2" cx=".25" cy=".2" r=".35"><stop offset="0" stop-color="#d9c8ff" stop-opacity=".5"/><stop offset="1" stop-color="#b07cff" stop-opacity="0"/></radialGradient></defs>
+      <rect width="600" height="300" fill="url(#wa2)"/><rect width="600" height="300" fill="url(#wg2)"/><circle cx="150" cy="62" r="20" fill="#e8dcff" opacity=".8"/>
+      <path d="M0 300V205h30v-14h14v14h20v-14h14v14h26v-40h12v-16h22v16h12v40h40v-24h14v24h24v-30h18v30h40v-55h16v-20h30v20h16v55h30v-18h14v18h30v-12h14v12h26v-34h14v34h40v-20h14v20h40v95z" fill="#241a3a"/>
+      <path d="M0 300v-48h40v-10h12v10h60v-22h16v22h70v-14h12v14h80v-30h14v30h90v-16h14v16h70v-12h12v12h110v48z" fill="#170f28"/>`,
+    starport: `<defs><linearGradient id="wa3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1424"/><stop offset=".5" stop-color="#4a2418"/><stop offset="1" stop-color="#1a0d0a"/></linearGradient><radialGradient id="wg3" cx=".78" cy=".55" r=".4"><stop offset="0" stop-color="#ffb347" stop-opacity=".55"/><stop offset="1" stop-color="#ff7a2e" stop-opacity="0"/></radialGradient></defs>
+      <rect width="600" height="300" fill="url(#wa3)"/><rect width="600" height="300" fill="url(#wg3)"/><circle cx="470" cy="150" r="34" fill="#ffcf8a" opacity=".55"/>
+      <path d="M0 300V230l40-8 20-30h60l18 26 50 4 30-40h70l22 34 60 6 40-24h50l26 22 44 2 40-30h30v138z" fill="#3a1d14"/>
+      <path d="M90 230v-70h4v70zm-14-60h32v4h-32zM330 236v-90h5v90zm-18-74h40v5h-40zm6 18h28v4h-28z" fill="#5a3a30"/>
+      <path d="M0 300v-40h600v40z" fill="#221009"/><circle cx="92" cy="158" r="3" fill="#ff4d5e"/><circle cx="332" cy="144" r="3" fill="#58e6ff"/>`,
+    hive: `<defs><linearGradient id="wa4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e0a26"/><stop offset=".6" stop-color="#160a1e"/><stop offset="1" stop-color="#08040c"/></linearGradient><radialGradient id="wg4" cx=".5" cy=".9" r=".6"><stop offset="0" stop-color="#ff5fd2" stop-opacity=".35"/><stop offset="1" stop-color="#ff5fd2" stop-opacity="0"/></radialGradient></defs>
+      <rect width="600" height="300" fill="url(#wa4)"/><rect width="600" height="300" fill="url(#wg4)"/>
+      ${Array.from({ length: 9 }, (_, i) => { const x = 20 + i * 68 + (i % 2) * 14, h = 90 + ((i * 41) % 80); return `<path d="M${x} 300 C${x + 6} ${300 - h * 0.5} ${x + 10} ${300 - h} ${x + 18} ${300 - h} C${x + 26} ${300 - h} ${x + 30} ${300 - h * 0.5} ${x + 36} 300z" fill="#2c1238"/><circle cx="${x + 18}" cy="${300 - h + 16}" r="4" fill="#44ffd5" opacity=".75"/>`; }).join('')}
+      ${Array.from({ length: 14 }, (_, i) => `<ellipse cx="${20 + i * 44}" cy="${284 - (i % 3) * 6}" rx="16" ry="9" fill="#3a1546"/><ellipse cx="${20 + i * 44}" cy="${281 - (i % 3) * 6}" rx="6" ry="3.5" fill="#ff5fd2" opacity=".6"/>`).join('')}`,
+  };
+  return `<svg class="w-bg" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice">${arts[w.key] || ''}</svg>`;
+}
+const NODE_POS = [[11, 66], [30, 40], [50, 62], [70, 36], [89, 56]];
+function mapRaiders(def) {
+  const m = new Map();
+  for (const w of def.waves || []) for (const g of w.groups) m.set(g.enemy, (m.get(g.enemy) || 0) + g.count);
+  return [...m];
+}
+let campSel = { world: 1, map: null, mode: 'normal' };
+function showCampaign(focus) {
+  if (focus) { const at = Prog.where(focus); if (at) { campSel.world = at.world.n; campSel.map = focus; } }
+  if (!Prog.worldOpen(campSel.world)) campSel.world = 1;
+  const w = CONTENT.worlds[campSel.world - 1];
+  if (!campSel.map || !w.maps.includes(campSel.map)) campSel.map = w.maps.find((k) => Prog.mapOpen(k) && !Prog.rec(k).won) || w.maps.filter((k) => Prog.mapOpen(k)).pop() || w.maps[0];
+  const nextUp = CONTENT.worlds.flatMap((x) => x.maps).find((k) => Prog.mapOpen(k) && !Prog.rec(k).won);
+  const wStars = (x) => x.maps.reduce((a, k) => a + Prog.mapStars(k), 0);
+  const path = NODE_POS.map(([x, y], i) => (i ? `S${(NODE_POS[i - 1][0] + x) / 2} ${y + (i % 2 ? 14 : -14)} ${x} ${y}` : `M${x} ${y}`)).join(' ');
+  const nodes = w.maps.map((k, i) => {
+    const def = CONTENT.maps[k], open = Prog.mapOpen(k), r = Prog.rec(k), boss = i === 4;
+    const [x, y] = NODE_POS[i];
+    const stars = [1, 2, 3].map((n) => STAR_SVG((r.stars || 0) >= n)).join('');
+    return `<button class="m-node${boss ? ' boss' : ''}${open ? '' : ' locked'}${k === campSel.map ? ' sel' : ''}${k === nextUp ? ' next' : ''}" data-map="${k}" style="left:${x}%;top:${y}%;--wc:${hex(w.color)}">
+      <span class="disc">${!open ? LOCK_SVG : boss ? SKULL_SVG : i + 1}</span>
+      <span class="ch"><i class="ov${r.overclock ? ' on' : ''}"></i><i class="pu${r.purist ? ' on' : ''}"></i></span>
+      <span class="nm">${def ? def.name : 'Unknown'}</span><span class="st">${stars}</span></button>`;
+  }).join('');
+  overlay.innerHTML = `
+    <div class="card glass screen camp">
+      <div class="scr-head"><div style="flex:1;min-width:0"><span class="eyebrow">Campaign</span><h2>${w.name}</h2></div>
+        <span class="star-pill">${STAR_SVG(true)}${Prog.earned()}<small>/ ${Prog.maxStars()}</small></span>
+        <button class="btn" id="cp-perks">Perks${Prog.free() > 0 ? ` (${Prog.free()})` : ''}</button><button class="btn" id="cp-back">Back</button></div>
+      <div class="camp-body">
+        <div class="w-list">${CONTENT.worlds.map((x) => `<button class="w-btn${x.n === w.n ? ' on' : ''}${Prog.worldOpen(x.n) ? '' : ' locked'}" data-world="${x.n}" style="--wc:${hex(x.color)}"><b>World ${x.n}</b><span>${x.name}</span><i>${Prog.worldOpen(x.n) ? `★ ${wStars(x)}/25` : 'Locked'}</i></button>`).join('')}</div>
+        <div class="w-stage" style="--wc:${hex(w.color)}">${worldArt(w)}
+          <div class="w-title"><b>${w.sub}</b><span>${w.blurb}</span></div>
+          <svg class="w-path" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${path}" fill="none" stroke="${hex(w.color)}" stroke-opacity=".55" stroke-width="2.2" stroke-dasharray="2 5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+          ${nodes}
+        </div>
+        <div class="m-detail" id="m-detail"></div>
+      </div>
+    </div>`;
+  overlay.hidden = false;
+  $('cp-back').onclick = showTitle;
+  $('cp-perks').onclick = () => showPerks('campaign');
+  overlay.querySelectorAll('[data-world]').forEach((b) => (b.onclick = () => {
+    const n = +b.dataset.world;
+    if (!Prog.worldOpen(n)) { toast(`Beat ${CONTENT.maps[CONTENT.worlds[n - 2].maps[4]]?.name || 'the boss'} to open World ${n}`, 'warn'); return; }
+    campSel.world = n; campSel.map = null; showCampaign();
+  }));
+  overlay.querySelectorAll('[data-map]').forEach((b) => (b.onclick = () => {
+    const k = b.dataset.map;
+    if (!Prog.mapOpen(k)) { toast(CONTENT.maps[k] ? 'Win the map before it to open this one' : 'Not built yet', 'warn'); return; }
+    if (campSel.map === k) { campGo(); return; }   // tapping the selected map again starts it
+    campSel.map = k; campSel.mode = 'normal';
+    overlay.querySelectorAll('[data-map]').forEach((n) => n.classList.toggle('sel', n.dataset.map === k));
+    paintMapDetail();
+  }));
+  paintMapDetail();
+}
+function campGo() {
+  const k = campSel.map;
+  if (!Prog.mapOpen(k)) return;
+  showPrepare(k, { mode: 'campaign', challenge: campSel.mode === 'normal' ? null : campSel.mode });
+}
+function paintMapDetail() {
+  const el = $('m-detail');
+  const k = campSel.map, def = CONTENT.maps[k];
+  if (!def || !Prog.mapOpen(k)) { el.innerHTML = `<div class="m-empty">${LOCK_SVG.replace('<svg', '<svg width="34" height="34"')}<br>Win the map before it to open this one.</div>`; return; }
+  const r = Prog.rec(k), at = Prog.where(k);
+  if (!r.won && campSel.mode !== 'normal') campSel.mode = 'normal';
+  const boss = mapRaiders(def).find(([e]) => CONTENT.enemies[e].boss);
+  const chips = mapRaiders(def).map(([e]) => { const d = CONTENT.enemies[e]; return `<span style="--ec:${accentOf(d)}">${ENEMY_ICONS[e] || ''}${d.name}</span>`; }).join('');
+  const gates = (def.paths ? new Set(def.paths.map((p) => p[0].join(','))).size : 1);
+  const mode = (key, name, text, color, done, locked) => `<button class="mode-btn${campSel.mode === key ? ' on' : ''}" data-mode="${key}" style="--mc:${color}" ${locked ? 'disabled' : ''}><b>${name}</b><em>${done ? '★ won' : locked ? 'Win once first' : key === 'normal' ? '' : '+1 ★'}</em><small>${text}</small></button>`;
+  el.innerHTML = `
+    <h3>${def.name}</h3>
+    <div class="sub">World ${at.world.n} · Map ${at.index + 1}${at.index === 4 ? ' · Boss' : ''}</div>
+    <div class="lbl">Raiders</div><div class="raiders">${chips}</div>
+    <div class="lbl">Field</div>
+    <div class="facts"><span>Waves <b>${def.waves.length}</b></span><span>Coins <b>${def.startCoins + perkVOut('coins')}</b></span><span>Gates <b>${gates}</b></span><span>Shards <b>${def.startShards + perkVOut('shards')}</b></span>
+    ${r.won ? `<span>Best <b>${'★'.repeat(r.stars || 0)}</b></span><span>Fastest <b>${r.time ? fmtTime(r.time) : '—'}</b></span>` : ''}</div>
+    ${def.note ? `<div class="sub" style="margin-top:6px">${def.note}</div>` : ''}
+    <div class="lbl">Mode</div>
+    <div class="modes">
+      ${mode('normal', 'Normal', `Earn up to 3 stars for the shards you keep.${boss ? ` ${CONTENT.enemies[boss[0]].name} waits at the end.` : ''}`, '#58e6ff', false, false)}
+      ${mode('overclock', 'Overclock', CONTENT.challenges.overclock.text, '#ff9a3a', r.overclock, !r.won)}
+      ${mode('purist', 'Purist', CONTENT.challenges.purist.text, '#c4f7ff', r.purist, !r.won)}
+    </div>
+    <div class="go"><button class="btn primary" id="cp-go">Prepare</button></div>`;
+  el.querySelectorAll('[data-mode]').forEach((b) => (b.onclick = () => { campSel.mode = b.dataset.mode; paintMapDetail(); }));
+  $('cp-go').onclick = campGo;
+}
+const perkVOut = (k) => Prog.perk(k);
+const fmtTime = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+/* ---------- Perks: spend stars, take them back any time ---------- */
+function showPerks(from) {
+  const P = Save.data.progress.perks;
+  overlay.innerHTML = `
+    <div class="card glass screen perks">
+      <div class="scr-head"><div style="flex:1;min-width:0"><span class="eyebrow">Star perks</span><h2>Spend your stars</h2></div>
+        <span class="star-pill">${STAR_SVG(true)}${Prog.free()}<small>to spend · ${Prog.earned()} earned</small></span>
+        <button class="btn" id="pk-reset">Refund all</button><button class="btn" id="pk-back">Back</button></div>
+      <div class="perk-grid">${CONTENT.perks.map((p) => {
+        const r = P[p.key] || 0, max = r >= p.ranks.length, nxt = p.ranks[r];
+        const now = r ? p.text(p.ranks[r - 1].v) : '';
+        const then = nxt ? p.text(nxt.v) : '';
+        return `<div class="perk${max ? ' maxed' : ''}${r ? ' has' : ''}"><span class="pi">${PERK_ICONS[p.icon] || ''}</span><b>${p.name}</b>
+          <p>${r ? `<span style="color:#e6f6ff">${now}</span>` : then}${r && nxt ? `<br>Next: ${then}` : ''}</p>
+          <div class="pr"><span class="pips">${p.ranks.map((_, i) => `<i class="${i < r ? 'on' : ''}"></i>`).join('')}</span>
+          ${max ? '<span style="font:800 10px var(--font-display);color:#ffe39a;letter-spacing:1px">MAX</span>' : `<button class="btn${Prog.free() >= nxt.cost ? ' primary' : ''}" data-buy="${p.key}">${STAR_SVG(true)}${nxt.cost}</button>`}</div></div>`;
+      }).join('')}</div>
+      <div class="scr-foot"><span class="hint">Win maps for stars: up to 3 for the shards you keep, plus 1 each for Overclock and Purist. Perks work everywhere but the test range.</span></div>
+    </div>`;
+  overlay.hidden = false;
+  overlay.querySelectorAll('[data-buy]').forEach((b) => (b.onclick = () => {
+    const p = CONTENT.perks.find((x) => x.key === b.dataset.buy), r = P[p.key] || 0;
+    if (r >= p.ranks.length) return;
+    if (Prog.free() < p.ranks[r].cost) { toast(`Need ${p.ranks[r].cost - Prog.free()} more star${p.ranks[r].cost - Prog.free() > 1 ? 's' : ''}`, 'warn'); return; }
+    P[p.key] = r + 1;
+    Save.write();
+    Events.emit('perkBought', { key: p.key });
+    showPerks(from);
+  }));
+  $('pk-reset').onclick = () => { Save.data.progress.perks = {}; Save.write(); showPerks(from); };
+  $('pk-back').onclick = () => (from === 'campaign' ? showCampaign() : showTitle());
 }
 
 function showPause() {
@@ -8831,7 +9447,7 @@ function showPause() {
       <div class="pause-main">
       <div class="eyebrow">Menu${test ? ' · Test range' : ''}</div>
       <h2>Defense on hold</h2>
-      <p>Wave ${state.waveIndex}/${map.def.waves.length} · ${state.shards} shard${state.shards === 1 ? '' : 's'} at the core${shardsOut() > 0 ? ` (${shardsOut()} out)` : ''} · ${state.coins} coins</p>
+      <p>${map.def.test ? '' : `${map.def.name}${run.challenge ? ` · ${CONTENT.challenges[run.challenge].name}` : ''} · `}Wave ${state.waveIndex}/${map.def.waves.length} · ${state.shards} shard${state.shards === 1 ? '' : 's'} at the core${shardsOut() > 0 ? ` (${shardsOut()} out)` : ''} · ${state.coins} coins</p>
       <div class="actions">
         <button class="btn" id="quit-btn">Quit to title</button>
         <button class="btn" id="restart-btn">Restart</button>
@@ -8849,7 +9465,7 @@ function showPause() {
   $('resume-btn').onclick = () => { closeMenu(); state.paused = false; updatePauseUi(); };
   $('stay-btn').onclick = () => closeMenu();
   $('pause-settings').onclick = () => showSettings('pause');
-  $('restart-btn').onclick = () => startRun(CURRENT_MAP);
+  $('restart-btn').onclick = restartRun;
   $('quit-btn').onclick = toTitle;
   if (test) {
     $('coins-btn').onclick = () => { state.coins += 1000; bumpPill('coins-pill'); updateHud(); showPause(); };
@@ -8879,39 +9495,83 @@ function spawnSentText() {
   return 'Sent ' + [...m].map(([k, n]) => { const d = CONTENT.enemies[k]; return n > 1 ? `${n} ${d.plural || d.name + 's'}` : d.name; }).join(', ') + ' · they come out when you resume';
 }
 
+/* ---------- Report card: stars, numbers, who did the work, what's new ---------- */
+function damageRows() {
+  const by = {};
+  for (const t of state.towers) { const r = (by[t.key] ||= { dealt: 0, kills: 0, n: 0 }); r.dealt += t.dealt; r.kills += t.kills; r.n++; }
+  for (const [k, v] of Object.entries(state.stats.sold || {})) { const r = (by[k] ||= { dealt: 0, kills: 0, n: 0 }); r.dealt += v.dealt; r.kills += v.kills; }
+  const rows = Object.entries(by).map(([k, v]) => ({ key: k, name: CONTENT.towers[k].name, color: hex(CONTENT.towers[k].color), icon: towerIcons[k] || '', ...v }));
+  const H = state.hero;
+  if (H) rows.push({ key: 'hero', name: H.def.short, color: hex(H.def.color), icon: `<img src="${HERO_FACES[H.key] || ''}" alt="">`, dealt: H.dealt, kills: H.kills, n: 0, hero: true });
+  rows.sort((a, b) => b.dealt - a.dealt);
+  return rows;
+}
 function showEnd(won) {
   const s = state.stats;
-  const test = map.def.test;
+  const test = run.mode === 'test', camp = run.mode === 'campaign';
   const left = state.shards, max = state.shardsMax;
+  const stars = won ? Prog.starsFor(left, max) : 0;
+  const time = state.time;
   if (won && !test) {
     Save.data.stats.wins++;
     Save.data.stats.bestShards = Math.max(Save.data.stats.bestShards || 0, left);
     Save.write();
   }
-  const title = won ? (s.lost === 0 ? 'Flawless defense!' : left <= max * 0.25 ? 'Held by a thread!' : 'The core holds!') : 'The core has fallen';
+  const prevRec = camp ? { ...Prog.rec(run.key) } : {};
+  const res = camp ? Prog.record(run.key, { won, stars, left, time, challenge: run.challenge }) : null;
+  const rec = camp ? Prog.rec(run.key) : {};
+  if (typeof onRunEnd === 'function') onRunEnd(won);
+  const c = chal();
+  const title = won ? (s.lost === 0 ? 'Flawless defense!' : stars === 3 ? 'Superb defense!' : left <= max * 0.25 ? 'Held by a thread!' : 'The core holds!') : 'The core has fallen';
   const text = won
-    ? `You cleared ${map.def.waves.length > 1 ? 'every wave' : 'the wave'} with ${left} of ${max} shards safe.${s.lost === 0 ? ' Not one shard left the board.' : ''}`
-    : 'Every shard was carried out through the gate. Kill carriers on their way back: the shards they drop float home.';
+    ? `${c ? `${c.name} cleared. ` : ''}You kept ${left} of ${max} shards.${s.lost === 0 ? ' Not one shard left the board.' : stars < 3 && !c ? ` Keep ${Math.ceil(max * CONTENT.progression.stars[stars === 1 ? 0 : 1])} for ${stars + 1} stars.` : ''}`
+    : run.mode === 'endless' ? `You held for ${state.waveIndex - 1} waves.` : `Every shard was carried out, on wave ${state.waveIndex} of ${map.def.waves.length}. Kill carriers on the way back: the shards they drop float home.`;
   const story = [s.stolen ? `${s.stolen} stolen` : '', s.recovered ? `${s.recovered} recovered` : '', s.restored ? `${s.restored} restored` : '', s.lost ? `${s.lost} lost` : ''].filter(Boolean).join(' · ') || 'No raider ever reached the core';
+  const rows = damageRows();
+  const top = Math.max(1, ...rows.map((r) => r.dealt));
+  const mvp = rows.find((r) => !r.hero);
+  const starsHtml = [1, 2, 3].map((n) => STAR_SVG(won && !c && stars >= n, n === 2 ? 'mid' : '').replace('<svg', `<svg style="animation-delay:${0.25 + n * 0.22}s"`)).join('');
+  const bonusHtml = camp ? `<div class="bonus">${['overclock', 'purist'].map((k) => `<span class="${rec[k] ? 'on' : ''}">${STAR_SVG(!!rec[k])}${CONTENT.challenges[k].name}</span>`).join('')}</div>` : '';
+  const newBest = camp && won && !c && (stars > (prevRec.stars || 0)) && prevRec.won;
+  const fastest = camp && won && !c && prevRec.time && time < prevRec.time;
+  let unlockHtml = '';
+  if (res) {
+    const lines = [];
+    for (const n of res.worlds) lines.push(`World ${n} opened: <b style="display:inline;font:inherit;letter-spacing:0;text-transform:none;color:#fff">${CONTENT.worlds[n - 1].name}</b>`);
+    if (res.towers.length) lines.push(`New towers: ${res.towers.map((k) => CONTENT.towers[k].name).join(', ')}`);
+    if (res.heroes.length) lines.push(`New hero: ${res.heroes.map((k) => CONTENT.heroes[k].name).join(', ')}`);
+    const nm = res.maps.filter((k) => !res.worlds.length || !CONTENT.worlds[res.worlds[0] - 1].maps.includes(k) || CONTENT.worlds[res.worlds[0] - 1].maps[0] === k);
+    if (!res.worlds.length && nm.length) lines.push(`Next map open: ${nm.map((k) => CONTENT.maps[k].name).join(', ')}`);
+    if (res.gained > 0) lines.push(`+${res.gained} star${res.gained > 1 ? 's' : ''} to spend on perks (${Prog.free()} free)`);
+    if (lines.length) unlockHtml = `<div class="unlocks"><b>${res.worlds.length ? 'New world' : 'Unlocked'}</b>${lines.join('<br>')}</div>`;
+  }
+  const nextKey = camp && won ? Prog.next(run.key) : null;
+  const canNext = nextKey && Prog.mapOpen(nextKey);
   const Hx = state.hero;
   overlay.innerHTML = `
-    <div class="card glass ${won ? 'win' : 'lose'}">
-      <div class="eyebrow">${won ? 'Victory' : 'Defeat'}${test ? ' · Test range' : ''}</div>
-      <h2>${title}</h2>
-      <p>${text}</p>
-      <div class="stats">
-        <div class="stat"><b>${left}/${max}</b><span>Shards</span></div>
-        <div class="stat"><b>${s.kills}</b><span>Kills</span></div>
-        <div class="stat"><b>${s.earned}</b><span>Coins won</span></div>
+    <div class="card glass report ${won ? 'win' : 'lose'}">
+      <div class="rep-top"><div><div class="eyebrow">${won ? 'Victory' : 'Defeat'} · ${test ? 'Test range' : map.def.name}${c ? ` · ${c.name}` : ''}</div><h2>${title}</h2><p>${text}</p></div>
+        <div class="rep-stars">${test || run.mode === 'endless' ? '' : starsHtml}${bonusHtml}</div></div>
+      <div class="rep-body">
+        <div>
+          <div class="rep-tiles">
+            <div><b>${left}/${max}</b><span>Shards kept</span>${newBest ? '<span class="new">BEST</span>' : ''}</div>
+            <div><b>${s.kills}</b><span>Kills</span></div>
+            <div><b>${s.earned}</b><span>Coins won</span></div>
+            <div><b>${fmtTime(time)}</b><span>Time</span>${fastest ? '<span class="new">FASTEST</span>' : ''}</div>
+          </div>
+          <div class="rep-notes">Shards: ${story}${s.combos ? ` · <b>${s.combos}</b> combo${s.combos > 1 ? 's' : ''}` : ''}${s.interest ? ` · <b>${s.interest}</b> coins of interest` : ''}${Hx ? `<br>${Hx.def.short} reached level <b>${Hx.level}</b>` : ''}</div>
+          ${unlockHtml}
+        </div>
+        <div class="dmg-list">${rows.slice(0, 7).map((r) => `<div class="dmg-row${r === mvp && r.dealt > 0 ? ' mvp' : ''}" style="--tc:${r.color}"><span class="ic">${r.icon}</span><div><span class="nm">${r.name}${r.n > 1 ? ` ×${r.n}` : ''}</span><div class="bar"><i style="--w:${Math.max(2, (r.dealt / top) * 100).toFixed(1)}%"></i></div></div><span class="n"><b>${fmtN(r.dealt)}</b> · ${r.kills} kill${r.kills === 1 ? '' : 's'}</span></div>`).join('') || '<div class="rep-notes">No towers were built.</div>'}</div>
       </div>
-      <p>Shards: ${story}${s.combos ? ` · ${s.combos} combo${s.combos > 1 ? 's' : ''}` : ''}${s.interest ? ` · ${s.interest} coins of interest` : ''}</p>
-      ${Hx ? `<p>${Hx.def.short}: level ${Hx.level} · ${fmtN(Math.round(Hx.dealt))} damage · ${Hx.kills} kill${Hx.kills === 1 ? '' : 's'}</p>` : ''}
-      <div class="actions"><button class="btn" id="menu-btn">Menu</button><button class="btn primary" id="again-btn">Play again</button></div>
-      <div class="foot">${test ? 'Test runs are not counted in your stats.' : `Best: ${Save.data.stats.bestShards || 0} shards · Wins ${Save.data.stats.wins} of ${Save.data.stats.runs} runs`}</div>
+      <div class="actions"><button class="btn" id="menu-btn">${camp ? 'Map select' : 'Menu'}</button><button class="btn${canNext ? '' : ' primary'}" id="again-btn">${won ? 'Play again' : 'Try again'}</button>${canNext ? '<button class="btn primary" id="next-btn">Next map</button>' : ''}</div>
     </div>`;
   overlay.hidden = false;
-  $('again-btn').onclick = () => startRun(CURRENT_MAP);
-  $('menu-btn').onclick = toTitle;
+  Events.emit('report', { won, stars });
+  $('again-btn').onclick = restartRun;
+  $('menu-btn').onclick = () => { const k = run.key; toTitle(); if (camp) showCampaign(won && canNext ? nextKey : k); else if (run.mode === 'random' || run.mode === 'endless') { if (typeof showRandom === 'function') showRandom(); } };
+  if (canNext) $('next-btn').onclick = () => { toTitle(); campSel.mode = 'normal'; showPrepare(nextKey, { mode: 'campaign' }); };
 }
 
 /* =====================================================================
