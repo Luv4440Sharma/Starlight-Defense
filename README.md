@@ -4,7 +4,37 @@ A fantasy-and-sci-fi tower defense game that runs in a single web page. Built ph
 
 **Play:** https://luv4440sharma.github.io/Starlight-Defense/
 
-## Current build: Phase 5 (heroes)
+## Current build: Phase 9 (all phases built)
+
+### Phase 9: polish
+- **Tutorial:** the first time you start Training Grove a coach card walks you through pads, towers, calling waves, upgrades and your hero, with a gold ring on what to tap. Skip it any time; Settings can queue it again.
+- **Codex** (title screen or the pause menu): every tower with its stats, both branches and abilities; every raider and boss with health, speed, armor, resistances and boss moves; every hero. Towers and heroes open with their world, raiders and bosses once you have met them.
+- **Random map:** pick a world (any world you have opened), size (small, medium, large), 1 to 3 gates and a mode. Each seed builds a new winding road, side gates that open partway through (the number on the orange gate is the wave it opens), pads where they cover the most road, and 15 waves ending in that world's boss. "New map" rolls another seed; Restart replays the same one.
+- **Endless:** the same random maps, but waves never stop: they keep getting tougher, with a boss every 10 waves. Your best run is saved.
+- **Mutators** (random and endless): Thick Hides (+40% health), Haste (+20% speed), Brittle Core (10 fewer shards), Lean Purse (40% fewer coins), No Interest, plus two helpers, Bounty (+50% coins) and Bulwark (10 extra shards). The Threat number adds them up.
+- **Hit impact:** heavy blows freeze the game for a blink (boss kills, headshots, big hits on bosses, killing a Mech); health bars slide down with a pale strip that drains after them; crits and big hits pop their numbers over the raider. Settings can turn the freeze (with screen shake) and the numbers off.
+- **Balance pass:** every campaign map has a health knob (`diff`), tuned with a simple bot that builds on every pad and upgrades evenly, never uses abilities and leaves the hero where it starts. The bot wins every map; early maps leave it most of its shards, the World 4 maps about half, so a player using abilities and the hero has room for 3 stars.
+
+### Phase 8: sound
+- Every tower shot, raider death, blast, boss move, shard theft, wave start and wave clear has its own effect, made in the browser by a tiny synth adapted from [ZzFX](https://github.com/KilledByAPixel/ZzFX) by Frank Force (MIT licence). Effects pan toward where they happen and are rate-limited so big waves stay clean. Laser beams hum while they burn.
+- Each world (and the title screen) has its own looping tune played live with Web Audio: forest in D dorian, citadel in A harmonic minor, starport as E minor synthwave, hive in C# phrygian. Calm between waves, drums during a wave, harder while a boss is out, and short tunes for winning and losing.
+- The speaker button in the top bar (or **M**) mutes everything. Settings has Sound on/off and separate Music and Effects sliders. Sound starts on your first tap or key press, because browsers require one.
+
+### Phase 7: maps
+- 20 campaign maps, 5 per world. Roads are curves now, with rounded bends and a gentle wander, sunk into the ground with banks on each side.
+- Each world has its own board: mossy deck in the forest, flagstones in the citadel, dusty landing pads in the starport, living cells in the hive, each with its own road surface, light, fog and scenery around the edges.
+- Maps can have several gates, loops and roads that cross, and gates that tear open partway through a map ("A new rift opens"). Side roads join the main road and share it to the core.
+- Maps are data: waypoints, pads and a one-line-per-wave script (for example `g12/.8 s4/1.4@4 >a *1.2` = 12 goblins every 0.8 s, 4 skeletons every 1.4 s starting at 4 s, taking turns on every open road, with 20% more health).
+
+### Phase 6: progression
+- **Campaign:** four worlds of five maps. Winning a map opens the next; the world's fifth map is its boss, and beating it opens the next world with its three towers (and a hero in worlds 1 to 3).
+- **Stars:** 1 for a win, 2 for keeping half your shards, 3 for keeping 85%. After a first win, two challenges open per map for a bonus star each: **Overclock** (raiders +60% health, +15% speed) and **Purist** (no hero, towers stop at tier 2). Up to 100 stars.
+- **Star perks:** 11 perks bought with stars and refundable at any time (starting coins and shards, cheaper upgrades, more interest, better sell value, faster cooldowns, hero starts at a higher level, shards float home faster, bigger early-call bonus, a seventh tower slot, and a prototype tower from the next world).
+- **Loadout:** before each map pick your hero and up to 6 towers (7 with the perk).
+- **Report card:** stars, shards kept, time, kills, coins, waves called early, damage by tower with the MVP, and anything you unlocked.
+- Everything saves in the browser.
+
+## Phase 5 (heroes)
 
 ### Heroes
 Pick one hero before each map (the picker comes after Play or Test; your last pick is remembered). The hero walks where you send it, attacks raiders in range on its own, and has two abilities plus a passive. Raiders are thieves and never fight back, so heroes have no health; the Troll King's Stomp still stuns a hero within 2.5 tiles for 3 s.

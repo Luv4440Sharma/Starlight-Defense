@@ -1494,7 +1494,7 @@ const CONTENT = {
   },
   maps: {
     trainingGrove: {
-      name: "Training Grove", world: 1, index: 1, theme: 1, cols: 16, rows: 10, seed: 3,
+      name: "Training Grove", world: 1, index: 1, theme: 1, diff: 0.85, cols: 16, rows: 10, seed: 3,
       paths: [
         [[-1, 2], [2.6, 2.2], [3.2, 7], [7, 7.4], [7.4, 2.4], [11, 2], [11.4, 6.2], [14, 6.2]],
       ],
@@ -1510,7 +1510,7 @@ const CONTENT = {
         g10/.8 T1/1@5`),
     },
     w1m2: {
-      name: "Mossway Bend", world: 1, index: 2, theme: 1, cols: 16, rows: 10, seed: 11,
+      name: "Mossway Bend", world: 1, index: 2, theme: 1, diff: 1.6, cols: 16, rows: 10, seed: 11,
       paths: [
         [[-1, 7.5], [3, 7], [5, 3], [8, 2], [10.5, 4.5], [10, 8], [13, 8.2], [14.5, 5], [13.5, 2.5]],
       ],
@@ -1527,7 +1527,7 @@ const CONTENT = {
         s14/.8 g12/.5@4 *1.3`),
     },
     w1m3: {
-      name: "Twin Hollows", world: 1, index: 3, theme: 1, cols: 16, rows: 10, seed: 17,
+      name: "Twin Hollows", world: 1, index: 3, theme: 1, diff: 1.55, cols: 16, rows: 10, seed: 17,
       note: "Two gates. Raiders from both meet in the middle.",
       paths: [
         [[-1, 1.5], [3, 1.8], [6, 4.5], [9, 4.6], [11, 2.5], [14, 3]],
@@ -1547,7 +1547,7 @@ const CONTENT = {
         g20/.45 s10/.9@3 g20/.45@6 *1.4`),
     },
     w1m4: {
-      name: "Thornloop", world: 1, index: 4, theme: 1, cols: 16, rows: 10, seed: 23,
+      name: "Thornloop", world: 1, index: 4, theme: 1, diff: 2.4, cols: 16, rows: 10, seed: 23,
       note: "The road loops back over itself. Towers inside the loop hit it twice.",
       paths: [
         [[-1, 5], [3, 5], [6, 2], [9.5, 2], [10.5, 5.5], [8, 8], [5.5, 7.2], [5.5, 3.2], [9, 1.2], [12, 3], [13.5, 7]],
@@ -1567,7 +1567,7 @@ const CONTENT = {
         g24/.4 s14/.7@3 *1.55`),
     },
     w1m5: {
-      name: "Troll King's Crossing", world: 1, index: 5, theme: 1, cols: 17, rows: 10, seed: 31,
+      name: "Troll King's Crossing", world: 1, index: 5, theme: 1, diff: 1.6, cols: 17, rows: 10, seed: 31,
       note: "The road splits round the grove. A third gate tears open on wave 6.",
       paths: [
         [[-1, 4.5], [3, 4.5], [5.5, 1.5], [10.5, 1.5], [13, 4.5], [15, 4.5]],
@@ -1589,7 +1589,7 @@ const CONTENT = {
         g16/.5>a s10/.8>2@2 T1/1>0@6 *1.5`),
     },
     w2m1: {
-      name: "Broken Gate", world: 2, index: 1, theme: 2, cols: 17, rows: 10, seed: 41,
+      name: "Broken Gate", world: 2, index: 1, theme: 2, diff: 1.45, cols: 17, rows: 10, seed: 41,
       paths: [
         [[2, -1], [2.5, 3.5], [6.5, 1.8], [10, 4], [6, 7.8], [10.5, 8.6], [14, 6], [12.5, 2.2], [15, 1.4]],
       ],
@@ -1608,7 +1608,7 @@ const CONTENT = {
         w16/.7 g20/.4@3 *1.5`),
     },
     w2m2: {
-      name: "Courtyard Spiral", world: 2, index: 2, theme: 2, cols: 17, rows: 10, seed: 43,
+      name: "Courtyard Spiral", world: 2, index: 2, theme: 2, diff: 2.3, cols: 17, rows: 10, seed: 43,
       note: "A long spiral into the courtyard.",
       paths: [
         [[-1, 0.8], [15.2, 0.8], [15.2, 8.8], [1.2, 8.8], [1.2, 3.8], [12.2, 3.8], [12.2, 6], [5.5, 6]],
@@ -1629,7 +1629,7 @@ const CONTENT = {
         w20/.55 s16/.6@3 *1.6`),
     },
     w2m3: {
-      name: "Two Towers", world: 2, index: 3, theme: 2, cols: 18, rows: 10, seed: 47,
+      name: "Two Towers", world: 2, index: 3, theme: 2, diff: 1.6, cols: 18, rows: 10, seed: 47,
       note: "Two gates, two roads, one core.",
       paths: [
         [[-1, 1.5], [3.5, 1.2], [6, 3.4], [9.5, 1.5], [12.5, 4.8], [16.2, 4.8]],
@@ -1652,7 +1652,7 @@ const CONTENT = {
         w18/.6 s18/.6 *1.6`),
     },
     w2m4: {
-      name: "Catacomb Fork", world: 2, index: 4, theme: 2, cols: 18, rows: 10, seed: 53,
+      name: "Catacomb Fork", world: 2, index: 4, theme: 2, diff: 1.45, cols: 18, rows: 10, seed: 53,
       note: "The road forks. A second gate opens on wave 6.",
       paths: [
         [[2.5, -1], [2.5, 4.5], [6, 4.8], [8.5, 1.5], [12.5, 1.8], [14, 5], [16.2, 6.5]],
@@ -1676,7 +1676,7 @@ const CONTENT = {
         g30/.3>a w16/.6>a@4 s12/.7>2@2 *1.6`),
     },
     w2m5: {
-      name: "Lich's Throne", world: 2, index: 5, theme: 2, cols: 18, rows: 10, seed: 59,
+      name: "Lich's Throne", world: 2, index: 5, theme: 2, diff: 2.2, cols: 18, rows: 10, seed: 59,
       note: "The road crosses itself. A second gate opens on wave 7.",
       paths: [
         [[-1, 2], [4, 2], [8.5, 7.6], [13.5, 7.8], [14.5, 3], [11, 1.4], [7.5, 2.6], [4.5, 7.6], [1.8, 6]],
@@ -1700,7 +1700,7 @@ const CONTENT = {
         s16/.7 w10/.8>1@2 L1/1>0@6 *1.6`),
     },
     w3m1: {
-      name: "Landing Strip", world: 3, index: 1, theme: 3, cols: 18, rows: 10, seed: 61,
+      name: "Landing Strip", world: 3, index: 1, theme: 3, diff: 1.3, cols: 18, rows: 10, seed: 61,
       paths: [
         [[-1, 8.5], [6, 8.6], [9.5, 4.6], [5.5, 1.4], [13, 1.2], [15.5, 6.6]],
       ],
@@ -1721,7 +1721,7 @@ const CONTENT = {
         d20/.45 m4/2.4@3 s16/.6@5 *1.6`),
     },
     w3m2: {
-      name: "Cargo Maze", world: 3, index: 2, theme: 3, cols: 18, rows: 10, seed: 67,
+      name: "Cargo Maze", world: 3, index: 2, theme: 3, diff: 1.6, cols: 18, rows: 10, seed: 67,
       paths: [
         [[3, -1], [3.4, 3], [7.6, 2.6], [6.6, 7.6], [11, 7.9], [11.6, 2.4], [15.6, 2.8], [15.4, 7.4]],
       ],
@@ -1743,7 +1743,7 @@ const CONTENT = {
         d24/.4 m6/2@3 *1.7`),
     },
     w3m3: {
-      name: "Dust Devils", world: 3, index: 3, theme: 3, cols: 18, rows: 10, seed: 71,
+      name: "Dust Devils", world: 3, index: 3, theme: 3, diff: 1.85, cols: 18, rows: 10, seed: 71,
       note: "Two gates feed one long road.",
       paths: [
         [[3, -1], [3.5, 3.5], [8.5, 5], [5.5, 7.8], [11.5, 8.2], [15.5, 6.5]],
@@ -1768,7 +1768,7 @@ const CONTENT = {
         m4/2 m4/2@1 g24/.35>a@4 *1.7`),
     },
     w3m4: {
-      name: "Refinery Loop", world: 3, index: 4, theme: 3, cols: 18, rows: 10, seed: 73,
+      name: "Refinery Loop", world: 3, index: 4, theme: 3, diff: 1.25, cols: 18, rows: 10, seed: 73,
       note: "A ring road round the core. More gates open on waves 5 and 10.",
       paths: [
         [[-1, 5], [2.5, 5], [4, 1.5], [13.5, 1.5], [14.5, 8.5], [4.5, 8.5], [6, 5], [9, 5]],
@@ -1794,7 +1794,7 @@ const CONTENT = {
         m6/1.8>a w16/.5>2@3 *1.7`),
     },
     w3m5: {
-      name: "Titan's Approach", world: 3, index: 5, theme: 3, cols: 18, rows: 10, seed: 79,
+      name: "Titan's Approach", world: 3, index: 5, theme: 3, diff: 1.35, cols: 18, rows: 10, seed: 79,
       note: "Three gates: two more open on waves 5 and 10.",
       paths: [
         [[-1, 2.2], [4.5, 2], [6, 6.8], [10.5, 7.6], [12, 3], [15.5, 5]],
@@ -1821,14 +1821,14 @@ const CONTENT = {
         m4/2.2>a d16/.5>2@2 M1/1>0@6 *1.7`),
     },
     w4m1: {
-      name: "Brood Tunnels", world: 4, index: 1, theme: 4, cols: 18, rows: 10, seed: 83,
-      note: "Twin tunnels, and a third road from wave 6.",
+      name: "Brood Tunnels", world: 4, index: 1, theme: 4, diff: 1.0, cols: 18, rows: 10, seed: 83,
+      note: "Twin tunnels, and a third road along the bottom from wave 6.",
       paths: [
         [[-1, 3], [3, 3], [5, 1.2], [9, 1.2], [11, 3.5], [14, 3.5], [16, 6.5]],
         [[-1, 3], [3, 3], [5, 5.6], [9, 5.6], [11, 3.5], [14, 3.5], [16, 6.5]],
-        { pts: [[6, 10], [6.5, 8.2], [12, 8.4], [16, 6.5]], opens: 6 },
+        { pts: [[1.5, 10], [2.2, 8.3], [8, 8.4], [12.5, 8.4], [16, 6.5]], opens: 6 },
       ],
-      pads: [[14, 6], [2, 2], [12, 5], [1, 4], [11, 2], [9, 3], [8, 7], [3, 5], [5, 3], [15, 3], [0, 2], [13, 2], [10, 6], [6, 7], [17, 5], [12, 7], [7, 0]],
+      pads: [[13, 6], [2, 2], [1, 4], [11, 2], [9, 3], [11, 5], [3, 5], [5, 3], [15, 3], [6, 7], [8, 7], [0, 2], [13, 2], [10, 7], [4, 7], [17, 5], [7, 0], [16, 8], [14, 9]],
       startCoins: 260, startShards: 20,
       towers: ['arcaneArcher', 'fireBrazier', 'teslaCoil', 'laserTurret', 'plasmaMortar', 'droneHive'],
       waves: W(`x24/.18>a
@@ -1847,7 +1847,7 @@ const CONTENT = {
         x60/.1>a m6/1.8>2@3 *1.7`),
     },
     w4m2: {
-      name: "Chitin Spiral", world: 4, index: 2, theme: 4, cols: 18, rows: 11, seed: 89,
+      name: "Chitin Spiral", world: 4, index: 2, theme: 4, diff: 1.85, cols: 18, rows: 11, seed: 89,
       note: "A long spiral. A second gate opens on wave 8.",
       paths: [
         [[18, 9.6], [1, 9.4], [1, 0.8], [16.5, 0.8], [16.5, 6.6], [4.5, 6.6], [4.5, 3.8], [12.5, 3.8]],
@@ -1872,7 +1872,7 @@ const CONTENT = {
         x50/.1>a m8/1.7>a@3 *1.75`),
     },
     w4m3: {
-      name: "Pulse Fields", world: 4, index: 3, theme: 4, cols: 18, rows: 10, seed: 97,
+      name: "Pulse Fields", world: 4, index: 3, theme: 4, diff: 1.2, cols: 18, rows: 10, seed: 97,
       note: "Three gates meet at a hub. More open on waves 4 and 8.",
       paths: [
         [[-1, 5], [4, 5.5], [7, 3.5], [10, 5.5], [13, 4.5], [16, 2]],
@@ -1899,7 +1899,7 @@ const CONTENT = {
         x80/.08>a m6/1.8>a@4 d20/.4>a@6 *1.8`),
     },
     w4m4: {
-      name: "The Maw", world: 4, index: 4, theme: 4, cols: 18, rows: 11, seed: 101,
+      name: "The Maw", world: 4, index: 4, theme: 4, diff: 0.9, cols: 18, rows: 11, seed: 101,
       note: "Four gates round the core, opening on waves 4, 8 and 12.",
       paths: [
         [[-1, 1.8], [6, 1.4], [12, 2.6], [12.2, 5.5], [9, 5.5]],
@@ -1928,7 +1928,7 @@ const CONTENT = {
         m8/1.6>a w20/.5>a@3 x40/.1>a@6 *1.85`),
     },
     w4m5: {
-      name: "Queen's Nest", world: 4, index: 5, theme: 4, cols: 18, rows: 11, seed: 103,
+      name: "Queen's Nest", world: 4, index: 5, theme: 4, diff: 1.25, cols: 18, rows: 11, seed: 103,
       note: "The Hive Queen comes last. Gates open on waves 5 and 10.",
       paths: [
         [[-1, 9], [4, 9.2], [4.5, 4.5], [1.6, 1.6], [8, 1.2], [9, 5.5], [13, 8.8], [15.8, 5]],
